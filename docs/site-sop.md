@@ -2,6 +2,8 @@
 
 This repository is the shared home for the library, its runnable guides, and the tools and instructions used to author and assemble them. The current [Pterional Craniotomy page](../pterional-guide.html) is the reference used by the [operative website skill](../skills/artifact-template-operative-procedure-website/SKILL.md).
 
+For a new guide, open Codex from this checkout and ask it to use the in-repository skill and the Pterional reference. Keep the whole checkout available so the instructions, runnable example, shared anatomy and media resolve together. A standalone static export serves the finished pages.
+
 ## 1. Set up and preview
 
 Clone the repository and create a contributor branch. Run commands below from the repository root using Git and Python 3.10+. Serve the working copy from its root.
@@ -30,10 +32,10 @@ Start with the [scratch reference](http://127.0.0.1:8769/pterional-guide.html). 
 
 | Manual review | What to check |
 | --- | --- |
-| Evidence and prose | Trace each operative step and variant to full text, figure panels, or viewed footage. Confirm teaching level, indications, and limitations. Ask a qualified reviewer to check technical/anatomical accuracy when appropriate. |
-| Models and animation | Fit the anatomy and tools, test cuts and displacement against adjacent structures, and check each supported side and option. Match the microscope sightline to the actual opening. |
-| Figures and recordings | Select relevant source plates, credit them, confirm permission, and map each video segment to the exact action. Check multiple sources, absent clips and unavailable media. |
-| Browser QA | Use the actual page on desktop and mobile. Traverse the full step sequence and verify model controls, independent microscope gestures, playhead, 2D figures, Details, Papers and Back. Confirm operation at a deployment subpath. |
+| Evidence and prose | Obtain full text or source recordings as needed. Trace the sequence and variants to the evidence, write the Overview and Details for the intended learner, and flag illustrative or unmodeled actions. Confirm indications and limitations. Ask a qualified reviewer to check technical and anatomical accuracy when appropriate. |
+| Models and animation | Select and fit the anatomy and tools. For a skull guide, visually align the face and ear canal to the skull. Test cuts, displacement and layer visibility against adjacent structures on each supported side and option. Aim each scope through the modeled opening and inspect its target. |
+| Figures and recordings | Select relevant figure panels and verify their publication credits and distribution rights. Watch each recording, enter start and end times by step ID and option, and distinguish actions shown from context. Check multiple sources, steps without clips and missing or unseekable media. |
+| Browser QA | Use the actual page on desktop and mobile. Traverse the full step sequence with the bottom-bar arrows and check keyboard access to controls. Verify independent microscope gestures and step presets, anatomy selection, video seeking, 2D figures, Details, Papers and Back. Confirm operation at a deployment subpath. |
 | Release | Review the changed files, asset permissions, and normal repository review process before approving a merge or deploying. |
 
 ## 4. Check and stage
