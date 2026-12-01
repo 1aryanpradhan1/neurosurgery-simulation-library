@@ -2,18 +2,30 @@
 
 This repository is the shared home for the library, its runnable guides, and the tools and instructions used to author and assemble them. The current [Pterional Craniotomy page](../pterional-guide.html) is the reference used by the [operative website skill](../skills/artifact-template-operative-procedure-website/SKILL.md).
 
+## One-time anatomy setup
+
+From the repository root, run the included setup script with Python 3.11 or newer. Choose a permanent local folder that Codex can read, outside the checkout and the published site.
+
+```bash
+python3 skills/artifact-template-operative-procedure-website/scripts/setup_atlas.py \
+  --cache ~/Documents/Neurosurgery-Anatomy
+```
+
+The script fetches the [pinned Z-Anatomy ZIP](https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/bb293be456f6d2245191f37752d14ec76894740d/Z-Anatomy.zip), verifies its checksum, and extracts `Startup.blend` with an `atlas-source.json` provenance record. If the script cannot download the ZIP, use that link to download it once and rerun the command with `--archive /path/to/Z-Anatomy.zip`. If a suitable atlas is already available, keep using its folder.
+
+Keep the cache and supply its path whenever starting a new guide. Codex catalogs the scene, uses the procedure and sources to select the relevant structures and laterality, and exports the regional meshes it needs. Supply a separate model only if Codex identifies a specific anatomical gap in the available atlas.
+
 ## Manual steps for a new guide
 
-1. **Give Codex the procedure and videos.** Open Codex from this checkout, invoke the in-repository skill, and name the specific procedure or article case. Include any requested variants or laterality. Upload the operative recordings or share links Codex can access.
+1. **Give Codex the procedure, videos, and atlas path.** Open Codex from this checkout, invoke the in-repository skill, and name the specific procedure or article case. Include any requested variants or laterality. Upload the operative recordings or share links Codex can access, and point it to the existing anatomy folder.
 2. **Upload specific papers when asked.** Codex searches for primary sources and uses accessible full text. If it needs a PDF it cannot access, it gives you the title, author and year, DOI or link, and the point it needs to verify. Upload the requested files in the same conversation so it can resume.
-3. **Upload the anatomy models.** Supply the model files or point Codex to their paths in the checkout. Include any available structure labels, scale, orientation and source information. Codex checks the fit and identifies any missing structures needed for the guide.
-4. **Review the finished preview against the Pterional Craniotomy page.** Read the full Overview, every step and Details panel, the references and figure credits. Check that the operative sequence, anatomy labels, instrument actions and video timestamps agree with the sources. Run through each supported variant and look for misaligned anatomy, incorrect visibility, clipping, anatomy or tools passing through adjacent structures, empty camera views and rendering glitches. Compare the actual pages side by side on desktop and mobile. Check the header, model viewport, microscope inset where applicable, reader, tabs, video panel and step controls. Send any corrections back to Codex and verify the affected steps again before approving the guide.
+3. **Review the finished preview against the Pterional Craniotomy page.** Read the full Overview, every step and Details panel, the references and figure credits. Check that the operative sequence, anatomy labels, instrument actions and video timestamps agree with the sources. Run through each supported variant and look for misaligned anatomy, incorrect visibility, clipping, anatomy or tools passing through adjacent structures, empty camera views and rendering glitches. Compare the actual pages side by side on desktop and mobile. Check the header, model viewport, microscope inset where applicable, reader, tabs, video panel and step controls. Send any corrections back to Codex and verify the affected steps again before approving the guide.
 
 Codex handles literature search, evidence mapping, video review and timestamping, figure selection, model fitting, page assembly, registry changes and initial checks. It hands back a preview, the scope it verified, and any open issues for the final review.
 
 Example request:
 
-> Use the in-repository operative website skill to build a guide for [specific procedure or case] using these operative videos. Use the Pterional Craniotomy page as the layout reference. Ask me for any specific papers you find but cannot access and tell me which anatomy models you need. Give me a preview to review before publication.
+> Use the in-repository operative website skill to build a guide for [specific procedure or case] using these operative videos and the anatomy atlas at ~/Documents/Neurosurgery-Anatomy. Select the relevant structures from that atlas. Use the Pterional Craniotomy page as the layout reference. Ask me for any specific papers you find but cannot access. Give me a preview to review before publication.
 
 ## Implementation and release
 

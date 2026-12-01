@@ -7,7 +7,7 @@ description: Build and maintain source-based operative guides in the Neurosurgic
 
 The library’s [pterional-guide.html](../../pterional-guide.html) is the runnable reference for layout and interaction. Its runtime assets live in the same checkout. Use the [assembly and contribution SOP](../../docs/site-sop.md) for previews, registration and publishing. The [reference provenance](assets/source/reference-revision.json) records the upstream skill and starting guide revisions.
 
-The reference contains regional cranial meshes. For other anatomy, check local assets and use the [atlas setup instructions](assets/source/atlas-tools/anatomy.md) where appropriate.
+The reference contains regional cranial meshes. Use the contributor's reusable anatomy atlas for anatomy beyond the bundled subset. The [one-time atlas setup](../../docs/site-sop.md#one-time-anatomy-setup) is included in this checkout, along with [atlas selection and extraction instructions](assets/source/atlas-tools/anatomy.md).
 
 For an existing guide, edit the affected source in place. Reuse its evidence and geometry; restart research only for a new procedure or unsupported clinical change. Do not regenerate unchanged anatomy for a text, style or input-control edit.
 
@@ -17,7 +17,7 @@ For an existing guide, change the affected frontend, content, or procedure state
 
 ## 1. Research first, then request PDFs
 
-Start with the specific procedure or article case and any videos the contributor uploads or links. Use anatomy models they upload or identify in the checkout. If suitable models for the target anatomy are missing, request the specific files or structures needed and explain the gap. Continue work that can be supported with the available sources and assets.
+Start with the specific procedure or article case, any videos the contributor uploads or links, and the local anatomy atlas path. Use an existing readable scene or archive before attempting setup. Catalog the atlas, derive the required structures and laterality from the operative plan, and select and extract the regional meshes yourself. Ask for a file only when you can identify a specific anatomical gap or access problem. Continue work that can be supported with the available sources and assets.
 
 Read [research and source handling](references/research.md). Materialize a new project shell with the helper described in section 3 before saving intake there; this shell preparation does not establish a new procedure. Resume an existing materialized project on later PDF uploads instead of materializing into it again. Identify the named procedure, anatomical region, intended extent and any variants the user explicitly wants. A single procedure is the default. Do not invent top-level option groups. For a requested procedure family, derive the option axes from the user's scope and evidence; clarify only consequential ambiguity.
 

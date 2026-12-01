@@ -2,11 +2,13 @@
 
 Select the approach corridor and useful surrounding anatomy from the article before selecting meshes. Typical categories are superficial soft tissue, bone, outer dura and dural folds, neural tissue, ventricular system, arteries, veins, cranial/spinal nerves, and relevant tracts. Different approaches need different detail. Avoid loading an entire atlas where a regional subset suffices.
 
-Look for locally supplied Z-Anatomy project archives or BodyParts3D OBJ archives in accessible source/download directories. Do not assume a particular username, source path or installed Blender. Discover available runtimes and read data without executing scripts bundled in downloaded archives. If network/source access is blocked, use an available licensed subset or explain missing structures; do not repeatedly request unavailable approvals.
+Start with the anatomy path supplied by the contributor. Accept an atlas directory, Blender scene, or archive. In a prepared Z-Anatomy directory, use `Startup.blend` and its provenance directly. For a BodyParts3D directory or archive, inspect available object names or the included structure mapping. Discover available runtimes and read data without executing scripts bundled in downloaded archives.
 
 ## Resolve the atlas dependency
 
-Reuse a suitable local scene, archive, or previously prepared cache when available. Otherwise run the skill's `scripts/setup_atlas.py --cache <writable-atlas-cache>` with Python 3.11 or newer. It downloads the pinned upstream archive, checks SHA-256, and extracts only `Startup.blend`. For the matching local ZIP, pass `--archive <path-to-Z-Anatomy.zip>`. Keep the cache outside published website files. Record the resulting `atlas-source.json` provenance in the working project. Use Blender with automatic script execution disabled when evaluating native objects. If Blender is unavailable, use the bundled catalog and schema reader where supported and identify any remaining extraction limits.
+If no suitable local source exists, follow the [one-time anatomy setup](../../../../../docs/site-sop.md#one-time-anatomy-setup). If the contributor supplies only the pinned ZIP, pass it to the setup script with `--archive` and extract into a persistent cache. Record the resulting `atlas-source.json` provenance in the working project. Use Blender with automatic script execution disabled when evaluating native objects. If Blender is unavailable, use the bundled catalog and schema reader where supported and identify any remaining extraction limits.
+
+Match the procedure's evidence map to object names or identifiers and review the candidate geometry, orientation, laterality and relationships. Cataloging helps locate candidates and visual inspection confirms the selection. Export the selected regional subset with the correct shared transform. When the atlas lacks a required structure, identify it and the affected step before requesting additional geometry.
 
 ## Z-Anatomy
 

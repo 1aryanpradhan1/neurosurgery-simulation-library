@@ -1,11 +1,12 @@
 # Neurosurgical Simulation Library
 
-This repository contains the static library, procedure guides, operative cases, shared web assets, and the authoring tools used to assemble them.
+This repository contains the static library, procedure guides, operative cases, shared web assets, and the complete in-repository authoring skill, including its scripts and references. Start here for both browsing and authoring. New guides that need source meshes use a local anatomy atlas prepared once with the included setup script.
 
 | Task | Where to start |
 | --- | --- |
 | Browse the library | [Home](index.html), [Procedure Library](procedures.html), [Operative Cases](cases.html) |
 | Inspect the canonical implementation | [Pterional Craniotomy](pterional-guide.html) |
+| Set up the reusable anatomy atlas | [One-time anatomy setup](docs/site-sop.md#one-time-anatomy-setup) |
 | Add, review or publish a guide | [Contributor SOP](docs/site-sop.md) |
 | Author a guide with Codex | [Operative Procedure Website skill](skills/artifact-template-operative-procedure-website/SKILL.md) |
 
