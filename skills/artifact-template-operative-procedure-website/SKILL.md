@@ -17,6 +17,8 @@ For an existing guide, change the affected frontend, content, or procedure state
 
 ## 1. Research first, then request PDFs
 
+Start with the specific procedure or article case and any videos the contributor uploads or links. Use anatomy models they upload or identify in the checkout. If suitable models for the target anatomy are missing, request the specific files or structures needed and explain the gap. Continue work that can be supported with the available sources and assets.
+
 Read [research and source handling](references/research.md). Materialize a new project shell with the helper described in section 3 before saving intake there; this shell preparation does not establish a new procedure. Resume an existing materialized project on later PDF uploads instead of materializing into it again. Identify the named procedure, anatomical region, intended extent and any variants the user explicitly wants. A single procedure is the default. Do not invent top-level option groups. For a requested procedure family, derive the option axes from the user's scope and evidence; clarify only consequential ambiguity.
 
 Find primary operative technique and microsurgical anatomy papers, verify their bibliographic identities and full-text access, and request the specific missing PDFs in one concise prioritized list. Give titles, authors/year, DOI or article link, and what each will resolve. Use accessible full text directly and recognize PDFs already supplied. Do not ask the user to upload an obtainable open-access PDF again. Ask for additional figure pages only when an uploaded file actually lacks them.
@@ -58,6 +60,8 @@ For a new guide or substantial anatomy or sequence change, use a separate review
 Check and assemble the library with `python3 tools/assemble_site.py` or `python3 tools/assemble_site.py --output <new-output-directory>` from the repository root. The published site is static. The retained `scripts/build_site.py` packages legacy split-format projects with `src/`, `data/` and `static/`. It does not package the current library layout.
 
 Deliver the editable guide, runtime assets and relevant registry entries, then verify local HTTP preview and key navigation paths. Package a separate offline guide, ZIP, or 3D export when requested and supported by the source layout. Deployment follows the user’s destination and authorization.
+
+Hand back a runnable preview for contributor review. Report the evidence, anatomy, rendering, and desktop/mobile layout checks completed, along with any items still open. Use the [manual review checklist in the SOP](../../docs/site-sop.md#manual-steps-for-a-new-guide) to guide the handoff. Compare the rendered layout with the live Pterional reference and give the contributor enough information to review the full guide and request corrections before publication.
 
 ## Study text, paper figures and skin marking
 
