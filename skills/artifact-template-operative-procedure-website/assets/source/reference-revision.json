@@ -1,0 +1,9 @@
+{
+  "importedSkill": {
+    "repository": "https://github.com/nyuolab/operative-website-skill",
+    "commit": "af66729f2cde2aefb6e426f4a26714a12e759e5e"
+  },
+  "reference": "pterional-guide.html",
+  "referenceAtImport": "b7acbc3cd75e846723988ae258f348e5644517ea",
+  "referencePolicy": "The live guide in this checkout is canonical. The import commit records provenance only."
+}

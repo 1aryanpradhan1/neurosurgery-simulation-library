@@ -1,6 +1,6 @@
 # Agent guide: adding simulations
 
-This repository is the Neurosurgical Simulation Library. For a new procedure guide or an article-specific operative case, use the **operative procedure website** skill: `$artifact-template-operative-procedure-website`. Read its current `SKILL.md` and referenced guidance before building. If the skill is installed, use the installed copy. Otherwise obtain the current skill from [nyuolab/operative-website-skill](https://github.com/nyuolab/operative-website-skill) and follow its setup; do not substitute a generic website template. The skill's retained Pterional page is the interface and interaction reference. Work on a copy, never alter the installed reference while generating a guide.
+This repository is the Neurosurgical Simulation Library. For new guides and operative cases, use the [in-repository operative website skill](skills/artifact-template-operative-procedure-website/SKILL.md). The root [Pterional Craniotomy guide](pterional-guide.html) is the layout and interaction reference. Follow the [assembler and contributor SOP](docs/site-sop.md) for scratch previews, integration, verification and publication.
 
 ## Choose the page type
 
