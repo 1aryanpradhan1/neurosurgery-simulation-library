@@ -1,0 +1,4 @@
+interface:
+  display_name: "Operative Procedure Website"
+  short_description: "Build lifelike, evidence-based operative anatomy guides"
+  default_prompt: "Use $artifact-template-operative-procedure-website for the procedure I name. Research the relevant papers, then adapt the current library Pterional Craniotomy guide to my procedure, preserving lifelike tissues, upright orbit controls, camera roll modifier and smooth rendering."
