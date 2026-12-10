@@ -134,6 +134,11 @@ const simulations = {
             ['Fixation', 'construct', [['Anterior plate', 'plated'], ['Zero-profile cage', 'zero']]]
         ]
     },
+    Retrosigmoid: {
+        title: 'Retrosigmoid Craniotomy',
+        url: 'retrosigmoid-guide.html',
+        keywords: 'suboccipital vestibular schwannoma acoustic neuroma CPA asterion semisitting'
+    },
     Pterional: {
         title: 'Pterional Craniotomy',
         url: 'pterional-guide.html',
@@ -205,10 +210,12 @@ function openDetail(name) {
     document.querySelector('#modal-group').textContent = group;
     document.querySelector('#modal-title').textContent = title;
     document.querySelector('#modal-description').textContent = simulation
-        ? 'Choose a starting configuration, then open the interactive guide. The guide contains the complete variant controls.'
+        ? simulation.variants?.length
+            ? 'Choose a starting configuration, then open the interactive guide.'
+            : 'Open the interactive anatomy and operative guide.'
         : 'Explore the planned procedure and select a starting variant.';
 
-    const variants = simulation?.variants ?? [['Approach', '', [['Standard', ''], ['Alternative', '']]]];
+    const variants = simulation ? (simulation.variants ?? []) : [['Approach', '', [['Standard', ''], ['Alternative', '']]]];
     options.innerHTML = variants.map(([label, parameter, choices]) =>
         `<div class="eyebrow">${label}</div><div class="options" data-parameter="${parameter}">${choices.map(([text, value], index) =>
             `<button type="button" class="opt ${index === 0 ? 'selected' : ''}" data-value="${value}">${text}</button>`
@@ -216,7 +223,7 @@ function openDetail(name) {
     ).join('');
 
     if (simulation) {
-        action.innerHTML = `<a class="launch" href="${simulation.url}?from=procedures">Open simulation</a><p class="note">Your selected options will open in the guide.</p>`;
+        action.innerHTML = `<a class="launch" href="${simulation.url}?from=procedures">Open simulation</a>${variants.length ? '<p class="note">Your selected options will open in the guide.</p>' : ''}`;
         const launch = action.querySelector('a');
         launch.onclick = () => {
             const params = new URLSearchParams({ from: 'procedures' });
