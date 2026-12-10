@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Constructing the Operative Microscope View · Neurosurgical Simulation Library</title>
+  <meta name="description" content="Engineering guide for building the circular animated operative microscope view with Warner-style callout leader lines, click-to-identify labeling, and deep-corridor occlusion clearance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/procedure-library.css">
+  <link rel="stylesheet" href="assets/library-brand.css">
+  <style>
+    .guide-hero {
+      border-radius: 6px;
+      background: linear-gradient(135deg, #21372d 0%, #14241e 100%);
+      border: 1px solid var(--line);
+      padding: 36px 42px;
+      margin-bottom: 32px;
+    }
+    .guide-hero h1 {
+      font: 600 44px/1.08 Calibri, Carlito, Arial, sans-serif;
+      letter-spacing: -0.8px;
+      margin: 12px 0 14px;
+    }
+    .guide-hero p {
+      max-width: 780px;
+      font-size: 14px;
+      line-height: 1.72;
+      color: #b7c8ba;
+      margin: 0;
+    }
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 42px;
+    }
+    .panel-card {
+      border: 1px solid var(--line);
+      background: #182720;
+      border-radius: 6px;
+      padding: 24px;
+    }
+    .panel-card h2 {
+      font: 500 24px/1.2 Calibri, Carlito, Arial, sans-serif;
+      margin: 8px 0 10px;
+    }
+    .panel-card p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #b5c5b8;
+      margin: 0 0 16px;
+    }
+    .scope-stage {
+      display: grid;
+      grid-template-columns: minmax(240px, 340px) minmax(220px, 1fr);
+      gap: 22px;
+      align-items: center;
+      background: #0d1719;
+      border: 1px solid #2b4038;
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .lens-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #demoScopeCanvas {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      clip-path: circle(50%);
+      border: 2px solid #a5c7bd;
+      cursor: crosshair;
+      display: block;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      touch-action: manipulation;
+    }
+    .lens-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e5efdf;
+    }
+    .lens-selection {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #f4d99e;
+      min-height: 18px;
+      text-align: center;
+    }
+    .demo-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #9bb4a2;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .demo-controls select {
+      width: 100%;
+      background: #14241e;
+      color: #edf4ee;
+      border: 1px solid #446051;
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .demo-controls input[type="range"] {
+      width: 100%;
+      accent-color: #a6c9a9;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .demo-btn {
+      flex: 1;
+      min-width: 90px;
+      border: 1px solid #4d6a58;
+      background: #1c3128;
+      color: #dce9df;
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .demo-btn:hover {
+      background: #294538;
+    }
+    .demo-btn[aria-pressed="true"] {
+      background: #3d634a;
+      border-color: #a6cead;
+      color: #ffffff;
+    }
+    .demo-hint {
+      font-size: 11px;
+      color: #95ad9d;
+      line-height: 1.5;
+      border-top: 1px solid #253831;
+      padding-top: 10px;
+    }
+    .ref-video-wrap {
+      background: #0d1719;
+      border: 1px solid #2b4038;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .ref-video-wrap video {
+      display: block;
+      width: 100%;
+      max-height: 410px;
+      background: #080f11;
+    }
+    .cue-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      line-height: 1.68;
+      color: #c2d2c5;
+    }
+    .cue-list li {
+      margin-bottom: 6px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .spec-card {
+      border: 1px solid var(--line);
+      background: #182720;
+      border-radius: 6px;
+      padding: 26px 28px;
+    }
+    .spec-header {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .spec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 5px;
+      background: #2f4b3a;
+      border: 1px solid #597c64;
+      color: #e4f3e2;
+      font-size: 13px;
+      font-weight: 700;
+      flex: none;
+    }
+    .spec-card h3 {
+      font: 600 22px/1.2 Calibri, Carlito, Arial, sans-serif;
+      margin: 0;
+    }
+    .spec-card p {
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: #bfd0c3;
+      margin: 8px 0 14px;
+    }
+    pre {
+      margin: 0;
+      padding: 15px 18px;
+      background: #0c1517;
+      border: 1px solid #2b4039;
+      border-radius: 6px;
+      overflow-x: auto;
+      font: 12px/1.6 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #d7e8dc;
+    }
+    code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92em;
+      background: #12211b;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: #d9ecdc;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+    }
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .check-item {
+      background: #12201a;
+      border: 1px solid #2c4138;
+      border-radius: 5px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #c5d6c9;
+    }
+    .check-item strong {
+      display: block;
+      color: #e8f4e9;
+      margin-bottom: 3px;
+    }
+    @media (max-width: 1020px) {
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+      .scope-stage {
+        grid-template-columns: 1fr;
+      }
+      .checklist {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 750px) {
+      .guide-hero {
+        padding: 26px 22px;
+      }
+      .guide-hero h1 {
+        font-size: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="library-brand" href="index.html">Neurosurgical Simulation Library</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="procedures.html">Procedure Library</a>
+      <a href="cases.html">Operative Cases</a>
+      <a href="microscope-view-guide.html" style="color:#fff">Microscope Guide</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="guide-hero">
+      <div class="eyebrow">Authoring Specification &amp; Live Reference</div>
+      <h1>Constructing the Operative Microscope View</h1>
+      <p>
+        Deep cranial corridors (such as the cerebellopontine angle, internal auditory canal, or Sylvian cistern) often lose microsurgical legibility inside a full-head 3D WebGL view. This guide documents how to build an independent circular Canvas 2D operative microscope inset with animated microsurgical instruments, Warner-style dark-glass callout badges with leader lines, unified click-to-identify naming, and automatic left/right mirroring.
+      </p>
+    </section>
+
+    <section class="showcase-grid" aria-label="Live example and video reference">
+      <article class="panel-card">
+        <div class="eyebrow">Live Working Example · assets/retrosigmoid-scope.js</div>
+        <h2>Retrosigmoid Operative Microscope</h2>
+        <p>
+          Rendered directly by the production <code>createRetrosigmoidScope(canvas)</code> module. Switch steps, scrub or play stage progress, mirror right/left sides, or click any structure inside the lens (such as the temporal bone, tumor, facial nerve, or AICA) to trigger a dynamic callout with leader line.
+        </p>
+
+        <div class="scope-stage">
+          <div class="lens-wrap">
+            <canvas id="demoScopeCanvas" width="512" height="512" tabindex="0" role="img" aria-label="Interactive retrosigmoid operative microscope example"></canvas>
+            <div class="lens-caption" id="demoScopeTitle">Cerebellopontine angle</div>
+            <output class="lens-selection" id="demoScopeSelection" aria-live="polite"></output>
+          </div>
+
+          <div class="demo-controls">
+            <div class="control-group">
+              <label for="demoStage">Microsurgical Step</label>
+              <select id="demoStage"></select>
+            </div>
+
+            <div class="control-group">
+              <label>Operative Side</label>
+              <div class="btn-row">
+                <button type="button" class="demo-btn" id="sideRight" aria-pressed="true">Right</button>
+                <button type="button" class="demo-btn" id="sideLeft" aria-pressed="false">Left (Mirrored)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="demoOpening">
+                <span>Stage Progress</span>
+                <output id="demoOpeningVal">100%</output>
+              </label>
+              <input id="demoOpening" type="range" min="0" max="100" value="100">
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="demo-btn" id="demoPlay">▶ Play Step</button>
+              <button type="button" class="demo-btn" id="demoBefore" aria-pressed="false">Before</button>
+              <button type="button" class="demo-btn" id="demoClear">Clear Click</button>
+            </div>
+
+            <div class="demo-hint">
+              <strong>Try clicking inside the lens:</strong> Clicking unlabelled tissue (e.g., <em>Petrous Temporal Bone</em> on the right or <em>Cerebellum</em> on the left) pops up a dark-glass callout badge with a hairline leader line and anchor dot pointing straight to the clicked spot.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel-card">
+        <div class="eyebrow">Visual Reference · Warner Neurosurgery</div>
+        <h2>Reference Style &amp; Motion Cues</h2>
+        <p>
+          The visual language of the operative microscope inset is modeled after clean neurosurgical educational animations: a circular vignette lens, illuminated wet tissue depth, moving micro-instruments, and crisp pointer callouts.
+        </p>
+
+        <div class="ref-video-wrap">
+          <video controls playsinline preload="metadata" src="assets/microscope-media/warner-reference.mp4" aria-label="Warner Neurosurgery visual reference video"></video>
+        </div>
+
+        <ul class="cue-list">
+          <li><strong>Circular lens framing:</strong> Soft radial dark vignette focusing attention on the illuminated central working corridor.</li>
+          <li><strong>Dark-glass callout pills:</strong> Translucent charcoal badges (<code>rgba(14,21,25,0.88)</code>) with tissue-colored dots and readable sans-serif labels.</li>
+          <li><strong>Hairline leader lines + anchor dots:</strong> High-contrast white hairlines over subtle drop shadows terminating in ringed dots on exact anatomical targets.</li>
+          <li><strong>Unobstructed deep anatomy:</strong> Superficial structures (cerebellum, retracted dura) step back cleanly so underlying cranial nerves, vessels, and canal anatomy stay legible.</li>
+        </ul>
+      </article>
+    </section>
+
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Implementation Blueprint</div>
+        <h2>How to Construct a New Microscope View</h2>
+      </div>
+    </div>
+
+    <section class="steps-grid">
+      <article class="spec-card">
+        <div class="spec-header">
+          <span class="spec-num">1</span>
+          <h3>Overlay a Circular Lens Without Blocking the 3D Craniotomy</h3>
+        </div>
+        <p>
+          Mount a <code>512 × 512</code> <code>&lt;canvas&gt;</code> inside a <code>&lt;figure id="scopeView"&gt;</code> anchored to the top-left of <code>#viewport</code>. Clip it to a circle with <code>clip-path: circle(50%)</code>, and shift the 3D WebGL projection horizontally via <code>uCompositionShift</code> whenever the microscope is visible so the 3D skull and craniotomy remain framed cleanly to the right of the lens.
+        </p>
+        <pre><code>/* CSS: circular responsive inset */
+#scopeView {
+  position: absolute; top: 10px; left: 10px; z-index: 4;
+  width: min(34%, 39vh, calc(88cqh - 62px)); margin: 0; pointer-events: none;
+}
+#scopeView canvas {
+  display: block; pointer-events: auto; cursor: crosshair;
+  width: 100%; height: auto; aspect-ratio: 1;
+  border-radius: 50%; clip-path: circle(50%); border: 2px solid #a5c7bd;
+}
+
+// Viewer JS: shift the 3D WebGL viewport center right while the lens is active
+function scopeCompositionShift() { return showScopeView() ? .24 : 0; }</code></pre>
+      </article>
+
+      <article class="spec-card">
+        <div class="spec-header">
+          <span class="spec-num">2</span>
+          <h3>Render Layered Procedural Tissue &amp; Record Inverse-Transform Hit Shapes</h3>
+        </div>
+        <p>
+          Draw every anatomical structure in back-to-front depth order inside a single <code>512 × 512</code> canonical right-sided coordinate space, then apply horizontal mirroring (<code>ctx.scale(side === 'left' ? -1 : 1, 1)</code>) and per-stage zoom around a focus point. Each <code>surface()</code> or <code>tube()</code> call registers its <code>Path2D</code> and current <code>ctx.getTransform().invertSelf()</code> in a <code>hits[]</code> array so click hit-testing works accurately across both sides and any zoom level.
+        </p>
+        <pre><code>const hits = [];
+function feature(shape, id, rule = 'nonzero', stroke = 0) {
+  hits.push({ shape, id, rule, stroke, inverse: ctx.getTransform().invertSelf() });
+}
+
+function pick(x, y) {
+  ctx.save(); ctx.resetTransform();
+  try {
+    for (let i = hits.length - 1; i >= 0; i--) {
+      const { shape, id, rule, stroke, inverse } = hits[i];
+      const pt = inverse.transformPoint({ x, y });
+      ctx.lineWidth = stroke || 1;
+      if (stroke ? ctx.isPointInStroke(shape, pt.x, pt.y)
+                 : ctx.isPointInPath(shape, pt.x, pt.y, rule)) return id;
+    }
+    return null;
+  } finally { ctx.restore(); }
+}</code></pre>
+      </article>
+
+      <article class="spec-card">
+        <div class="spec-header">
+          <span class="spec-num">3</span>
+          <h3>Animate Microsurgical Instruments Synchronized to Stage Progress</h3>
+        </div>
+        <p>
+          Pass the viewer's live <code>{ before, opening, dura, csf, iac, tumor, petrousSeal }</code> state into <code>microscope.paint(stage, side, state)</code>. In <code>drawInstrument(stage, state)</code>, drive metallic-shaded instrument shafts (<code>drawShaft()</code> with linear steel gradients and cast shadows) directly from <code>state.opening</code> (0 → 1) so dragging the Stage Progress slider or clicking <strong>Replay</strong> animates microscissors, suction, diamond burrs, ring curettes, microdissectors, endoscopes, and nerve stimulators smoothly in sync with the 3D scene.
+        </p>
+        <pre><code>// Example: oscillating diamond burr during posterior IAC unroofing
+if (stage === 'iac' && !state.before) {
+  const p = Math.max(0, Math.min(1, state.opening ?? 1));
+  const sweep = Math.sin(p * Math.PI * 2.5) * 20;
+  const bx = 374 + sweep * .7, by = 242 - sweep * .4;
+  drawShaft(125, 485, bx, by, 10, 4.5);
+  // Draw specular diamond burr head + irrigation halo at (bx, by)
+}</code></pre>
+      </article>
+
+      <article class="spec-card">
+        <div class="spec-header">
+          <span class="spec-num">4</span>
+          <h3>Clear Occluding Structures on Deep Steps</h3>
+        </div>
+        <p>
+          When the surgical action takes place beneath an overlying structure (such as CN VII/VIII dissection beneath the cerebellar hemisphere, or IAC drilling behind retracted dura), retract the superficial structure out of the microscope field on deep steps while mirroring the same clearance in the 3D viewer via <code>isOccludingForStep(mesh, step)</code>. Keep the <strong>Before</strong> toggle showing the pre-retraction anatomy so learners can compare both states.
+        </p>
+        <pre><code>const deepUnobstructed = [
+  'corridor', 'tuebingen', 'iac', 'meatal-tumor',
+  'lower-nerves', 'debulk', 'nerves', 'resection', 'petrous-seal', 'hemostasis'
+].includes(stage);
+const shiftX = deepUnobstructed && !state.before ? -112 : -state.csf * 54;
+ctx.translate(shiftX, shiftY);</code></pre>
+      </article>
+
+      <article class="spec-card">
+        <div class="spec-header">
+          <span class="spec-num">5</span>
+          <h3>Draw Warner-Style Callouts, Circular-Rim Clamping &amp; Click Leader Lines</h3>
+        </div>
+        <p>
+          Always draw callouts <em>after</em> restoring the mirrored scene transform so text stays upright and readable on both right and left sides. Project target coordinates through the exact same focus, zoom, and mirror sign, and clamp every badge's horizontal position inside the circular chord at its vertical row (<code>chord = Math.sqrt((size * 0.455)**2 - dy**2)</code>) so no badge ever clips past the circular lens border.
+        </p>
+        <p>
+          Keep always-on labels off the 3D model and reserve them for the operative microscope. When the user clicks any structure inside the microscope (even one not in the step's static callouts, such as the temporal bone), map its hit ID to the exact same 3D atlas/schematic mesh name via <code>labelName(mesh)</code> and call <code>microscope.setSelection({ label, x, y, key })</code> to pop up a matching dark-glass pill callout with a leader line and anchor dot pointing straight to the clicked point.
+        </p>
+        <pre><code>// Unified click-to-identify between 3D WebGL model and 2D Operative Microscope
+function identifyScope(event) {
+  const rect = scopeLens.getBoundingClientRect();
+  const x = (event.clientX - rect.left) * scopeLens.width / rect.width;
+  const y = (event.clientY - rect.top) * scopeLens.height / rect.height;
+  const key = microscope.pick(x, y);
+  if (!key) return clearScopeSelection();
+  const mesh = resolveScopeMesh(key, operativeSide());
+  const label = labelName(mesh); // Identical canonical name to 3D click-to-identify
+  microscope.setSelection({ label, x, y, key });
+}</code></pre>
+      </article>
+
+      <article class="spec-card">
+        <div class="spec-header">
+          <span class="spec-num">6</span>
+          <h3>Pre-Publish Verification Checklist</h3>
+        </div>
+        <div class="checklist">
+          <div class="check-item">
+            <strong>Left/Right Mirroring</strong>
+            Toggle Procedure Side between Right and Left on every step; verify anatomy and instruments mirror horizontally while all callout text remains unmirrored and legible.
+          </div>
+          <div class="check-item">
+            <strong>Zero Rim Clipping or Overlap</strong>
+            Inspect every step's callout pills at <code>512 × 512</code> and mobile sizes to confirm circular chord clamping prevents text clipping and badges do not stack on top of one another.
+          </div>
+          <div class="check-item">
+            <strong>Click-to-Identify Parity</strong>
+            Click every visible tissue in the microscope (including unlabelled bone, dura, and vessels) and verify the popup badge + leader line matches the 3D model's exact canonical label.
+          </div>
+          <div class="check-item">
+            <strong>Static Site Validation</strong>
+            Run <code>python3 tools/assemble_site.py</code> (and <code>--include-videos</code> when bundling local video) to confirm all relative paths and assets validate cleanly.
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">Neurosurgical Simulation Library &nbsp; · &nbsp; Operative Microscope Authoring Guide</footer>
+
+  <script src="assets/retrosigmoid-scope.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const canvas = document.getElementById('demoScopeCanvas');
+      const titleEl = document.getElementById('demoScopeTitle');
+      const selEl = document.getElementById('demoScopeSelection');
+      const stageSel = document.getElementById('demoStage');
+      const openingEl = document.getElementById('demoOpening');
+      const openingVal = document.getElementById('demoOpeningVal');
+      const sideRight = document.getElementById('sideRight');
+      const sideLeft = document.getElementById('sideLeft');
+      const playBtn = document.getElementById('demoPlay');
+      const beforeBtn = document.getElementById('demoBefore');
+      const clearBtn = document.getElementById('demoClear');
+
+      const scope = window.createRetrosigmoidScope(canvas);
+      const canonicalNames = {
+        facial: 'Facial Nerve (VII)',
+        vestibulocochlear: 'Vestibulocochlear Nerve (VIII)',
+        trigeminal: 'Trigeminal Nerve (V)',
+        aica: 'Anterior Inferior Cerebellar Artery',
+        pica: 'Posterior Inferior Cerebellar Artery',
+        cerebellum: 'Inferior Semilunar Lobule',
+        petrous: 'Temporal Bone',
+        occipital: 'Occipital Bone',
+        iac: 'Temporal Bone',
+        sigmoid: 'Sigmoid Sinus',
+        dura: 'Posterior Fossa Dura',
+        petrosalVein: 'Superior Petrosal Venous Complex',
+        ix: 'Glossopharyngeal Nerve (CN IX)',
+        x: 'Vagus Nerve (CN X)',
+        xi: 'Accessory Nerve (CN XI)',
+        tumor: 'Illustrative Vestibular Schwannoma',
+        seal: 'Internal Auditory Canal Seal',
+        arachnoid: 'Cerebellomedullary Arachnoid'
+      };
+
+      const stageOrder = Object.keys(scope.views);
+      stageOrder.forEach((id, i) => {
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = String(i + 1).padStart(2, '0') + ' · ' + scope.views[id][0];
+        stageSel.append(opt);
+      });
+
+      let stage = 'corridor';
+      let side = 'right';
+      let opening = 1;
+      let before = false;
+      let animId = 0;
+
+      stageSel.value = stage;
+
+      function stageState(id, p, isBefore) {
+        const idx = stageOrder.indexOf(id);
+        const prog = isBefore ? 0 : p;
+        return {
+          before: isBefore,
+          opening: prog,
+          dura: id === 'dura' ? prog : id === 'dura-close' ? 1 - prog : idx > 0 ? 1 : 0,
+          csf: id === 'csf' ? prog : idx > 2 ? 1 : 0,
+          iac: id === 'iac' ? prog : idx > 5 ? 1 : 0,
+          tumor: id === 'debulk' ? 1 - prog * .62 : id === 'nerves' ? .38 - prog * .30 : id === 'resection' ? .08 * (1 - prog) : idx >= 11 ? 0 : 1,
+          petrousSeal: id === 'petrous-seal' ? prog : idx > 11 ? 1 : 0
+        };
+      }
+
+      function paintDemo() {
+        titleEl.textContent = scope.views[stage][0];
+        scope.paint(stage, side, stageState(stage, opening, before));
+      }
+
+      function clearSelection() {
+        selEl.textContent = '';
+        scope.setSelection(null);
+      }
+
+      function stopAnim() {
+        if (animId) cancelAnimationFrame(animId);
+        animId = 0;
+        playBtn.textContent = '▶ Play Step';
+      }
+
+      stageSel.addEventListener('change', () => {
+        stopAnim();
+        stage = stageSel.value;
+        before = false;
+        beforeBtn.setAttribute('aria-pressed', 'false');
+        opening = 1;
+        openingEl.value = 100;
+        openingVal.textContent = '100%';
+        clearSelection();
+        paintDemo();
+      });
+
+      function setSide(next) {
+        side = next;
+        sideRight.setAttribute('aria-pressed', String(side === 'right'));
+        sideLeft.setAttribute('aria-pressed', String(side === 'left'));
+        clearSelection();
+        paintDemo();
+      }
+      sideRight.addEventListener('click', () => setSide('right'));
+      sideLeft.addEventListener('click', () => setSide('left'));
+
+      openingEl.addEventListener('input', () => {
+        stopAnim();
+        before = false;
+        beforeBtn.setAttribute('aria-pressed', 'false');
+        opening = +openingEl.value / 100;
+        openingVal.textContent = Math.round(opening * 100) + '%';
+        paintDemo();
+      });
+
+      beforeBtn.addEventListener('click', () => {
+        stopAnim();
+        before = !before;
+        beforeBtn.setAttribute('aria-pressed', String(before));
+        clearSelection();
+        paintDemo();
+      });
+
+      clearBtn.addEventListener('click', clearSelection);
+
+      playBtn.addEventListener('click', () => {
+        if (animId) { stopAnim(); return; }
+        before = false;
+        beforeBtn.setAttribute('aria-pressed', 'false');
+        clearSelection();
+        playBtn.textContent = '❚❚ Pause';
+        const start = performance.now(), duration = 1800;
+        function tick(now) {
+          const t = Math.min(1, (now - start) / duration);
+          opening = t;
+          openingEl.value = Math.round(t * 100);
+          openingVal.textContent = Math.round(t * 100) + '%';
+          paintDemo();
+          if (t < 1) animId = requestAnimationFrame(tick);
+          else stopAnim();
+        }
+        animId = requestAnimationFrame(tick);
+      });
+
+      canvas.addEventListener('click', event => {
+        const rect = canvas.getBoundingClientRect();
+        const x = (event.clientX - rect.left) * canvas.width / rect.width;
+        const y = (event.clientY - rect.top) * canvas.height / rect.height;
+        const key = scope.pick(x, y);
+        if (!key) return clearSelection();
+        const label = canonicalNames[key] || key;
+        selEl.textContent = 'Identified: ' + label;
+        scope.setSelection({ label, x, y, key });
+      });
+
+      canvas.addEventListener('keydown', event => {
+        if (event.key === 'Escape') clearSelection();
+      });
+
+      paintDemo();
+    })();
+  </script>
+</body>
+</html>
