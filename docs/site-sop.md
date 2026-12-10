@@ -32,7 +32,7 @@ This downloads the [pinned Z-Anatomy ZIP](https://raw.githubusercontent.com/Z-An
 >
 > Search for and review authoritative neurosurgical sources (operative atlases, peer-reviewed technical notes, and standard surgical references) and incorporate them into the step structure, anatomical landmarks, instrument actions, pearls/pitfalls, and citations. If you need any paywalled paper or figure you cannot access directly, list the exact citation and what you need verified so I can upload it.
 >
-> Use the anatomy atlas at `~/Documents/Neurosurgery-Anatomy` to select and export the relevant regional structures, and pair the steps and timestamps with the attached operative video(s) [remove this clause if no video is attached]. Register the new page in the library and return a runnable local preview along with a short summary of what you verified and any open issues.
+> Use the anatomy atlas at `~/Documents/Neurosurgery-Anatomy` to select and export the relevant regional structures. Return a runnable local preview along with a short summary of what you verified and any open issues. Follow skills/artifact-template-operative-procedure-website/SKILL.md extremely carefully in the process of making this new page.
 
 ## Step 2 — Run and inspect the local preview
 
