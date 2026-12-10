@@ -28,7 +28,7 @@ This downloads the [pinned Z-Anatomy ZIP](https://raw.githubusercontent.com/Z-An
 
 ### Sample prompt (Sol / Astra)
 
-> Use this repository, the in-repository operative website skill, and the existing example pages (including the Pterional Craniotomy guide and the Microscope View Guide) to create a new operative simulation page for **[Procedure Name / Case]** (laterality: **[Left / Right / Bilateral]**, variants if any: **[Variants]**).
+> Use this repository and the in-repository operative website skill to create a new operative simulation page for **[Procedure Name / Case]** (laterality: **[Left / Right / Bilateral]**, variants if any: **[Variants]**). Follow skills/artifact-template-operative-procedure-website/SKILL.md extremely carefully in the process of making this new page.
 >
 > Search for and review authoritative neurosurgical sources (operative atlases, peer-reviewed technical notes, and standard surgical references) and incorporate them into the step structure, anatomical landmarks, instrument actions, pearls/pitfalls, and citations. If you need any paywalled paper or figure you cannot access directly, list the exact citation and what you need verified so I can upload it.
 >
