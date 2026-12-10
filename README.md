@@ -9,7 +9,7 @@ This repository contains the static library, procedure guides, operative cases, 
 | Build an animated operative microscope view | [Operative Microscope Guide](microscope-view-guide.html) |
 | Set up the reusable anatomy atlas | [One-time anatomy setup](docs/site-sop.md#one-time-anatomy-setup) |
 | Add, review or publish a guide | [Contributor SOP](docs/site-sop.md) |
-| Author a guide with Codex | [Operative Procedure Website skill](skills/artifact-template-operative-procedure-website/SKILL.md) |
+| Author a guide with Sol / Astra | [Operative Procedure Website skill](skills/artifact-template-operative-procedure-website/SKILL.md) |
 
 ## Local preview
 
