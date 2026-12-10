@@ -92,21 +92,6 @@ After inspecting the initial preview, open a **fresh session with a different mo
    - Read the Overview, every step and Details panel, references, and figure credits for accuracy.
    - Compare side by side with the Pterional Craniotomy page on desktop and mobile (header, 3D viewport, microscope inset, reader, tabs, video panel, step controls).
 
-### Sample post-render refinement prompt (Gemini / Claude)
-
-Attach any screenshots (especially your preferred **Surgeon's View** angle or any clipping/occlusion artifacts):
-
-> Review the local preview of `[procedure-guide.html]` in this repository and fix the following post-render issues:
->
-> 1. **Deep tissue visibility:** Check every step where the site of action is underneath a superficial structure (brain/cerebellum, dura, or scalp) and remove or retract the occluding layer so the target anatomy is unobstructed.
-> 2. **Tissue conflicts:** Audit the 3D meshes in the operative window for any tissues poking through one another (e.g., brain or arteries through dura/bone, vessels piercing through the tumor, or soft tissue through galea/skin) and resolve every intersection.
-> 3. **Surgeon's View:** Ensure Surgeon's View is room-fixed (`frame: 'world'`) with a direct, unobstructed line of sight to the target (see the attached screenshot for the exact lateral angle and framing to match).
-> 4. **Incision alignment:** Ensure the skin/galea incision opens directly along the drawn skin-ink marking.
-> 5. **Step-to-video alignment:** Verify that every step card is accurately matched to its operative video timestamps, 2D still frame, and 3D procedural state.
-> 6. **Operative microscope:** Verify anatomical accuracy, clean left/right mirroring, non-overlapping callout badges with leader lines, and click-to-identify popups with leader lines matching the 3D model's canonical names (following `microscope-view-guide.html`).
->
-> Re-verify JavaScript syntax, run `python3 tools/assemble_site.py`, and report the files changed and local preview URL.
-
 ## Step 4 — Register, validate, commit & publish
 
 1. **Place files and update registries**
