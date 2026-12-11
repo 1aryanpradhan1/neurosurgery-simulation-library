@@ -125,6 +125,12 @@ const groups = {
 };
 
 const simulations = {
+    'Transsphenoidal Sellar Surgery': {
+        title: 'Endoscopic Transnasal Pituitary Resection',
+        url: 'pituitary-guide.html',
+        keywords: 'pituitary adenoma macroadenoma transsphenoidal sellar endonasal EEA',
+        variants: [['Sphenoid entry', 'entry', [['Natural ostia', 'ostia'], ['Rostrum drilling', 'rostrum']]]]
+    },
     'Cranial Nerve Microvascular Decompression': {
         title: 'Right Trigeminal Microvascular Decompression',
         url: 'right-trigeminal-mvd.html',
