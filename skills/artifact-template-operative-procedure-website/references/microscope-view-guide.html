@@ -7,8 +7,8 @@
   <meta name="description" content="Engineering guide for building the circular interactive WebGL 3D operative microscope view with independent camera gestures, deep-corridor occlusion clearance, and unified click-to-identify mesh highlighting.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/procedure-library.css">
-  <link rel="stylesheet" href="assets/library-brand.css">
+  <link rel="stylesheet" href="../../../assets/procedure-library.css">
+  <link rel="stylesheet" href="../../../assets/library-brand.css">
   <style>
     .guide-hero {
       border-radius: 6px;
@@ -303,11 +303,11 @@
 </head>
 <body>
   <header>
-    <a class="library-brand" href="index.html">Neurosurgical Simulation Library</a>
+    <a class="library-brand" href="../../../index.html">Neurosurgical Simulation Library</a>
     <nav>
-      <a href="index.html">Home</a>
-      <a href="procedures.html">Procedure Library</a>
-      <a href="cases.html">Operative Cases</a>
+      <a href="../../../index.html">Home</a>
+      <a href="../../../procedures.html">Procedure Library</a>
+      <a href="../../../cases.html">Operative Cases</a>
       <a href="microscope-view-guide.html" style="color:#fff">Microscope Guide</a>
     </nav>
   </header>
@@ -374,7 +374,7 @@
 
             <div class="demo-link-row">
               <button type="button" class="demo-btn" id="demoClear" style="flex:0 0 auto;min-width:0;padding:6px 10px">Clear Selection</button>
-              <a href="right-trigeminal-mvd.html?step=implant">Open Full Guide →</a>
+              <a href="../../../right-trigeminal-mvd.html?step=implant">Open Full Guide →</a>
             </div>
 
             <div class="demo-hint">
@@ -394,7 +394,7 @@
         </p>
 
         <div class="ref-video-wrap">
-          <video controls playsinline preload="metadata" src="assets/microscope-media/warner-reference.mp4" aria-label="Warner Neurosurgery visual reference video"></video>
+          <video controls playsinline preload="metadata" src="../../../assets/microscope-media/warner-reference.mp4" aria-label="Warner Neurosurgery visual reference video"></video>
         </div>
 
         <ul class="cue-list">
@@ -569,10 +569,10 @@ if (uSelected &gt; .5) c = mix(c, vec3(.66, 1., .62), .50);</code></pre>
 
   <footer class="footer">Neurosurgical Simulation Library &nbsp; · &nbsp; Operative Microscope Authoring Guide</footer>
 
-  <script src="assets/right-mvd/reference.js"></script>
-  <script src="assets/right-mvd/atlas.js"></script>
-  <script src="assets/right-mvd/content.js"></script>
-  <script src="assets/right-mvd/view.js"></script>
+  <script src="../../../assets/right-mvd/reference.js"></script>
+  <script src="../../../assets/right-mvd/atlas.js"></script>
+  <script src="../../../assets/right-mvd/content.js"></script>
+  <script src="../../../assets/right-mvd/view.js"></script>
   <script>
     let sling = false, steps = makeSteps(sling), index = 0, mode = '3d', opening = 1, before = false, selectedMesh = null;
     const hiddenMeshes = new Set();

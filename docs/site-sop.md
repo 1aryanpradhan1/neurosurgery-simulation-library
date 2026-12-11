@@ -6,7 +6,7 @@ Every new guide uses a **two-stage, multi-model workflow**:
 1. **Create the initial page with Sol or Astra** using this repository, its examples, your local anatomy atlas, and any paired operative videos.
 2. **Audit and refine the rendered page with a different model (Gemini or Claude)** using the post-render manual review checklist below.
 
-Reference implementations: [Pterional Craniotomy](../pterional-guide.html), [Operative Microscope Guide](../microscope-view-guide.html), and the [operative website skill](../skills/artifact-template-operative-procedure-website/SKILL.md).
+Reference implementations: [Pterional Craniotomy](../pterional-guide.html), [Right Trigeminal MVD](../right-trigeminal-mvd.html), and the [operative website skill](../skills/artifact-template-operative-procedure-website/SKILL.md).
 
 ## One-time anatomy setup
 
@@ -82,7 +82,7 @@ After inspecting the initial preview, open a **fresh session with a different mo
    - Confirm every step card matches the exact operative video timestamp range, 2D reference still, and 3D procedural transition (burr holes, craniotomy, dural opening, CSF relaxation, drilling, debulking, closure).
 
 6. **Operative microscope anatomical accuracy & labeling**
-   - Review every microsurgical step against the operative video, primary sources, and the [Operative Microscope Guide](../microscope-view-guide.html):
+   - Review every microsurgical step against the operative video, primary sources, and the internal [Operative Microscope Guide](../skills/artifact-template-operative-procedure-website/references/microscope-view-guide.html):
      - Accurate 3D neurovascular relationships, cranial nerve courses, bony landmarks, and stage-synchronized instrument/implant trajectories rendered by the dedicated WebGL microscope pass.
      - Independent interactive lens controls (orbit, Alt/Option-roll, Shift-pan, wheel/pinch zoom, `Home` reset) and clean deep-corridor occlusion clearance.
      - Always-on callout badges kept **off** both the main 3D model and the operative microscope lens.

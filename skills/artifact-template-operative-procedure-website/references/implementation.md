@@ -51,7 +51,7 @@ Use Relevant and All layer controls for context. Keep every action cumulative an
 
 Use a fixed model-space orbit pivot based on stable native bounds for the main renderer. Reuse the shared gesture implementation and preserve its projection, picking, and explicit pan. Keep the microscope target and camera state separate.
 
-For microsurgical steps, build the circular **Operative Microscope** inset as a dedicated WebGL 3D render pass over the real 3D atlas meshes using [microscope-view-guide.html](../../../microscope-view-guide.html), [right-trigeminal-mvd.html](../../../right-trigeminal-mvd.html), and [pterional-guide.html](../../../pterional-guide.html) as the reference pattern:
+For microsurgical steps, build the circular **Operative Microscope** inset as a dedicated WebGL 3D render pass over the real 3D atlas meshes using [microscope-view-guide.html](microscope-view-guide.html), [right-trigeminal-mvd.html](../../../right-trigeminal-mvd.html), and [pterional-guide.html](../../../pterional-guide.html) as the reference pattern:
 - Render the actual 3D meshes, shaders, micro-instruments, and implants inside the circular aperture from an independent microsurgical camera (`getScopeCamera()`), synchronized to active step, `Before`/`After`, and `Stage Progress`.
 - Bind full interactive camera gestures (`bindCameraGestures`: drag-orbit, Alt/Option-roll, Shift-pan, wheel/pinch zoom, Home reset) on the circular lens independently of the main 3D viewport.
 - Hide superficial occluding layers (skin, bone, muscle, fascia, galea, pericranium) and carve a clean deep working cone inside the microscope pass so cranial nerves, vessels, instruments, and implants stay unobstructed.
