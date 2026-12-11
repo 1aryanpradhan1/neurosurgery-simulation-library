@@ -32,7 +32,7 @@ This downloads the [pinned Z-Anatomy ZIP](https://raw.githubusercontent.com/Z-An
 >
 > Search for and review authoritative neurosurgical sources (operative atlases, peer-reviewed technical notes, and standard surgical references) and incorporate them into the step structure, anatomical landmarks, instrument actions, pearls/pitfalls, and citations. If you need any paywalled paper or figure you cannot access directly, list the exact citation and what you need verified so I can upload it.
 >
-> Use the anatomy atlas at `~/Documents/Neurosurgery-Anatomy` to select and export the relevant regional structures. Return a runnable local preview along with a short summary of what you verified and any open issues. Start by making a copy of the Pterional Craniotomy page and modifying it to fit the new procedure. For building the new simulation, follow skills/artifact-template-operative-procedure-website/SKILL.md extremely carefully in the process of making this new page. Do not modify existing formatting of the page (layout, settings, labelling settings, etc), but only the content (3D model, variants, written details, etc.)
+> Use the anatomy atlas at `~/Documents/Neurosurgery-Anatomy` to select and export the relevant regional structures. Return a runnable local preview along with a short summary of what you verified and any open issues. Follow skills/artifact-template-operative-procedure-website/SKILL.md extremely carefully in the process of making this new page.
 
 ## Step 2 — Run and inspect the local preview
 
@@ -83,10 +83,10 @@ After inspecting the initial preview, open a **fresh session with a different mo
 
 6. **Operative microscope anatomical accuracy & labeling**
    - Review every microsurgical step against the operative video, primary sources, and the [Operative Microscope Guide](../microscope-view-guide.html):
-     - Accurate neurovascular relationships, cranial nerve courses, bony landmarks, and instrument trajectories.
-     - Clean **Left / Right mirroring** (anatomy and tools mirror; text labels stay unmirrored).
-     - Always-on labels kept **off** the 3D model and **inside** the operative microscope only, with non-overlapping, rim-clamped callouts and leader lines.
-     - Clicking **any** structure in the microscope (including unlabelled bone, dura, or vessels) pops up a callout with a leader line using the **exact same canonical name** as clicking it in the 3D model.
+     - Accurate 3D neurovascular relationships, cranial nerve courses, bony landmarks, and stage-synchronized instrument/implant trajectories rendered by the dedicated WebGL microscope pass.
+     - Independent interactive lens controls (orbit, Alt/Option-roll, Shift-pan, wheel/pinch zoom, `Home` reset) and clean deep-corridor occlusion clearance.
+     - Always-on callout badges kept **off** both the main 3D model and the operative microscope lens.
+     - Clicking **any** structure in either the main 3D viewport or the microscope lens highlights the full 3D mesh (`uSelected`) in both Surgical and Atlas palettes and opens the unified white `#popup` card (`Hide`/`Isolate`) with a live 3D-projected leader line.
 
 7. **Layout, content & responsive parity**
    - Read the Overview, every step and Details panel, references, and figure credits for accuracy.

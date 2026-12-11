@@ -125,6 +125,12 @@ const groups = {
 };
 
 const simulations = {
+    'Cranial Nerve Microvascular Decompression': {
+        title: 'Right Trigeminal Microvascular Decompression',
+        url: 'right-trigeminal-mvd.html',
+        keywords: 'trigeminal neuralgia retrosigmoid CN V posterior fossa MVD',
+        variants: [['Decompression', 'technique', [['PTFE interposition', 'interposition'], ['Arterial transposition', 'transposition']]]]
+    },
     ACDF: {
         title: 'Anterior Cervical Discectomy and Fusion (ACDF)',
         url: 'acdf-guide.html',
