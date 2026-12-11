@@ -82,20 +82,6 @@ After inspecting the initial preview, open a **fresh session with a different mo
 
 6. **2D Figures and missing paper PDFs**
    - Open **2D Figures** at every step for each variant and side. Use only figures published in papers. Exclude video frames, simulation screenshots, and model-generated illustrations.
-   - Compare each panel with its original caption and the current 3D step. Check the anatomy, orientation, operative stage, and technique. Label differences such as a rescue flap versus a full flap. Flag gaps instead of repeating an unrelated figure.
-   - Check that each credit identifies the paper, figure number, and panel letter. Open the source link and verify the original labels, arrows, and scale bars are legible on desktop and mobile.
-   - Reload the guide and test the actual images. Check bundled panels offline and test the published version without private files. Verify reuse rights before distributing figures. Keep restricted extracts local and check that the public fallback is a relevant published figure or source link.
    - **Ask the reviewing model before sign-off**
 
      > Do you need any paper PDFs to fill gaps or verify the 2D figures? Check the available sources first. If you need an upload, ask me for the exact citation and include a DOI or article link, the affected steps, the figure or panel numbers if known, and what you need to verify. After I upload the PDF, inspect the captions, extract the relevant panels with their labels intact, and repeat the checks for those steps. Report any remaining gaps.
-
-7. **Operative microscope anatomical accuracy & labeling**
-   - Review every microsurgical step against the operative video, primary sources, and the internal [Operative Microscope Guide](../skills/artifact-template-operative-procedure-website/references/microscope-view-guide.html):
-     - Accurate 3D neurovascular relationships, cranial nerve courses, bony landmarks, and stage-synchronized instrument/implant trajectories rendered by the dedicated WebGL microscope pass.
-     - Independent interactive lens controls (orbit, Alt/Option-roll, Shift-pan, wheel/pinch zoom, `Home` reset) and clean deep-corridor occlusion clearance.
-     - Always-on callout badges kept **off** both the main 3D model and the operative microscope lens.
-     - Clicking **any** structure in either the main 3D viewport or the microscope lens highlights the full 3D mesh (`uSelected`) in both Surgical and Atlas palettes and opens the unified white `#popup` card (`Hide`/`Isolate`) with a live 3D-projected leader line.
-
-8. **Layout, content & responsive parity**
-   - Read the Overview, every step and Details panel, references, and figure credits for accuracy.
-   - Compare side by side with the Pterional Craniotomy page on desktop and mobile (header, 3D viewport, microscope inset, reader, tabs, video panel, step controls).
