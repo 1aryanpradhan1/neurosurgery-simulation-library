@@ -3007,9 +3007,9 @@ html.library-preview #pterionalOperativeVideo {display:none}
 <script>if(new URLSearchParams(location.search).has('previewStep'))document.documentElement.classList.add('library-preview');</script><style>html.library-preview,html.library-preview body{height:100%;margin:0;overflow:hidden;background:#101b20}html.library-preview body>header,html.library-preview .config,html.library-preview #guideTabs,html.library-preview #steps-panel,html.library-preview .viewhead,html.library-preview #stepStatus,html.library-preview #viewinfo,html.library-preview #viewTools,html.library-preview #orientGizmo,html.library-preview #gesturehint,html.library-preview #labelLines,html.library-preview #popup,html.library-preview .floating,html.library-preview #loading,html.library-preview #noGL{display:none!important}html.library-preview .layout,html.library-preview .visual,html.library-preview #viewport{display:block!important;position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;padding:0!important}html.library-preview canvas{width:100%!important;height:100%!important}</style><link rel="stylesheet" href="assets/case-back.css?v=study-details"><script defer src="assets/case-back.js?v=return-source-1"></script><link rel="stylesheet" href="assets/clinical-overview.css?v=2"><script defer src="assets/clinical-overview.js?v=1"></script><style>
 #scopeView {position:absolute;top:10px;left:10px;width:min(34%, 39vh, calc(88cqh - 62px));margin:0;z-index:4;pointer-events:none}
 #scopeView[hidden]{display:none}
-#scopeView canvas:active {cursor:grabbing}
+
 #scopeView:focus-within canvas {border-color:#d6ecdc}
-#scopeView canvas {display:block;pointer-events:auto;touch-action:none;cursor:grab;clip-path:circle(50%);width:100%;height:auto;aspect-ratio:1;border-radius:50%;border:2px solid #a5c7bd;box-sizing:border-box}
+#scopeView canvas {display:block;pointer-events:auto;touch-action:none;cursor:pointer;clip-path:circle(50%);width:100%;height:auto;aspect-ratio:1;border-radius:50%;border:2px solid #a5c7bd;box-sizing:border-box}
 #scopeView figcaption {margin-top:5px;text-align:center;color:#e5efdf;font-size:12px;font-weight:600;text-shadow:0 1px 3px #101b20}
 #viewport {container-type:size}
 </style></head>
@@ -3020,7 +3020,7 @@ html.library-preview #pterionalOperativeVideo {display:none}
 
 <fieldset><legend>Sphenoid Entry</legend><div class="choices"><label><input name="entry" type="radio" value="ostia" checked><span>Natural ostia</span></label><label><input name="entry" type="radio" value="rostrum"><span>Rostrum drilling</span></label></div></fieldset>
 </section>
-<main class="layout"><section class="visual" aria-label="Interactive anatomy"><div class="viewhead"><div><button id="mode3d" aria-pressed="true">◇ 3D Model</button><button id="mode2d" aria-pressed="false">▧ 2D Figures</button><button id="surgeonView" title="View the posed head from the head of the table, as the seated surgeon sees it">Surgeon's View</button><button id="focusChange">Focus Change</button><button id="compareChange" aria-pressed="false">Before</button></div></div><div id="viewport"><figure id="scopeView" hidden><canvas width="512" height="512" tabindex="0" role="img" aria-label="Independent simulated endoscopic view"></canvas><figcaption>Operative Endoscope</figcaption></figure><canvas id="canvas" tabindex="0" aria-label="3D sellar regional anatomy. Drag to rotate around the center of the skull; hold Alt or Option and drag to roll the camera. Wheel to zoom, shift-drag to pan. Arrow keys rotate, Q and E roll, plus and minus zoom. Click to identify anatomy."></canvas><div id="figurepanel" hidden></div>
+<main class="layout"><section class="visual" aria-label="Interactive anatomy"><div class="viewhead"><div><button id="mode3d" aria-pressed="true">◇ 3D Model</button><button id="mode2d" aria-pressed="false">▧ 2D Figures</button><button id="surgeonView" title="View the posed head from the head of the table, as the seated surgeon sees it">Surgeon's View</button><button id="focusChange">Focus Change</button><button id="compareChange" aria-pressed="false">Before</button></div></div><div id="viewport"><figure id="scopeView" hidden><canvas width="512" height="512" tabindex="0" role="img" aria-label="Fixed simulated endoscopic view"></canvas><figcaption>Operative Endoscope</figcaption></figure><canvas id="canvas" tabindex="0" aria-label="3D sellar regional anatomy. Drag to rotate around the center of the skull; hold Alt or Option and drag to roll the camera. Wheel to zoom, shift-drag to pan. Arrow keys rotate, Q and E roll, plus and minus zoom. Click to identify anatomy."></canvas><div id="figurepanel" hidden></div>
 <details class="floating" id="layerControls"><summary>Layers &amp; View</summary><div class="layer-content"><button id="recommendedView">Recommended View</button><details id="positionControls" class="position-controls"><summary class="position-heading" id="positionHeading">Patient Position</summary><div class="pose-toggle" role="group" aria-label="Head position"><button id="poseAnatomical" aria-pressed="true" title="Neutral supine head">Anatomical</button><button id="poseOperative" aria-pressed="false" title="Head turned and extended for the approach">Operative</button></div><div class="pose-slider"><label for="poseRotation" title="Turn of the head away from the operative side, about the patient's long axis">Head Rotation<output>0°</output></label><input id="poseRotation" data-pose="rotation" type="range" min="0" max="70" step="1" value="5"></div><div class="pose-slider"><label for="poseExtension" title="Extension: the vertex drops toward the floor">Extension (Vertex Down)<output>0°</output></label><input id="poseExtension" data-pose="extension" type="range" min="-10" max="40" step="1" value="20"></div><div class="pose-slider"><label for="poseLateral" title="Lateral flexion: positive tilts the vertex toward the contralateral shoulder">Lateral Flexion<output>0°</output></label><input id="poseLateral" data-pose="lateral" type="range" min="-20" max="30" step="1" value="0"></div><div class="pose-actions"><button id="poseReset" class="twod" title="Default operative pose: 5° rotation, neutral extension, no lateral flexion">Default 5° / 0°</button><button id="surgeonViewPanel" class="twod">Surgeon's View</button></div><label title="Schematic Mayfield-type head holder and table edge, shown in room-fixed views">Head Holder &amp; Table<input id="poseProps" type="checkbox" checked></label><div class="pose-note">Slight rotation and neutral extension are illustrative; tailor to the target. Holder, pins and table are schematic.</div></details><label title="Illustrative instrument entry direction; not a planned trajectory">Instrument Illustration<input id="instruments" type="checkbox" checked></label><label for="palette">Colors</label><select id="palette" title="Surgical: lifelike tissue shading with decorative surface texture. Atlas: the original teaching colors."><option value="surgical">Surgical (lifelike)</option><option value="atlas">Atlas (teaching colors)</option></select><div class="layer-caption">Relevant: operative structures · All: available head anatomy</div><div class="layer-columns"><span>Layers</span><span>Relevant</span><span>All</span></div><div class="layer-row"><span><i class="swatch" data-swatch="skin" style="background:#d9a184"></i>Scalp Skin</span><input type="checkbox" data-layer="skin" aria-label="Relevant scalp skin" checked><input type="checkbox" data-all-layer="skin" aria-label="All available head scalp skin"></div><div class="layer-row"><span><i class="swatch" data-swatch="galea" style="background:#d8dad3"></i>Galea</span><input type="checkbox" data-layer="galea" aria-label="Relevant galea" checked><input type="checkbox" data-all-layer="galea" aria-label="All available head galea"></div><div class="layer-row"><span><i class="swatch" data-swatch="pericranium" style="background:#dcd6e4"></i>Pericranium</span><input type="checkbox" data-layer="pericranium" aria-label="Relevant pericranium" checked><input type="checkbox" data-all-layer="pericranium" aria-label="All available head pericranium"></div><div class="layer-row"><span><i class="swatch" data-swatch="bone" style="background:#e2d5b8"></i>Bone</span><input type="checkbox" data-layer="bone" aria-label="Relevant bone" checked><input type="checkbox" data-all-layer="bone" aria-label="All available head bone"></div><div class="layer-row"><span><i class="swatch" data-swatch="brain" style="background:#bca99d"></i>Gland and tumor</span><input type="checkbox" data-layer="brain" aria-label="Relevant brain" checked><input type="checkbox" data-all-layer="brain" aria-label="All available head brain"></div><div class="layer-row"><span><i class="swatch" data-swatch="muscle" style="background:#b87367"></i>Nasal mucosa</span><input type="checkbox" data-layer="muscle" aria-label="Relevant muscles" checked><input type="checkbox" data-all-layer="muscle" aria-label="All available head muscles"></div><div class="layer-row"><span><i class="swatch" data-swatch="fascia" style="background:#a4c7ba"></i>Graft</span><input type="checkbox" data-layer="fascia" aria-label="Relevant superficial fascia" checked><input type="checkbox" data-all-layer="fascia" aria-label="All available head superficial fascia"></div><div class="layer-row"><span><i class="swatch" data-swatch="arteries" style="background:#dd6268"></i>Arteries</span><input type="checkbox" data-layer="arteries" aria-label="Relevant arteries" checked><input type="checkbox" data-all-layer="arteries" aria-label="All available head arteries"></div><div class="layer-row"><span><i class="swatch" data-swatch="veins" style="background:#5f6fae"></i>Veins</span><input type="checkbox" data-layer="veins" aria-label="Relevant veins" checked><input type="checkbox" data-all-layer="veins" aria-label="All available head veins"></div><div class="layer-row"><span><i class="swatch" data-swatch="nerves" style="background:#f2d776"></i>Nerves</span><input type="checkbox" data-layer="nerves" aria-label="Relevant nerves" checked><input type="checkbox" data-all-layer="nerves" aria-label="All available head nerves"></div><div class="layer-row"><span><i class="swatch" data-swatch="dura" style="background:#95b7bb"></i>Dura</span><input type="checkbox" data-layer="dura" aria-label="Relevant dura" checked><input type="checkbox" data-all-layer="dura" aria-label="All available head dura"></div><label>Procedure<input id="procedure" type="checkbox" checked></label><label for="side">Procedure Side / Context</label><select id="side"><option value="right">Right</option><option value="both">Both · midline procedure</option><option value="left">Left</option></select><div id="openingControl"><label for="opening">Stage Progress<output id="openingValue">100%</output></label><input id="opening" type="range" min="0" max="100" value="100"><button id="replay" class="twod">Replay</button></div><div class="compactnote">Surgical colors add decorative surface texture and baked shading. Nasal lining, lesion and reconstruction are illustrative.</div></div></details>
 <div id="orientGizmo" aria-hidden="true"><svg viewBox="-50 -50 100 100"></svg></div><div class="viewtools" id="viewTools"><button data-view="anterior">Anterior</button><button data-view="right">Right</button><button data-view="left">Left</button><button data-view="posterior">Posterior</button><button data-view="superior">Top</button><button id="resetView">Reset View</button></div><div class="mobile-model-dock" id="mobileModelDock"></div><svg id="labelLines" aria-hidden="true"></svg><div id="stepLabels"></div><div id="popup" hidden></div><div id="noGL" hidden></div><div id="loading" class="loadstatus">Loading embedded anatomy…</div></div>
 <div class="statusbar" id="stepStatus"><div><span id="stagecaption"></span><small id="visualnote">Reference anatomy with illustrative procedure states.</small></div><div class="pager" id="stepPager"><button id="previous" aria-label="Previous step">←</button><span id="stagecount"></span><button id="next" aria-label="Next step">→</button></div></div><button type="button" class="reading-toggle" aria-pressed="false" aria-label="Expand reading panel" title="Expand reading panel">‹</button></section>
@@ -3052,7 +3052,7 @@ html.library-preview #pterionalOperativeVideo {display:none}
 <div class="scroll" id="papers-panel" role="tabpanel" aria-labelledby="tab-papers" hidden><div id="conflict" class="warning" hidden></div>
 <div id="papers"></div></div>
 </aside></main><div id="planLive" aria-live="polite"></div>
-<dialog id="credits"><button class="creditlink" id="creditsClose" style="float:right">Close</button><h3>Sources & Model Limits</h3><p>Midline binostril approach to a pituitary macroadenoma. The example shows one repair for a persistent small CSF leak. The separate revision recording shows a different clinical course.</p><p>Z-Anatomy, CC BY-SA 4.0 · BodyParts3D, DBCLS, CC BY-SA 2.1 Japan. The skull, external landmarks and scalp share the Pterional coordinate system. The regional export includes the paired carotids, cavernous sinuses, optic nerves and chiasm. Gland compression, nasal soft tissues, sinus walls, tumor, dural opening, pedicle and reconstruction are illustrative. Instruments show short working ends. Section views omit overlying anatomy. The endoscope has independent controls and an illustrative field of view.</p><p>Chu and Oyesiku, 2015. Left-eye frames and playback for private study. No redistribution rights assumed.</p><details class="operative-video-file"><summary>Load local MP4 for the current recording</summary><input id="pterionalVideoFile" type="file" accept="video/mp4" aria-label="Load the matching operative video MP4"></details><button class="smallbutton" id="manifestDownload">Download full mesh provenance</button></dialog>
+<dialog id="credits"><button class="creditlink" id="creditsClose" style="float:right">Close</button><h3>Sources & Model Limits</h3><p>Midline binostril approach to a pituitary macroadenoma. The example shows one repair for a persistent small CSF leak. The separate revision recording shows a different clinical course.</p><p>Z-Anatomy, CC BY-SA 4.0 · BodyParts3D, DBCLS, CC BY-SA 2.1 Japan. The skull, external landmarks and scalp share the Pterional coordinate system. The regional export includes the paired carotids, cavernous sinuses, optic nerves and chiasm. Gland compression, nasal soft tissues, sinus walls, tumor, dural opening, pedicle and reconstruction are illustrative. Instruments show short working ends. Section views omit overlying anatomy. The endoscope has a fixed view for each step. Select visible anatomy to identify it.</p><p>Chu and Oyesiku, 2015. Left-eye frames and playback for private study. No redistribution rights assumed.</p><details class="operative-video-file"><summary>Load local MP4 for the current recording</summary><input id="pterionalVideoFile" type="file" accept="video/mp4" aria-label="Load the matching operative video MP4"></details><button class="smallbutton" id="manifestDownload">Download full mesh provenance</button></dialog>
 <script src="assets/pituitary/atlas.js"></script><script src="assets/pterional-external-landmarks.js"></script><script>(async () => {
     'use strict';
     const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -3364,14 +3364,38 @@ const boards={
  review:[['New visual decline after surgery','An expanding hematoma in the sellar cavity can compress the chiasm. This is an urgent postoperative assessment even after a reassuring operative view.'],['Thirst and large volumes of dilute urine','Consider impaired vasopressin release. Assess the fluid balance, serum sodium and urine concentration together before attributing polyuria to posterior pituitary injury.']]
 };
 const frameNotes={15:'Preoperative MRI and revision history',106:'Exposed sellar field after the nasal approach',111:'Work on the sellar surface',119:'Widening the exposure',134:'Sharp opening of the overlying tissue',174:'Mobilization of exposed tissue',191:'Ring curettage of the lesion',220:'Fragment delivery',259:'Further curettage within the cavity',297:'Smooth membrane during deeper dissection',326:'Inspection of a recess',351:'Further tissue removal',373:'Application of topical material',382:'Reassessment of the cavity',395:'Reported outcome and reconstruction'};
+function publishedFigure(step) {
+    const nasal = ['prep','survey','lateral','ostia','donor','septectomy','ostial','drill','widen','septa','mucosa','clear'].includes(step.id);
+    const figure = nasal ? 2 : ['plan','position','review'].includes(step.id) ? 1 :
+        ['upper','inspect','hemostasis','leak'].includes(step.id) ? 3 : 2;
+    const article = nasal ? '1007883' : '812468';
+    const file = nasal ? 'fsurg-09-1007883' : 'fonc-11-812468';
+    const journal = nasal ? 'surgery/articles/10.3389/fsurg.2022.1007883' : 'oncology/articles/10.3389/fonc.2021.812468';
+    const page = figure === 3 ? 6 : figure + 2;
+    const views = {
+        1: ['Sellar MRI', 'Compare the gland position in C with the postoperative stalk and optic apparatus in E and F. The displacement in this patient differs from the model.'],
+        2: ['Sellar exposure and resection', 'A and B show the tumor after dural opening. C shows the lateral boundary after debulking.'],
+        3: ['Tumor interface and cavity', 'Compare the tissue planes in A–D with the protected gland and hemostatic material in E and F.']
+    };
+    if (nasal) views[2] = ['Nasal access', 'Panel A shows the binostril corridor used here. Panel B illustrates a different approach that preserves more of the left septal lining.'];
+    if (['inlay','repair'].includes(step.id)) views[2] = ['Layered reconstruction', 'Compare the inner membrane in E with the vascularized flap covering the defect in F.'];
+    return {
+        label: 'Figure ' + figure + ' · ' + views[figure][0],
+        takeaway: views[figure][1],
+        credit: nasal ? 'Zhu et al. Frontiers in Surgery (2022) 9:1007883' : 'Zhou et al. Frontiers in Oncology (2022) 11:812468',
+        license: 'CC BY', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+        image: 'https://www.frontiersin.org/files/Articles/' + article + '/xml-images/' + file + '-g00' + figure + '.webp',
+        url: 'https://www.frontiersin.org/journals/' + journal + '/pdf#page=' + page
+    };
+}
 function stepFigures(s){
  const ids=[+s.still];if(s.id==='lower')ids.push(220);if(s.id==='inspect')ids.push(351);
  const plate=stage<2||s.id==='review'?'relationships':stage<5||s.id==='clear'?'nasal':stage<8?'ostia':stage<10?(config.entry==='ostia'?'natural':'rostrum'):stage<17?'sella':stage>=25?'repair':'relationships';
  const [label,takeaway,page]=anatomyPlates[plate];
  const diagram={image:'assets/pituitary/'+plate+'.jpg',label:label+' · anatomical illustration',takeaway,credit:'Z-Anatomy and BodyParts3D · adapted teaching view · '+ 'Schwartz and Anand, p. '+page+' for comparison',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',license:'CC BY-SA 4.0',url:atlasURL+'#page='+page};
  const stills=ids.map(t=>({paper:'5',image:'assets/pituitary/f'+t+'.jpg',related:!['plan','thin','bone','incise','lower','inspect','hemostasis','review'].includes(s.id),label:'Revision recording · '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),takeaway:frameNotes[t]+'. '+(['sample','sides','upper','leak'].includes(s.id)?studyPrompts[s.id] + ' ':'')+(t===106?'The nasal and sphenoid stages precede this view.':t===395?'Flap placement is described on the slide and is not filmed.':'Operative comparison from a separate case.'),credit:'Chu and Oyesiku · 2015 · left-eye still',url:'https://www.youtube.com/watch?v=Q0gLfDaQSUk&t='+t+'s'}))
- if(location.protocol!=='file:')return [diagram];
- return stage<14||stage>=25?[diagram,...stills]:[...stills,diagram]
+
+ return [publishedFigure(s), diagram, ...(location.protocol === 'file:' ? stills : [])]
 }
 const studyPrompts={
  "plan": "Compare the revision MRI with the diagram. The simulated adenoma sits centrally and displaces the gland posteriorly. Prior treatment makes the margin harder to identify in the recorded case.",
@@ -3487,7 +3511,7 @@ card.querySelector('button').onclick=()=>jump(p.step);$('#papers').append(card)}
         for (const image of panel.querySelectorAll('.source-figure-image img')) {
             image.addEventListener('error', () => {
                 const message = document.createElement('p');
-                message.textContent = 'The bundled figure could not load. Open the published source below.';
+                message.textContent = 'Image unavailable. Open the source below to see the figure.';
                 image.closest('a').replaceWith(message);
             }, { once: true });
         }
@@ -3588,7 +3612,7 @@ else $('#pterionalVideoStatus').textContent='Load the matching MP4 from About.';
     // with that framing untouched glides on to the new step's recommended (head-framed) view, so the walkthrough
     // returns to the anatomy, which then looks as it did before positioning existed.
     const changed = activeStepId !== steps[stage].id;
-    if (changed) scopeCamera = null;
+
     if(changed&&!cameraExplicit&&!roomCameraAuto&&stage!==1&&steps.find(s=>s.id===activeStepId)?.view.zoom!==steps[stage].view.zoom)glideCamera(stepView(steps[stage]),750);
     if (changed && steps[stage].change === 'position' && $('#positionControls'))
         $('#positionControls').open = true; if (changed && !cameraExplicit && steps[stage].change === 'position') {
@@ -3923,29 +3947,25 @@ function regionSurfaceAnchor(m){
     }
     // Move the screen-space center only, leaving orbit, zoom and the scope camera unchanged.
     function scopeCompositionShift() { return showScopeView() ? .24 : 0; }
-    let scopeCamera = null;
+
     function scopePass() {
         const panel = $('#scopeView'), step = steps[stage]?.id;
 const spec=scopeViews[step];
         panel.hidden = !showScopeView();
         if (panel.hidden) return null;
         const lens = panel.querySelector('canvas');
-        lens.setAttribute('aria-label', 'Endoscopic view of ' + spec.label +
-            '. Drag to orbit, Alt or Option-drag to roll, Shift-drag to pan, and scroll to zoom. Home resets the view.');
+        lens.setAttribute('aria-label', spec.label + '. Fixed endoscope. Select anatomy to identify it.');
         const sign = sideSign();
-        if (scopeCamera?.spec !== spec || scopeCamera.side !== sign) {
-            scopeCamera = { spec, side: sign, q: qLook(spec.eye,[0,1,0]), pan: [0, 0], zoom: spec.zoom };
-        }
         const target = typeof spec.target === 'function' ? spec.target() :
             [spec.target[0] * sign, ...spec.target.slice(1)];
         return {
-            M: qMat(scopeCamera.q),
+            M: qMat(qLook(spec.eye,[0,1,0])),
             target,
             distance: spec.distance,
             showCortex: spec.showCortex,
             cortexDisplacement: spec.cortexDisplacement || 0,
-            zoom: scopeCamera.zoom,
-            pan: scopeCamera.pan,
+            zoom: spec.zoom,
+            pan: [0, 0],
             lens,
         };
     }
@@ -4412,21 +4432,18 @@ let pickTarget=null;
     });
 
     const scopeLens = $('#scopeView canvas');
-    bindCameraGestures(scopeLens, new Map(), {
-        ready: () => !!scopeCamera && showScopeView(),
-        rotate: (dx, dy, sensitivity) => { scopeCamera.q = trackballRotation(scopeCamera.q, dx, dy, sensitivity); },
-        roll: angle => { scopeCamera.q = rolledRotation(scopeCamera.q, angle); },
-        zoom: factor => { scopeCamera.zoom = cameraZoom(scopeCamera.zoom, factor); },
-        pan: (dx, dy) => moveCameraPan(scopeCamera.pan, dx, dy, scopeCamera.spec.distance, scopeCamera.zoom, scopeLens.clientHeight),
-        height: () => scopeLens.clientHeight,
-        rollCenter: rect => {
-            const unit = scale * scopeCamera.zoom * rect.height / (2 * scopeCamera.spec.distance);
-            return [rect.width / 2 + scopeCamera.pan[0] * unit, rect.height / 2 - scopeCamera.pan[1] * unit];
-        },
-pick:pickLens,clear:clearSelection,interact:markInteraction,
-        reset: () => { scopeCamera = null; },
-        refreshPicking: false
+    let lensPress = null;
+    scopeLens.addEventListener('pointerdown', event => {
+        lensPress = event.isPrimary && event.button === 0 ? event : null;
     });
+    scopeLens.addEventListener('pointercancel', () => { lensPress = null; });
+    scopeLens.addEventListener('pointerup', event => {
+        const start = lensPress;
+        lensPress = null;
+        if (start && start.pointerId === event.pointerId &&
+            Math.hypot(event.clientX - start.clientX, event.clientY - start.clientY) < 5) pickLens(event);
+    });
+    scopeLens.addEventListener('wheel', event => event.preventDefault(), {passive:false});
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); available = false; $('#noGL').hidden = false; });
     canvas.addEventListener('webglcontextrestored', () => location.reload());
     new ResizeObserver(() => { updateMobilePanelHeight(); render(); }).observe(host);
