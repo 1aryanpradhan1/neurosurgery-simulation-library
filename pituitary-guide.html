@@ -3352,7 +3352,8 @@ const papers=[
  ['Schwartz TH, Anand VK. pp. 9–11, 25','Endoscopic Skull Base and Pituitary Approaches: A Step-by-Step Guide for Surgical Instruction and Cadaveric Dissection','','Figures 1–7 map the corridor. Figures 31–32 show flap harvest and reconstruction.','ostia',atlasURL],
  ['Phillips N, Nix P. Acta Neurochir. 2016;158:1983–1985','How I do it – endoscopic endonasal approach for pituitary tumour','10.1007/s00701-016-2916-z','An example of inferior debulking, sellar inspection and flap coverage with an additional inlay for persistent low flow.','inlay','https://pmc.ncbi.nlm.nih.gov/articles/PMC5025490/'],
  ['Chu J, Oyesiku N. Neurosurgery. 2015;11 Suppl 3:467','Endoscopic Transsphenoidal Pituitary Surgery: Recurrent Pituitary Adenoma: 3-Dimensional Operative Video','10.1227/NEU.0000000000000865','The revision recording starts after nasal exposure. The linked intervals show comparable maneuvers. Exact tumor compartments and leak grade cannot be inferred from the frames.','lower','https://pubmed.ncbi.nlm.nih.gov/26284352/']
-].map(([citation,title,doi,summary,step,url],i)=>({citation,title,doi,summary,step,url,id:String(i+1),kind:['Consensus','Operative workflow','Dissection atlas','Technical note','Revision video'][i]}));
+,['Agosti E et al. J Neurol Surg B Skull Base. 2023;84(4):361–374','Anatomical Step-by-Step Dissection of Complex Skull Base Approaches for Trainees: Surgical Anatomy of the Endoscopic Endonasal Approach to the Sellar and Parasellar Regions','10.1055/a-1869-7532','Figure 1A–L shows the nasal corridor, sphenoid exposure and normal gland in a cadaveric dissection.','survey','https://pmc.ncbi.nlm.nih.gov/articles/PMC10317571/']
+].map(([citation,title,doi,summary,step,url],i)=>({citation,title,doi,summary,step,url,id:String(i+1),kind:['Consensus','Operative workflow','Dissection atlas','Technical note','Revision video','Surgical anatomy'][i]}));
 const relevant=p=>p.id!=='5',publicSummaries={};
 function jump(id){setTab('steps');activate(Math.max(0,ix(id)));applyRecommendedView()}
 function chooseIndication(key,value){choose({entry:value});jump(value==='ostia'?'ostial':'drill')}
@@ -3362,6 +3363,27 @@ const boards={
  sides:[['A lateral fragment moves with the artery. What changes?','The loss of a separable plane increases vascular risk. Reconsider the intended extent and document a planned residual if appropriate.'],['Does a clear central view exclude invasion?','No. Tumor may extend laterally behind a fold or across the cavernous wall. Compare angled inspection with the preoperative MRI.']],
  leak:[['Why can fluid escape through the nose?','Arachnoid disruption can connect the suprasellar cistern to the sphenoid sinus through the opened dura and bone.'],['Does a dry cavity exclude a leak?','A membrane fold can temporarily plug a small defect. Reinspect after irrigation clears and coordinate a pressure check when appropriate.']],
  review:[['New visual decline after surgery','An expanding hematoma in the sellar cavity can compress the chiasm. This is an urgent postoperative assessment even after a reassuring operative view.'],['Thirst and large volumes of dilute urine','Consider impaired vasopressin release. Assess the fluid balance, serum sodium and urine concentration together before attributing polyuria to posterior pituitary injury.']]
+};
+const localDissection = true;
+const panelSteps = {
+    prep:'A', survey:'AC', lateral:'AB', ostia:'BC', donor:'CDE', septectomy:'G',
+    ostial:'BF', drill:'FG', widen:'FG', septa:'GH', mucosa:'HI', bounds:'I',
+    doppler:'IJ', thin:'IJ', bone:'J', veins:'J', incise:'JK', sample:'K',
+    lower:'L', sides:'JK', inspect:'KL', clear:'A'
+};
+const dissectionPanels = {
+    A:['Middle nasal corridor','The septum and middle turbinate frame the nasal passage. The inferior turbinate lies below.'],
+    B:['Sphenoid ostium','Find the opening between the superior turbinate and the septum after lateralization of the middle turbinate.'],
+    C:['Posterior septal artery','Trace the branch below the ostium toward the septum. It supplies the flap pedicle.'],
+    D:['Rescue flap incision','The authors show a limited rescue incision. Compare its relationship to the artery with the full flap modeled in this guide.'],
+    E:['Reflected septal lining','The cadaveric rescue flap turns downward. The simulation illustrates outward displacement of a full flap.'],
+    F:['Unilateral sphenoid exposure','Compare the exposed sella and clival recess with the septum still visible on the opposite side.'],
+    G:['Common sphenoid opening','The posterior septectomy connects the two passages. The sphenoid septum remains visible centrally.'],
+    H:['Sinus septa reduced','Compare the exposed sella and clival recess after reduction of the bony partitions.'],
+    I:['Sellar boundaries','Locate the sella between the carotid prominences. The opticocarotid recesses lie above and lateral to it.'],
+    J:['Sellar dura','Identify the carotid arteries and cavernous sinuses alongside the dura. The authors illustrate a C-shaped incision. The simulation uses crossing cuts.'],
+    K:['Anterior pituitary','This cadaveric view shows normal gland between the cavernous sinuses. Use it to distinguish gland anatomy from the tumor in the operative paper.'],
+    L:['Inferior gland margin','The instrument elevates the normal gland to demonstrate the posterior lobe. This is a dissection for orientation, distinct from tumor debulking.']
 };
 function publishedFigure(step) {
     const nasal = ['prep','survey','lateral','ostia','donor','septectomy','ostial','drill','widen','septa','mucosa','clear'].includes(step.id);
@@ -3388,7 +3410,19 @@ function publishedFigure(step) {
     };
 }
 function stepFigures(step) {
-    return [publishedFigure(step)];
+    const letters = localDissection ? panelSteps[step.id] : '';
+    if (!letters) return [publishedFigure(step)];
+    const figures = Array.from(letters, letter => {
+        const [title, takeaway] = dissectionPanels[letter];
+        return {
+            label: 'Figure 1' + letter + ' · ' + title, takeaway,
+            image: 'assets/pituitary/agosti/' + letter + '.png',
+            credit: 'Agosti et al. J Neurol Surg B Skull Base. 2023;84:361–374, p. 363 · Cadaveric dissection · © 2022 Thieme',
+            url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10317571/#F1'
+        };
+    });
+    if (['sample','lower','sides','inspect'].includes(step.id)) figures.unshift(publishedFigure(step));
+    return figures;
 }
 const studyPrompts={
  "plan": "Compare the preoperative and postoperative MR images in Figure 1. Locate the gland in panel C and the optic apparatus in panels E and F.",
@@ -3404,7 +3438,7 @@ const studyPrompts={
  "widen": "Compare the entry options at this step. Both now lead into one shared field. The revision video begins its operative portion after this exposure.",
  "septa": "Look at the partition in profile and trace its attachment toward the sinus wall. The simulated attachment represents one configuration.",
  "mucosa": "Toggle Before to distinguish the mucosal layer from the underlying convexity. The bone is still present at the end of this step.",
- "bounds": "Identify the two lateral prominences, the midline bulge and the recess below it. Compare the intact surface with the later exposure in Figure 2.",
+ "bounds": "Identify the two lateral prominences, the midline bulge and the recess below it. Find the opticocarotid recesses above the sellar prominence.",
  "doppler": "Switch off bone briefly to compare the probe position with the vessel in depth. The model does not generate a Doppler signal.",
  "thin": "Compare the working end of the drill with the small central opening. The recording shows surface work in a previously operated field.",
  "bone": "Compare the bony window with the intact dura beneath it. The dural opening comes later and has a smaller diameter.",
@@ -3423,7 +3457,7 @@ const studyPrompts={
  "review": "Read the outcome slide alongside the preoperative images. Separate the visual, endocrine and reconstruction outcomes of this recurrent case from the goals of the simulated operation."
 };
 function studyNotes(s,i){
- const refs=[...new Set((i?s.refs:'12345')+(i>=14?'5':'3'))].map(paperById);
+ const refs=[...new Set((i?s.refs:'12345')+(i>=14?'5':'3')+(panelSteps[s.id]?'6':''))].map(paperById);
  const prompt=studyPrompts[s.id];
  return '<details class="study-notes"><summary>Details</summary><section data-resident="junior"><h4>Anatomy and rationale</h4><p>'+escape(s.junior)+'</p><p><strong>Check your understanding.</strong> '+escape(s.check)+'</p></section><section data-resident="senior"><h4>Operative judgment and complications</h4><p>'+escape(s.senior)+'</p><p><strong>Case discussion.</strong> '+escape(s.discussion)+'</p></section><p>'+prompt+' '+refs.map(p=>sourceLink(p.url,'['+p.id+']')).join(' ')+'</p><div data-resident="senior">'+(boards[s.id]||[]).map(([q,a])=>'<details><summary>Board review · '+q+'</summary><p>'+a+'</p></details>').join('')+'</div><h4>Sources for this step</h4><ul class="study-citations">'+refs.map(p=>'<li>'+sourceLink(p.url,p.citation)+'</li>').join('')+'</ul></details>'
 }
