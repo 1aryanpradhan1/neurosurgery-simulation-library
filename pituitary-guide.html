@@ -3364,7 +3364,7 @@ const boards={
  leak:[['Why can fluid escape through the nose?','Arachnoid disruption can connect the suprasellar cistern to the sphenoid sinus through the opened dura and bone.'],['Does a dry cavity exclude a leak?','A membrane fold can temporarily plug a small defect. Reinspect after irrigation clears and coordinate a pressure check when appropriate.']],
  review:[['New visual decline after surgery','An expanding hematoma in the sellar cavity can compress the chiasm. This is an urgent postoperative assessment even after a reassuring operative view.'],['Thirst and large volumes of dilute urine','Consider impaired vasopressin release. Assess the fluid balance, serum sodium and urine concentration together before attributing polyuria to posterior pituitary injury.']]
 };
-const localDissection = true;
+let localDissection = true;
 const panelSteps = {
     prep:'A', survey:'AC', lateral:'AB', ostia:'BC', donor:'CDE', septectomy:'G',
     ostial:'BF', drill:'FG', widen:'FG', septa:'GH', mucosa:'HI', bounds:'I',
@@ -3418,7 +3418,7 @@ function stepFigures(step) {
             label: 'Figure 1' + letter + ' · ' + title, takeaway,
             image: 'assets/pituitary/agosti/' + letter + '.png',
             credit: 'Agosti et al. J Neurol Surg B Skull Base. 2023;84:361–374, p. 363 · Cadaveric dissection · © 2022 Thieme',
-            url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10317571/#F1'
+            url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10317571/'
         };
     });
     if (['sample','lower','sides','inspect'].includes(step.id)) figures.unshift(publishedFigure(step));
@@ -3528,6 +3528,11 @@ card.querySelector('button').onclick=()=>jump(p.step);$('#papers').append(card)}
 
         for (const image of panel.querySelectorAll('.source-figure-image img')) {
             image.addEventListener('error', () => {
+                if (localDissection && image.getAttribute('src').startsWith('assets/pituitary/agosti/')) {
+                    localDissection = false;
+                    if (mode === '2d') showSourceFigures();
+                    return;
+                }
                 const message = document.createElement('p');
                 message.textContent = 'Image unavailable. Open the source below to see the figure.';
                 image.closest('a').replaceWith(message);
