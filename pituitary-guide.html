@@ -3577,8 +3577,7 @@ function syncOperativeVideo(){
  const clip=operativeVideos.revision.clips.find(c=>c[0]===steps[stage].id);
  pendingOperativeSeek=clip?.[1]??null;applyOperativeSeek()
 }
-if(location.protocol==='file:')loadOperativeVideo('revision');
-else $('#pterionalVideoStatus').textContent='Load the matching MP4 from About.';
+loadOperativeVideo('revision');
     function followOperativeVideo(manualSeek = false) {
         if (!operativeVideoId || operativeVideo.seeking || pendingOperativeSeek !== null ||
             $('#pterionalVideoPlayer').hidden || Math.abs(operativeVideo.duration - operativeVideos[operativeVideoId].duration) > 2) return;
