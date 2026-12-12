@@ -4,21 +4,10 @@ This repository contains the static library, procedure guides, operative cases, 
 
 | Task | Where to start |
 | --- | --- |
-| Browse the library | [Home](index.html), [Procedure Library](procedures.html), [Operative Cases](cases.html) |
+| Browse the library | [Home](https://1aryanpradhan1.github.io/neurosurgery-simulation-library/), [Procedure Library](https://1aryanpradhan1.github.io/neurosurgery-simulation-library/procedures.html), [Operative Cases](https://1aryanpradhan1.github.io/neurosurgery-simulation-library/cases.html) |
 | Inspect the canonical implementation | [Pterional Craniotomy](pterional-guide.html) |
 | Set up the reusable anatomy atlas | [One-time anatomy setup](docs/site-sop.md#one-time-anatomy-setup) |
 | Add, review or publish a guide | [Contributor SOP](docs/site-sop.md) |
-| Author a guide with Sol / Astra | [Operative Procedure Website skill](skills/artifact-template-operative-procedure-website/SKILL.md) |
-
-## Local preview
-
-Run from the repository root with Python 3.10 or newer.
-
-```bash
-python3 -m http.server 8768 --bind 127.0.0.1
-```
-
-Open the [local library](http://127.0.0.1:8768/) or the [pterional reference](http://127.0.0.1:8768/pterional-guide.html?clinoid=extra).
 
 ## Check and assemble
 
