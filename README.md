@@ -9,11 +9,3 @@ This repository contains the static library, procedure guides, operative cases, 
 | Set up the reusable anatomy atlas | [One-time anatomy setup](docs/site-sop.md#one-time-anatomy-setup) |
 | Add, review or publish a guide | [Contributor SOP](docs/site-sop.md) |
 
-## Check and assemble
-
-```bash
-python3 tools/assemble_site.py
-python3 tools/assemble_site.py --output /tmp/neurosurgery-site
-```
-
-The assembler stages the static site into a new directory. Use `--include-videos` for local media testing or when video redistribution is authorized. See the SOP for assets, manual checks, and pull requests.
