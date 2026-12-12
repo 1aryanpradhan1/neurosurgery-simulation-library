@@ -151,6 +151,19 @@ const simulations = {
         url: 'retrosigmoid-guide.html',
         keywords: 'suboccipital vestibular schwannoma acoustic neuroma CPA asterion semisitting'
     },
+    'Permanent Shunt Surgery': {
+        title: 'Permanent Shunt Surgery',
+        url: 'permanent-shunt.html',
+        keywords: 'CSF hydrocephalus VP VA VPL LP ventriculoperitoneal ventriculoatrial ventriculopleural lumboperitoneal gallbladder ureter sinus RVSS',
+        variants: [
+            ['Technique', 'route', [
+                ['Laparoscopic ventriculoperitoneal', 'lap'], ['Open ventriculoperitoneal', 'vp'], ['Jugular ventriculoatrial', 'va'],
+                ['Direct atrial revision', 'direct'], ['Thoracoscopic ventriculopleural', 'pleura'],
+                ['Two-incision lumboperitoneal', 'lp'], ['Staged lumboperitoneal', 'staged'], ['Gallbladder', 'gb'],
+                ['Retrograde sinus', 'vs'], ['Ureter', 'vu']
+            ]]
+        ]
+    },
     Pterional: {
         title: 'Pterional Craniotomy',
         url: 'pterional-guide.html',
