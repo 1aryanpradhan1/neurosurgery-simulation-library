@@ -1,6 +1,6 @@
 ---
 name: artifact-template-operative-procedure-website
-description: Build and maintain source-based operative guides in the Neurosurgical Simulation Library using the current Pterional Craniotomy guide as the implementation reference.
+description: Create and update neurosurgical resident simulations with the Pterional layout, level-specific teaching and synchronized media. Build and maintain source-based operative guides in the Neurosurgical Simulation Library using the current Pterional Craniotomy guide as the implementation reference.
 ---
 
 # Operative Procedure Website
@@ -10,6 +10,12 @@ The library’s [pterional-guide.html](../../pterional-guide.html) is the runnab
 The reference contains regional cranial meshes. Use the contributor's reusable anatomy atlas for anatomy beyond the bundled subset. The [one-time atlas setup](../../docs/site-sop.md#one-time-anatomy-setup) is included in this checkout, along with [atlas selection and extraction instructions](assets/source/atlas-tools/anatomy.md).
 
 For an existing guide, edit the affected source in place. Reuse its evidence and geometry; restart research only for a new procedure or unsupported clinical change. Do not regenerate unchanged anatomy for a text, style or input-control edit.
+
+## Required resident guide baseline
+
+Use this checkout as the reference. Follow [Shared runtime and authoring workflow](references/shared-runtime.md) for file ownership, loader attributes, the data contract, shared components, registration, testing and deployment. For every new procedure or case, read [Resident guide specification](references/resident-guide.md) before writing the teaching map or changing code. Use the working Pterional page after the linked-frame rollback. Reuse the shared controls, responsive layout, viewer helpers and study behavior by reference. Replace every case-specific assumption with supported content for the target operation.
+
+Preserve phase navigation, active-step highlighting, focused and full reading, Learn / Rehearse / Test, independent Junior / Senior levels, anatomy links, Explore anatomy, Quick review, Saved and deep links. Preserve Overview, Guide, Indications and Papers. Overview covers positioning and orientation, key landmarks, major phases, critical decisions, common pitfalls, selected video segments and attending questions. Adapt the evidence and objectives for both levels. Run the acceptance tests in the specification before handoff.
 
 ## Work proportionately
 
@@ -31,7 +37,7 @@ Read the complete supplied technique PDFs and visually inspect the pages contain
 
 Complete the paper-by-paper extraction and disposition audit in the research reference, then make a source-to-step evidence map and procedure plan before modeling. Carry forward every relevant supported detail into the model, steps, views, or supporting source notes. Keep page/figure anchors, evidence limits, source applicability and disagreements in working data. Full-text access is not proof that a particular step, variant or measurement is supported.
 
-Use **one meaningful operative action or anatomical transition per step**, at the granularity of the reference's 27-step positioning-to-closure sequence. Read [the interface and content contract](references/website-contract.md). Match density and importance, not a fixed count: a simpler procedure can need fewer steps and a more complex one more. Do not compress an entire exposure into one card or pad it with trivial actions. Each card has an action title and 2–4 short sentences explaining what happens, the relevant anatomy, and why. Keep study names, citations and user-specific provenance out of Guide prose.
+Use **one meaningful operative action or anatomical transition per step**, at the granularity of the reference's 27-step positioning-to-closure sequence. Read [the interface and content contract](references/website-contract.md). Match density and importance, not a fixed count: a simpler procedure can need fewer steps and a more complex one more. Do not compress an entire exposure into one card or pad it with trivial actions. Each card has an action title and 2–3 short sentences explaining what happens, the relevant anatomy, and why. Keep study names and citations out of the short summary. Put inline citations and Sources for this step in Details. Omit user-specific provenance from the guide.
 
 ## 3. Adapt the working website
 
@@ -41,7 +47,7 @@ Review every case-specific sequence, indication, paper, source text, label ancho
 
 Maintain a page-parity inventory as the procedure is adapted: header, viewport/panel arrangement, tissue palettes and shader uniforms, layered visibility, progressive exposure and reverse closure, flap pose/scrubber/replay, markings and instruments, camera/patient-pose controls, labeling/picking, published source figures, responsive controls and accessibility. For each item, retain the working source implementation or map it to the operation's corresponding anatomy/action; document any anatomically inapplicable item rather than silently deleting it. Keep the renderer and the same visual grammar even for a region such as the cervical spine. For a family of operations, generate only evidence-supported requested choices and confirm that changing each choice changes the sequence, geometry, instruments, source mapping and relevant views. A name or step-text swap over pterional meshes is not a completed adaptation.
 
-For a single procedure, remove the top variant selectors and omit model counts; retain the title, side/context and normal model controls. For a requested family, show clearly labeled top selectors and generate every supported requested combination. Do not carry over the example's 12-model count or its clinoidectomy / temporalis / Sylvian choices. Represent evidence-limited combinations honestly in Papers/Indications; do not imply that selectable combinations have been clinically validated.
+For a single procedure, remove the top variant selectors and omit model counts; retain the title, side/context and normal model controls. For a requested family, place clearly labeled selectors in Approach and generate every supported requested combination. Do not carry over the example's 12-model count or its clinoidectomy / temporalis / Sylvian choices. Represent evidence-limited combinations honestly in Papers/Indications; do not imply that selectable combinations have been clinically validated.
 
 Reuse the camera and gesture implementation in the current reference. The main view keeps a fixed model-space pivot from stable native anatomy bounds. Preserve preset framing, explicit roll, pan, zoom, pinch, picking and camera state during navigation. Keep the operative microscope camera independent and restore its preset when entering a step. For procedures with a microsurgical stage, construct the circular **Operative Microscope** inset as a dedicated WebGL 3D render pass over the real 3D atlas meshes following [microscope-view-guide.html](references/microscope-view-guide.html), [right-trigeminal-mvd.html](../../right-trigeminal-mvd.html), and [pterional-guide.html](../../pterional-guide.html): bind independent orbit/roll/pan/zoom/Home gestures on the circular lens, hide superficial occluding layers and carve a clean deep working cone inside the microscope pass, keep always-on callout badges off both the 3D model and the microscope lens, and unify click-to-identify across both canvases with full-mesh `uSelected` highlighting (in both Surgical and Atlas palettes) and the shared white `#popup` card plus live 3D-projected `#labelLines` leader line. See the [pterional feature contract](references/pterional-library-reference.md).
 
@@ -57,22 +63,15 @@ For a new guide or substantial anatomy or sequence change, use a separate review
 
 ## 5. Deliver
 
-Check and assemble the library with `python3 tools/assemble_site.py` or `python3 tools/assemble_site.py --output <new-output-directory>` from the repository root. The published site is static. The retained `scripts/build_site.py` packages legacy split-format projects with `src/`, `data/` and `static/`. It does not package the current library layout.
+Run `python3 tools/check_library.py` from the checkout and follow the [browser checks](../../docs/architecture.md). Check and assemble the library with `python3 tools/assemble_site.py` or `python3 tools/assemble_site.py --output <new-output-directory>` from the repository root. The published site is static. The retained `scripts/build_site.py` packages legacy split-format projects with `src/`, `data/` and `static/`. It does not package the current library layout.
 
 Deliver the editable guide, runtime assets and relevant registry entries, then verify local HTTP preview and key navigation paths. Package a separate offline guide, ZIP, or 3D export when requested and supported by the source layout. Deployment follows the user’s destination and authorization.
 
 Hand back a runnable preview for contributor review. Report the evidence, anatomy, rendering, and desktop/mobile layout checks completed, along with any items still open. Use the [manual review checklist in the SOP](../../docs/site-sop.md#manual-steps-for-a-new-guide) to guide the handoff. Compare the rendered layout with the live Pterional reference and give the contributor enough information to review the full guide and request corrections before publication.
 
-## Study text, paper figures and skin marking
+## Step teaching and source figures
 
-Keep the short step summary visible (imperative Title Case heading of 3–7 words plus 2–3 sentences, ~30–50 words, explaining what happens, the relevant anatomy, and why—with no per-card 3D/2D buttons), followed by one compact **Details** disclosure (`<details class="study-notes">`). Use medical-student teaching as the default when the task does not specify a learner level. For Junior and Senior options, use the [reference’s reader contract](references/pterional-library-reference.md) and structure every step’s **Details** drawer with four ordered blocks:
-
-1. **Resident-level teaching (`data-resident="junior|senior"`)**:
-   - **Junior (`<h4>Anatomy and rationale</h4>`)**: ~55–80 words (4–6 sentences) teaching anatomical layers, boundaries, imaging landmarks, and why the step works, followed by a 1-sentence **`Check your understanding.`** prompt (~10–20 words) asking the learner to locate or distinguish structures in the 3D model or scan.
-   - **Senior (`<h4>Operative judgment and complications</h4>`)**: ~55–80 words (4–5 sentences) focusing on exposure adequacy, trade-offs, danger zones, stopping criteria, and complication mechanisms, followed by a 1–2 sentence **`Case discussion.`** attending-style prompt (~18–35 words) asking the learner to justify decisions, compare mechanisms, or state contingencies.
-2. **Shared `detail` paragraph**: ~45–80 words (3–5 sentences) explicitly linking the 3D model state, Operative Microscope inset, and 2D figure panels to clinical anatomy, ending with inline bracketed citation links (`[1] [2]`).
-3. **Selective Senior-only `Board review · <question>` (`<div data-resident="senior"><details>`)**: Add 2–5 nested clinical-vignette review blocks (~20–40 words each) only on the highest-stakes steps (e.g., CSF leak pathways, cranial nerve/vascular injury, venous sacrifice, or recurrence mechanisms).
-4. **`<h4>Sources for this step</h4>`**: Bulleted `<ul class="study-citations">` listing the step’s primary references (appending the overview citations on Step 1). Keep the full bibliography in Papers.
+Keep the concise summary, Look for prompt and level-specific disclosure separate from Details. Details contains complementary anatomical teaching, inline citations, selective senior board review and Sources for this step. Do not repeat resident text.
 
 Bundle a verified source image for every step and variant in **2D Figures**. For a paper-specific case, use figures from that paper. When there is no direct illustration, reuse the closest related figure and label it as context. Record the figure and panel, citation, publisher link, source page and license. Check redistribution rights for the intended audience. Render the images as soon as readers open the tab.
 
@@ -82,11 +81,7 @@ Draw black skin ink in the skin mesh’s rest coordinates at the marking step. K
 
 ## Clinical overview and expanded reading
 
-Every completed procedure guide and operative case includes an **Overview** tab with approximately one substantive page of source-supported teaching material. When Junior and Senior Resident modes are enabled, provide two parallel `<article class="clinical-overview" data-resident="junior|senior">` blocks of **~350–400 words each**, structured as **1 `<h2>`, 1 opening `<p>`, and 4 `<h3>` subsections (1 paragraph of ~50–85 words each, no bullet lists)**:
-- **Junior Overview**: Builds a superficial-to-deep anatomical mental map—(1) landmarks and preoperative imaging, (2) tissue planes/layers, (3) comparing microsurgical corridors or strategies, and (4) connecting multilayer closure directly to the postoperative bedside exam.
-- **Senior Overview (`… Planning and Board Review`)**: Works backward from the operative target—(1) defending the indication and imaging, (2) tailoring exposure, corridor trade-offs, and stopping points, (3) localizing complications by operative phase, and (4) practicing an oral-board case defense with contingencies.
-
-Adapt both levels to the specific procedure or article, distinguish reported case findings from general background, cite claims with linked sources, and never invent clinical outcome rates. Write clear, active clinical prose without filler, first-person opinions, or imitating a source's prose.
+Create both resident versions and all seven expandable Overview topics. Use the active sequence for phase and clip links. Place the long comparative reasoning in Indications. Approach contains controls and a link to Indications.
 
 Keep the standard visual-first layout. Provide the small accessible control at the boundary beside the reading panel to expand it to about 60% of the desktop width, shrink the model to the remaining 40%, and restore the original layout on a second activation. Let overview text use the available panel width. On mobile, expand the reading area vertically and keep the controls accessible without overlap. Switching tabs or expanding the reader must preserve the active step and camera. Use the retained reference implementation as the starting point, not a visual approximation.
 
@@ -96,8 +91,6 @@ When an article has an accompanying operative video, especially when an operativ
 
 Extract clear, directly relevant frames at verified timestamps for the 2D Figures view. Use enough frames to show distinct fine steps or meaningful transitions, not a single image for an entire exposure. Map each image to the appropriate step, record its timestamp and observed action, and credit the video title, authors, source link and applicable license. For a single-article operative case, prioritize the accompanying video and the paper's own figures. If a step is not actually shown, label it as not shown and use an appropriately labeled related figure when available; never fabricate a timestamp or present unrelated footage as the action. Check the intended use and applicable reuse rights before bundling frames or publishing; access alone does not establish redistribution rights.
 
-For playable video, follow the [pterional player contract](references/pterional-library-reference.md). Put the disclosure above the reader tabs. Open it by default for a new guide following this reference, leave playback paused, and let the expanded player push the reader down in normal document flow.
-
-Associate clips with stable step and variant IDs and verified times. Distinguish depicted actions from related context. Seek on step selection even with the panel collapsed, using the latest pending target when metadata arrives, and advance the active step automatically as playback crosses mapped timestamps or when the user scrubs the timeline (guarding against seek-feedback loops). Unmapped steps retain the existing player and playhead without a routine notice. Keep the guide usable with optional or unavailable media.
+With authorized footage, keep Operative Video open and paused above the four tabs by default. Follow the resident guide specification for credit, context, source selection, synchronized playback and full-video fallback on unmapped steps. Preserve normal model selection, native video controls and permitted 2D figures. Do not add structure-to-video annotations or the discarded Compare, identification quiz, video Replay or Loop controls.
 
 Verify the full-video review and source-to-step time map, inspect extracted frames, test the disclosure and video controls on desktop and mobile, and check initial, forward, backward, direct step selection and rapid navigation both open and collapsed. Verify timing within a reasonable seek tolerance, state preservation, unavailable timestamps, metadata delays, failed media and keyboard access. Report access, reuse and unverified timestamp limitations honestly. When the user excludes operative case pages from a particular bulk edit, honor that scope for that task.

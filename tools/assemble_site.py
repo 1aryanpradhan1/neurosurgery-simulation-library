@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Check or stage the static Neurosurgical Simulation Library."""
 import argparse
-import base64
 import gzip
 from html.parser import HTMLParser
 import json
-from pathlib import Path, PurePosixPath
 import re
+from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
 import tempfile
@@ -36,7 +35,7 @@ def site_files(root, include_videos):
         path for path in tracked
         if (len(path.parts) == 1 or path.parts[0] in folders)
         and (path.suffix.lower() in PUBLIC_TYPES or path.name in {
-            ".nojekyll", "_headers", "netlify.toml", "ATTRIBUTION.md", "TRANSFALCINE-ATTRIBUTION.md"
+            ".nojekyll", "_headers", "netlify.toml", "ATTRIBUTION.md", "TRANSFALCINE-ATTRIBUTION.md", "RETROSIGMOID-ATTRIBUTION.md"
         })
         and (include_videos or path.suffix.lower() not in VIDEO_TYPES)
     }
@@ -46,8 +45,15 @@ class PageLinks(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = []
+        self.loaders = []
+        self.options = {}
 
     def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if tag == "script" and urlsplit(attrs.get("src", "")).path.endswith("guide/loader.js"):
+            self.loaders.append(attrs)
+        if tag == "input" and attrs.get("type") == "radio":
+            self.options.setdefault(attrs.get("name"), set()).add(attrs.get("value"))
         self.links.extend(value for key, value in attributes if key in {"src", "href", "poster"} and value)
 
 
@@ -70,46 +76,86 @@ def check_link(page, value, files, errors, include_videos):
         errors.add(f"{page}: missing published path: {value}")
 
 
-def verify_reference(html, files, errors, include_videos):
-    chunks = re.findall(r'<script src="(assets/pterional-anatomy-\d+\.js)"></script>', html)
-    manifest = re.search(r'<script id="pterional-manifest" type="application/json">(.*?)</script>', html, re.S)
-    try:
-        if not chunks or manifest is None:
-            raise ValueError("Missing anatomy chunks or manifest")
-        encoded = []
-        for chunk in chunks:
-            payload = re.fullmatch(
-                r'\(window\.pterionalAnatomyChunks \?\?= \[\]\)\.push\("([A-Za-z0-9+/=]+)"\);\s*',
-                (ROOT / chunk).read_text(),
-            )
-            if payload is None:
-                raise ValueError(f"Invalid anatomy chunk: {chunk}")
-            encoded.append(payload[1])
-        meshes = json.loads(gzip.decompress(base64.b64decode("".join(encoded), validate=True)))
-        landmarks_text = (ROOT / "assets/pterional-external-landmarks.js").read_text()
-        landmarks = json.loads(landmarks_text.split("=", 1)[1].strip().removesuffix(";"))
-        expected_chunks = re.search(r"payload\?\.length !== (\d+)", html)
-        expected_landmarks = re.search(r"landmarks\?\.length !== (\d+)", html)
-        if not expected_chunks or len(chunks) != int(expected_chunks[1]):
-            raise ValueError("Anatomy chunk count disagrees with startup")
-        if not expected_landmarks or len(landmarks) != int(expected_landmarks[1]):
-            raise ValueError("External landmark count disagrees with startup")
-        if len(meshes) != json.loads(manifest[1])["structure_count"]:
-            raise ValueError("Mesh count disagrees with the manifest")
-        ids = [mesh["id"] for mesh in meshes + landmarks]
-        if len(ids) != len(set(ids)):
-            raise ValueError("Duplicate reference mesh IDs")
-    except (OSError, KeyError, ValueError, IndexError, EOFError) as error:
-        errors.add(f"{REFERENCE}: {error}")
-    for asset in re.findall(r'"image"\s*:\s*"(assets/[^"]+)"', html):
-        check_link(REFERENCE, asset, files, errors, include_videos)
-    for video in re.findall(r"file: '([^']+\.mp4)'", html):
-        check_link(REFERENCE, "assets/pterional-video-local/" + video, files, errors, include_videos)
+def read_json(path):
+    return json.loads((ROOT / path).read_text())
+
+
+def verify_guide(page, attrs, files, errors, include_videos):
+    """Check the same chunk order, payload shapes and optional data as the shared loader."""
+    def asset(name):
+        check_link(page, name, files, errors, include_videos)
+        path = (ROOT / page.parent / name).resolve().relative_to(ROOT)
+        if path not in files:
+            raise ValueError(f"Missing guide asset {path}")
+        return path
+
+    folder = attrs.get("data-asset-dir", "assets")
+    asset(attrs.get("data-app", folder + "/app.js"))
+    count = int(attrs["data-anatomy-chunks"])
+    if not 0 < count <= 999:
+        raise ValueError("Invalid anatomy chunk count")
+    chunks = [asset(f"{folder}/anatomy-{i:02}.bin") for i in range(1, count + 1)]
+    payload = json.loads(gzip.decompress(b"".join((ROOT / f).read_bytes() for f in chunks)))
+    if "data-manifest-url" in attrs:
+        manifest = read_json(asset(attrs["data-manifest-url"]))
+        meshes, expected = payload, manifest["structure_count"]
+    else:
+        meshes, expected = payload["mesh-data"], int(attrs["data-mesh-count"])
+    if not isinstance(meshes, list) or not meshes or len(meshes) != expected:
+        raise ValueError(f"Expected {expected} meshes")
+    if "data-landmarks" in attrs:
+        raw = (ROOT / "assets/pterional-external-landmarks.js").read_text()
+        landmarks = json.loads(raw.split("=", 1)[1].strip().removesuffix(";"))
+        if len(landmarks) != int(attrs["data-landmarks"]):
+            raise ValueError("External landmark count mismatch")
+        meshes.extend(landmarks)
+    if len({m["id"] for m in meshes}) != len(meshes):
+        raise ValueError("Duplicate mesh IDs")
+    if "data-teaching" in attrs:
+        teaching = read_json(asset(attrs["data-teaching"]))
+        for step in teaching["studyGuide"]["steps"].values():
+            for figure in step.get("figures", []):
+                if figure.get("image"):
+                    check_link(page, figure["image"], files, errors, include_videos)
+        for video in teaching.get("operativeVideos", {}).values():
+            check_link(page, teaching["videoDirectory"] + video["file"], files, errors, include_videos)
+
+
+def check_registries(files, errors, include_videos, options):
+    catalog = read_json("catalog.json")
+    names = [name for group in catalog.values() for name in group]
+    if len(names) != len(set(names)):
+        errors.add("Duplicate procedure name in catalog.json")
+    for name, record in read_json("assets/simulations.json").items():
+        if name not in names or not record.get("title"):
+            errors.add(f"Unlisted or untitled simulation: {name}")
+        route = record["url"]
+        check_link(PurePosixPath("index.html"), route, files, errors, include_videos)
+        inputs = options.get(PurePosixPath(route), {})
+        axes = set()
+        for label, key, choices in record.get("variants", []):
+            values = [value for _, value in choices]
+            if not label or not key or key in axes or not values or len(set(values)) != len(values):
+                errors.add(f"{name}: invalid or repeated variant {key}")
+            axes.add(key)
+            if key in inputs and not set(values) <= inputs[key]:
+                errors.add(f"{name}: unsupported launch values for {key}")
+    raw = (ROOT / "assets/case-articles.js").read_text().strip()
+    articles = json.loads(raw.removeprefix("const articles = ").removesuffix(";"))
+    seen = set()
+    for article in articles:
+        pmid = article["pmid"]
+        if not isinstance(pmid, str) or not pmid.isdigit() or pmid in seen:
+            errors.add(f"Invalid or duplicate PMID: {pmid}")
+        seen.add(pmid)
+        if article.get("simulation"):
+            check_link(PurePosixPath("cases.html"), article["simulation"], files, errors, include_videos)
 
 
 def validate(files, include_videos):
     errors = set()
-    for entry in ("index.html", "procedures.html", "cases.html", "case-simulation.html", REFERENCE):
+    options = {}
+    for entry in ("index.html", "procedures.html", "cases.html", "case-simulation.html", "catalog.json", "assets/simulations.json", "assets/case-articles.js", REFERENCE):
         if PurePosixPath(entry) not in files:
             errors.add(f"Required page absent: {entry}")
     for path in sorted(files):
@@ -122,17 +168,20 @@ def validate(files, include_videos):
             parser.feed(html)
             for link in parser.links:
                 check_link(path, link, files, errors, include_videos)
-            if path == REFERENCE:
-                verify_reference(html, files, errors, include_videos)
-    for registry, pattern in {
-        "assets/procedure-library.js": r"\burl:\s*'([^']+)'",
-        "assets/case-articles.js": r'"simulation":\s*"([^"]+)"',
-    }.items():
-        if PurePosixPath(registry) not in files:
-            errors.add(f"Required registry absent: {registry}")
-            continue
-        for route in re.findall(pattern, (ROOT / registry).read_text()):
-            check_link(PurePosixPath("index.html"), route, files, errors, include_videos)
+            # Shunt routes are populated on family changes, only the first pair is in HTML.
+            if path.name == "permanent-shunt.html":
+                routes = html.partition("const routes={")[2].partition("};")[0]
+                parser.options["route"] = set(re.findall(r"^\s*(\w+):\[", routes, re.M))
+            options[path] = parser.options
+            if path == REFERENCE and len(parser.loaders) != 1:
+                errors.add("The Pterional reference requires one shared loader")
+            for attrs in parser.loaders:
+                try:
+                    verify_guide(path, attrs, files, errors, include_videos)
+                except (OSError, KeyError, ValueError, IndexError, EOFError, TypeError) as error:
+                    errors.add(f"{path}: {error}")
+    if not errors:
+        check_registries(files, errors, include_videos, options)
     if errors:
         raise SystemExit("\n".join(sorted(errors)))
 
@@ -157,7 +206,7 @@ def main():
     args = parser.parse_args()
     files = site_files(ROOT, args.include_videos)
     validate(files, args.include_videos)
-    print(f"Checked {len(files)} site files, registry routes and the pterional anatomy payload.")
+    print(f"Checked {len(files)} site files, registry routes and shared guide payloads.")
     if args.output:
         destination = args.output.resolve()
         stage(files, destination)

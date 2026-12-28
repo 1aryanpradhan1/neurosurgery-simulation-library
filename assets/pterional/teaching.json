@@ -1,0 +1,1316 @@
+{
+  "videoDirectory": "assets/pterional-video-local/",
+  "detailAxes": {"muscle": "muscle", "clinoid": "clinoid"},
+  "lessonAxes": {"clinoid": "clinoid"},
+  "phases": [
+    [
+      "Planning",
+      "orient"
+    ],
+    [
+      "Exposure",
+      "incision"
+    ],
+    [
+      "Craniotomy",
+      "burr-holes"
+    ],
+    [
+      "Skull base",
+      "sphenoid-ridge"
+    ],
+    [
+      "Intradural",
+      "dura"
+    ],
+    [
+      "Closure",
+      "dura-close"
+    ]
+  ],
+  "sectionNames": [
+    "Patient positioning and orientation",
+    "Key anatomical landmarks",
+    "Major operative phases",
+    "Critical decision points",
+    "Common pitfalls",
+    "Selected operative video segments",
+    "Questions to discuss with the attending"
+  ],
+  "studyGuide": {
+    "overviewCitations": [
+      "anatomy",
+      "general"
+    ],
+    "reading": {
+      "label": "Pterional Craniotomy · The Neurosurgical Atlas",
+      "url": "https://www.neurosurgicalatlas.com/volumes/cranial-approaches/pterional-craniotomy"
+    },
+    "steps": {
+      "orient": {
+        "citations": [
+          "anatomy"
+        ],
+        "detail": "The pterional approach is a frontotemporal route to the lateral and basal surfaces of the brain. Its landmark, the pterion, is the junction of the frontal, parietal, temporal and sphenoid bones. Rotate the skull to see how the pterion lines up with the Sylvian fissure, the cleft separating the frontal and temporal lobes. A window here can provide a line of sight to the middle cerebral artery or the optic and carotid region, depending on the direction of the approach.",
+        "figures": [
+          {
+            "paper": "anatomy",
+            "label": "Figure 1",
+            "takeaway": "Bony landmarks at the pterion.",
+            "image": "assets/source-figures/pterional/71876-figure-1.png",
+            "url": "https://www.cureus.com/articles/21245-immersive-surgical-anatomy-of-the-pterional-approach",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "paper": "anatomy",
+            "label": "Figure 2",
+            "takeaway": "Suture anatomy along the frontotemporal window.",
+            "image": "assets/source-figures/pterional/71877-figure-2.png",
+            "url": "https://www.cureus.com/articles/21245-immersive-surgical-anatomy-of-the-pterional-approach",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "position": {
+        "citations": [
+          "anatomy",
+          "corridors"
+        ],
+        "detail": "A rigid head holder maintains the relationship between the skull and the operative field. Turning the head away from the approach side places the frontotemporal region uppermost. Extension changes the slope of the frontal skull base and how gravity acts on the frontal lobe. Compare the posed head with the sphenoid wing in the model to see how this changes the line of sight.",
+        "figures": [
+          {
+            "paper": "corridors",
+            "label": "Figure 2A",
+            "takeaway": "Cadaver setup and the marked frontotemporal line.",
+            "image": "assets/source-figures/pterional/fneur-17-1736101-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13096834/#F2",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "paper": "focused-sylvian",
+            "label": "Figure 1",
+            "takeaway": "Position and skin marking in the focused Sylvian variant.",
+            "image": "assets/source-figures/pterional/701_2025_6423_fig1_html.jpg",
+            "url": "https://link.springer.com/article/10.1007/s00701-025-06423-9#Fig1",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "prepare": {
+        "citations": [
+          "anatomy",
+          "corridors"
+        ],
+        "detail": "The curving frontotemporal mark starts near the zygomatic arch just ahead of the ear and arcs behind the hairline toward the midline. The planned curve leaves enough scalp to reflect forward over the forehead. The superficial temporal artery runs in the superficial tissues in this region. In the model, the black ink follows the skin when the incision separates and the flap moves.",
+        "figures": [
+          {
+            "paper": "corridors",
+            "label": "Figure 2A",
+            "takeaway": "The marked skin line on the cadaver specimen.",
+            "image": "assets/source-figures/pterional/fneur-17-1736101-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13096834/#F2",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "sterile": {
+        "citations": [
+          "general",
+          "corridors"
+        ],
+        "detail": "Draping isolates the prepared skin around the planned exposure. The opening in the drapes leaves enough room for the curved incision and for the scalp flap to turn forward without obscuring the zygomatic arch, a useful landmark near the base of the exposure. The surface mark remains visible after the drapes are placed.",
+        "figures": [
+          {
+            "paper": "corridors",
+            "label": "Figure 2A",
+            "takeaway": "The marked scalp is exposed within the drapes.",
+            "image": "assets/source-figures/pterional/fneur-17-1736101-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13096834/#F2",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "incision": {
+        "citations": [
+          "anatomy",
+          "corridors"
+        ],
+        "detail": "The first opening passes through the skin and subcutaneous tissue to the galea, the tough fibrous sheet beneath the scalp fat. The superficial temporal vessels run in this superficial compartment and can bleed as the skin opens. Watch the ink split between the two skin edges as the incision develops. The deeper plane used to lift the flap becomes visible at the next step.",
+        "figures": [
+          {
+            "paper": "corridors",
+            "label": "Figure 2A–B",
+            "takeaway": "Surface line followed by exposure of the superficial flap.",
+            "image": "assets/source-figures/pterional/fneur-17-1736101-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13096834/#F2",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "scalp-flap": {
+        "citations": [
+          "anatomy",
+          "corridors"
+        ],
+        "detail": "The galea can slide over the underlying pericranium because loose connective tissue lies between the two layers. Reflecting the scalp and galea together exposes the covering of the bone superiorly and temporal fascia inferiorly. The reflected flap carries superficial vessels. In the myocutaneous variant, watch how the plan keeps the scalp and temporalis connected.",
+        "figures": [
+          {
+            "paper": "corridors",
+            "label": "Figure 2B",
+            "takeaway": "Superficial arterial branches and loose tissue under the galea.",
+            "image": "assets/source-figures/pterional/fneur-17-1736101-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13096834/#F2",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "paper": "anatomy",
+            "label": "Figure 3",
+            "takeaway": "Superficial temporal artery and facial nerve branches.",
+            "image": "assets/source-figures/pterional/71879-figure-3.png",
+            "url": "https://www.cureus.com/articles/21245-immersive-surgical-anatomy-of-the-pterional-approach",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "muscle": {
+        "citations": [
+          "anatomy",
+          "subfascial",
+          "muscles"
+        ],
+        "detail": "The temporal fascia is a tough covering over temporalis, the chewing muscle that fills the temporal fossa. Near the zygomatic arch its layers border small fat pads, which help orient the dissection. The frontotemporal branches of the facial nerve run superficial to the deep fascia in this region and supply muscles that elevate the brow. Compare the reflected fascia with the muscle below it.",
+        "figures": [
+          {
+            "paper": "extra",
+            "label": "Figure 1B–C",
+            "takeaway": "Illustrated subfascial exposure and temporalis mobilization.",
+            "image": "assets/source-figures/pterional/ajns-12-189-g001.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5409364/",
+            "license": "CC BY-NC-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+          },
+          {
+            "paper": "anatomy",
+            "label": "Figure 4",
+            "takeaway": "Relationships of the three temporal fat pads, galea and fascia.",
+            "image": "assets/source-figures/pterional/71885-figure-4.png",
+            "url": "https://www.cureus.com/articles/21245-immersive-surgical-anatomy-of-the-pterional-approach",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "muscle:split": {
+        "citations": [
+          "anatomy",
+          "corridors"
+        ],
+        "detail": "The myocutaneous technique lifts a flap that includes scalp and temporalis. Moving these tissues together avoids developing the same narrow fascial plane used in the subfascial technique. The muscle still has to clear the planned frontotemporal bone window. Compare which tissue moves and how much of the temporal fossa opens in the two variants.",
+        "figures": [
+          {
+            "paper": "anatomy",
+            "label": "Figure 4",
+            "takeaway": "Reference anatomy of the fascial and temporal fat layers. The panel shows anatomy relevant to the alternative exposure.",
+            "image": "assets/source-figures/pterional/71885-figure-4.png",
+            "url": "https://www.cureus.com/articles/21245-immersive-surgical-anatomy-of-the-pterional-approach",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "retract-flap": {
+        "citations": [
+          "anatomy",
+          "corridors"
+        ],
+        "detail": "Reflecting the flap clears the skull surface and creates room for the craniotomy. The zygomatic root is the posterior attachment of the arch to the temporal bone. It helps orient the low temporal portion of the opening. Follow the reflected soft-tissue edge to see whether it still overlaps the intended bone window.",
+        "figures": [
+          {
+            "paper": "corridors",
+            "label": "Figure 2B–D",
+            "takeaway": "Sequential anterior reflection of the soft tissues.",
+            "image": "assets/source-figures/pterional/fneur-17-1736101-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13096834/#F2",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "periosteum": {
+        "citations": [
+          "anatomy",
+          "corridors"
+        ],
+        "detail": "The pericranium is the periosteum on the outside of the cranial vault. Lifting it and mobilizing the temporalis expose the outer table of the frontal and temporal bones. The superior temporal line is a curved ridge that orients the muscle’s attachment. The sphenoid wing lies deeper toward the floor of the exposure.",
+        "figures": [
+          {
+            "paper": "corridors",
+            "label": "Figure 2D–E",
+            "takeaway": "Soft-tissue elevation followed by exposed sphenoid and dura.",
+            "image": "assets/source-figures/pterional/fneur-17-1736101-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13096834/#F2",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "burr-holes": {
+        "citations": [
+          "anatomy",
+          "corridors"
+        ],
+        "detail": "A burr hole passes through the outer table, the cancellous diploë and the inner table of the skull to expose dura. The openings provide access for separating the dura and for starting the cuts that outline the bone flap. Use the zygomatic root and temporal line to relate each opening to the final shape of the flap. The cited dissection illustrates one possible layout.",
+        "figures": [
+          {
+            "paper": "corridors",
+            "label": "Figure 2E",
+            "takeaway": "Appearance of the exposure after burr holes and craniotomy.",
+            "image": "assets/source-figures/pterional/fneur-17-1736101-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13096834/#F2",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "bone-edges": {
+        "citations": [
+          "general",
+          "anatomy"
+        ],
+        "detail": "The diploë is the vascular cancellous layer between the compact tables of the calvarium. Blood from its channels can collect around a burr hole and obscure the inner table. Once the rim is visible, the surgeon can tell where bone ends and dura begins. In the model, compare the exposed edge with the broader dural surface revealed after the flap is lifted.",
+        "figures": [
+          {
+            "paper": "anatomy",
+            "label": "Figure 6",
+            "takeaway": "The middle meningeal artery courses on the inner skull surface.",
+            "image": "assets/source-figures/pterional/71888-figure-6.png",
+            "url": "https://www.cureus.com/articles/21245-immersive-surgical-anatomy-of-the-pterional-approach",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "dural-separation": {
+        "citations": [
+          "general",
+          "corridors"
+        ],
+        "detail": "The dura is the tough outer meningeal layer and normally lies against the inner skull. Freeing it along the flap margin creates an epidural plane so it can remain in place as the bone is cut and lifted. A blunt dissector works in this interface. Observe that the movement is between bone and dura, outside the tissue that covers the brain.",
+        "figures": [
+          {
+            "paper": "corridors",
+            "label": "Figure 2E",
+            "takeaway": "Dura and sphenoid after elevation of the bone flap.",
+            "image": "assets/source-figures/pterional/fneur-17-1736101-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13096834/#F2",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "bone": {
+        "citations": [
+          "anatomy",
+          "corridors"
+        ],
+        "detail": "The craniotomy is a removable plate of frontotemporal bone. Lifting it exposes frontal dura above and temporal dura below. The residual sphenoid wing projects between these two surfaces. Its height determines how close the operative line of sight can run to the skull base.",
+        "figures": [
+          {
+            "paper": "corridors",
+            "label": "Figure 2E",
+            "takeaway": "Bone flap removed with the greater sphenoid wing still visible.",
+            "image": "assets/source-figures/pterional/fneur-17-1736101-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13096834/#F2",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "epidural-hemostasis": {
+        "citations": [
+          "general",
+          "anatomy"
+        ],
+        "detail": "The epidural space is the potential space between the inner skull and the dura. Small vessels along the bone edge and on the outer dura can bleed once a flap is raised. Inspecting the exposed surface helps distinguish these sources before the dura is opened. The brain is still covered by dura at this stage.",
+        "figures": [
+          {
+            "paper": "anatomy",
+            "label": "Figure 7",
+            "takeaway": "Relationship of the exposed middle meningeal artery to the bone window.",
+            "image": "assets/source-figures/pterional/71889-figure-7.png",
+            "url": "https://www.cureus.com/articles/21245-immersive-surgical-anatomy-of-the-pterional-approach",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "sphenoid-ridge": {
+        "citations": [
+          "anatomy",
+          "corridors"
+        ],
+        "detail": "The greater sphenoid wing contributes to the boundary between the anterior and middle cranial fossae. In the pterional view it forms a bony ridge between the frontal and temporal dural surfaces. Reducing this ridge makes the approach flatter and improves the view along the base of the frontal lobe. Panel C shows the surgical view after the bone flap has been raised. Use the superior orbital fissure and adjacent dura to orient the sphenoid ridge before comparing with the more medial clinoid exposure in panel D.",
+        "figures": [
+          {
+            "paper": "anatomy",
+            "label": "Figure 10 · Right extradural surgical view",
+            "takeaway": "In panel C, identify the lateral margin of the superior orbital fissure (SOF) between the frontal and temporal dura. Panel D shows the meningo-orbital band (MOB), anterior clinoid process (ACP) and optic nerve (ON) after additional medial exposure for extradural clinoidectomy. The blue area in panel C marks additional optic canal roof removal.",
+            "credit": "Rodriguez Rubio et al., Cureus (2019)",
+            "image": "assets/pterional-sphenoid-wing.jpg",
+            "url": "https://doi.org/10.7759/cureus.5216",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+          },
+          {
+            "paper": "corridors",
+            "label": "Figure 2E–F",
+            "takeaway": "Compare the residual sphenoid wing with the subsequent basal exposure.",
+            "image": "assets/source-figures/pterional/fneur-17-1736101-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13096834/#F2",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "extension": {
+        "citations": [
+          "corridors",
+          "extra"
+        ],
+        "detail": "Some targets require looking farther beneath the frontal lobe or closer to the optic canal. The orbital roof, sphenoid wing and superior orbital fissure define the anatomy of this extension. The fissure is a passage between the orbit and cranial cavity that carries several cranial nerves. The required extra bone exposure depends on the target.",
+        "figures": [
+          {
+            "paper": "corridors",
+            "label": "Figure 2F–G",
+            "takeaway": "Extradural view of the meningo-orbital band and clinoid region.",
+            "image": "assets/source-figures/pterional/fneur-17-1736101-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13096834/#F2",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "tack-up": {
+        "citations": [
+          "general"
+        ],
+        "detail": "Dural tack-up sutures hold the dura near the skull margin so it does not fall away from the inner table. This limits the potential epidural space and keeps the edge of the opening organized. In the model, compare these sutures along the bone margin with the sutures that later bring the dural cut edges together.",
+        "figures": [
+          {
+            "paper": "corridors",
+            "label": "Figure 2E",
+            "takeaway": "Dura and sphenoid after elevation of the bone flap.",
+            "image": "assets/source-figures/pterional/fneur-17-1736101-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13096834/#F2",
+            "license": "CC BY 4.0",
+            "related": true,
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "dura": {
+        "citations": [
+          "general",
+          "no-split"
+        ],
+        "detail": "Opening the dura exposes the arachnoid and the contours of the frontal and temporal lobes beneath it. The direction of the dural flap affects which part of the brain surface becomes visible first. A wider opening exposes the Sylvian region, while the low subfrontal option emphasizes the basal route. Compare the opening with the sphenoid ridge and the intended target.",
+        "figures": [
+          {
+            "paper": "anatomy",
+            "label": "Figure 11",
+            "takeaway": "Intraoperative appearance after the dura is opened.",
+            "image": "assets/source-figures/pterional/71893-figure-11.png",
+            "url": "https://www.cureus.com/articles/21245-immersive-surgical-anatomy-of-the-pterional-approach",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "fissure": {
+        "citations": [
+          "sylvian",
+          "focused-sylvian"
+        ],
+        "detail": "The Sylvian fissure separates the frontal and temporal opercula, the cortical lips overlying the insula. Arachnoid spans the cleft and superficial veins can cross the working path. The middle cerebral artery runs deeper within the fissure. Distinguish these structures in the model to see how opening the arachnoid creates a path between lobes.",
+        "figures": [
+          {
+            "paper": "focused-sylvian",
+            "label": "Figure 2C",
+            "takeaway": "Surface appearance of the exposed Sylvian fissure in the focused approach.",
+            "image": "assets/source-figures/pterional/701_2025_6423_fig2_html.jpg",
+            "url": "https://link.springer.com/article/10.1007/s00701-025-06423-9#Fig2",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "paper": "focused-sylvian",
+            "label": "Figure 3A",
+            "takeaway": "Arachnoid dissection of the Sylvian fissure in an aneurysm case.",
+            "image": "assets/source-figures/pterional/701_2025_6423_fig3_html.jpg",
+            "url": "https://link.springer.com/article/10.1007/s00701-025-06423-9#Fig3",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "cistern": {
+        "citations": [
+          "anatomy",
+          "no-split"
+        ],
+        "detail": "A cistern is a widened space beneath the arachnoid that contains cerebrospinal fluid and can carry nerves or vessels. In the low subfrontal approach, the line of sight passes along the frontal skull base toward the basal cisterns. The optic nerve and internal carotid artery help orient the deeper field. Compare this trajectory with the one through the lateral fissure.",
+        "figures": [
+          {
+            "paper": "anatomy",
+            "label": "Figure 11",
+            "takeaway": "Intraoperative appearance after the dura is opened.",
+            "image": "assets/source-figures/pterional/71893-figure-11.png",
+            "url": "https://www.cureus.com/articles/21245-immersive-surgical-anatomy-of-the-pterional-approach",
+            "license": "CC BY 4.0",
+            "related": true,
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "retain": {
+        "citations": [
+          "anatomy"
+        ],
+        "detail": "The anterior clinoid is a bony projection of the lesser sphenoid wing beside the optic canal. The optic nerve passes through that canal, and the internal carotid artery lies close to the clinoid’s medial and inferior aspects. In this variant the bone remains as a landmark at the edge of the working corridor. Identify the targets that are already visible with it in place.",
+        "figures": [
+          {
+            "paper": "anatomy",
+            "label": "Figure 11",
+            "takeaway": "Intradural view for orientation at the anterior skull base.",
+            "image": "assets/source-figures/pterional/71893-figure-11.png",
+            "url": "https://www.cureus.com/articles/21245-immersive-surgical-anatomy-of-the-pterional-approach",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "intradural-work": {
+        "citations": [
+          "anatomy",
+          "sylvian"
+        ],
+        "detail": "The optic nerve runs from the optic canal toward the chiasm, where some retinal fibers cross. The internal carotid artery lies nearby and gives rise to the middle cerebral artery, which enters the Sylvian fissure. These landmarks distinguish the basal and lateral lines of sight. Rotate between them to relate the selected exposure to the target.",
+        "figures": [
+          {
+            "paper": "focused-sylvian",
+            "label": "Figure 3A",
+            "takeaway": "Disease-specific example of the intradural view after opening the Sylvian corridor.",
+            "image": "assets/source-figures/pterional/701_2025_6423_fig3_html.jpg",
+            "url": "https://link.springer.com/article/10.1007/s00701-025-06423-9#Fig3",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "dura-close": {
+        "citations": [
+          "general"
+        ],
+        "detail": "The dura is the tough protective layer immediately beneath the bone. Bringing its cut edges back together restores the covering over the arachnoid and brain. The closure is checked before the bone flap obscures the repair. In the model, follow the reflected edge back to the rim of the original opening.",
+        "figures": [
+          {
+            "paper": "anatomy",
+            "label": "Figure 11",
+            "takeaway": "Intraoperative appearance after the dura is opened.",
+            "image": "assets/source-figures/pterional/71893-figure-11.png",
+            "url": "https://www.cureus.com/articles/21245-immersive-surgical-anatomy-of-the-pterional-approach",
+            "license": "CC BY 4.0",
+            "related": true,
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "bone-replace": {
+        "citations": [
+          "general"
+        ],
+        "detail": "Replacing the bone flap restores the rigid contour of the skull after the dura has been covered. The thick calvarial surfaces meet along the frontotemporal opening, with a smaller gap where bone was removed at the base. Observe how the flap aligns with the surrounding outer table as it returns to its original position.",
+        "figures": [
+          {
+            "paper": "corridors",
+            "label": "Figure 2E",
+            "takeaway": "Bone flap removed with the greater sphenoid wing still visible.",
+            "image": "assets/source-figures/pterional/fneur-17-1736101-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13096834/#F2",
+            "license": "CC BY 4.0",
+            "related": true,
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "muscle-close": {
+        "citations": [
+          "general",
+          "anatomy"
+        ],
+        "detail": "Temporalis elevates the mandible during chewing and normally covers the temporal fossa. Returning it toward its attachment restores a layer of soft tissue over the edge of the bone flap. The fascial covering also returns to the temporal surface. Compare the restored contour with the exposed bone before closure.",
+        "figures": [
+          {
+            "paper": "extra",
+            "label": "Figure 1B–C",
+            "takeaway": "Illustrated subfascial exposure and temporalis mobilization.",
+            "image": "assets/source-figures/pterional/ajns-12-189-g001.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5409364/",
+            "related": true,
+            "license": "CC BY-NC-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+          }
+        ]
+      },
+      "drain": {
+        "citations": [
+          "general"
+        ],
+        "detail": "The subgaleal plane lies beneath the galea and above the pericranium or bone. When used, a drain can collect blood or fluid in this superficial space after closure. It remains outside the epidural and intradural compartments. Use the model to distinguish its depth from the dural repair and the scalp surface.",
+        "figures": [
+          {
+            "paper": "corridors",
+            "label": "Figure 2B",
+            "takeaway": "Superficial arterial branches and loose tissue under the galea.",
+            "image": "assets/source-figures/pterional/fneur-17-1736101-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13096834/#F2",
+            "license": "CC BY 4.0",
+            "related": true,
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "galea-close": {
+        "citations": [
+          "general"
+        ],
+        "detail": "The galea is a fibrous layer that helps carry tension across the scalp. Approximating it brings the deeper wound edges together before the skin is closed. Watch its edges approach along the same curve as the surface incision. The layer lies above the pericranium and beneath the skin and subcutaneous fat.",
+        "figures": [
+          {
+            "paper": "corridors",
+            "label": "Figure 2B",
+            "takeaway": "Superficial arterial branches and loose tissue under the galea.",
+            "image": "assets/source-figures/pterional/fneur-17-1736101-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13096834/#F2",
+            "license": "CC BY 4.0",
+            "related": true,
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "skin-close": {
+        "citations": [
+          "general"
+        ],
+        "detail": "The outermost step brings the two skin edges back into alignment after the deeper layers have been restored. The original ink helps locate the surface incision, even after the flap has returned. Compare skin edge alignment along the curve and at its ends. The skin closure is superficial to the galeal repair.",
+        "figures": [
+          {
+            "paper": "corridors",
+            "label": "Figure 2A",
+            "takeaway": "The marked skin line on the cadaver specimen.",
+            "image": "assets/source-figures/pterional/fneur-17-1736101-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13096834/#F2",
+            "license": "CC BY 4.0",
+            "related": true,
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "clinoid": {
+        "citations": [
+          "extra",
+          "corridors"
+        ],
+        "detail": "The anterior clinoid is part of the lesser sphenoid wing and helps form the lateral boundary of the optic canal. Its bony connections include the optic strut, which separates the canal from the superior orbital fissure. In the extradural variant, these landmarks are exposed while the dura still covers the brain. Compare their relationship to the optic nerve and internal carotid artery.",
+        "figures": [
+          {
+            "paper": "extra",
+            "label": "Figure 2",
+            "takeaway": "Extradural clinoid relationships and exposure.",
+            "image": "assets/source-figures/pterional/ajns-12-189-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5409364/",
+            "license": "CC BY-NC-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+          }
+        ]
+      },
+      "clinoid:intra": {
+        "citations": [
+          "intra"
+        ],
+        "detail": "In the intradural variant, the surgeon can see the optic nerve and nearby internal carotid artery after the dura opens. The anterior clinoid forms a bony boundary lateral to the optic canal and may limit this line of sight. Removing it changes exposure near the optic nerve and carotid artery. The cited review discusses intradural and combined approaches.",
+        "figures": [
+          {
+            "paper": "anatomy",
+            "label": "Figure 11",
+            "takeaway": "Intradural view for orientation at the anterior skull base.",
+            "image": "assets/source-figures/pterional/71893-figure-11.png",
+            "url": "https://www.cureus.com/articles/21245-immersive-surgical-anatomy-of-the-pterional-approach",
+            "license": "CC BY 4.0",
+            "related": true,
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "clinoid-drill": {
+        "citations": [
+          "extra",
+          "corridors"
+        ],
+        "detail": "The anterior clinoid is part of the lesser sphenoid wing and helps form the lateral boundary of the optic canal. Its bony connections include the optic strut, which separates the canal from the superior orbital fissure. In the extradural variant, these landmarks are exposed while the dura still covers the brain. Compare their relationship to the optic nerve and internal carotid artery.",
+        "figures": [
+          {
+            "paper": "extra",
+            "label": "Figure 2",
+            "takeaway": "Extradural clinoid relationships and exposure.",
+            "image": "assets/source-figures/pterional/ajns-12-189-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5409364/",
+            "license": "CC BY-NC-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+          }
+        ]
+      },
+      "clinoid-drill:intra": {
+        "citations": [
+          "intra"
+        ],
+        "detail": "In the intradural variant, the surgeon can see the optic nerve and nearby internal carotid artery after the dura opens. The anterior clinoid forms a bony boundary lateral to the optic canal and may limit this line of sight. Removing it changes exposure near the optic nerve and carotid artery. The cited review discusses intradural and combined approaches.",
+        "figures": [
+          {
+            "paper": "anatomy",
+            "label": "Figure 11",
+            "takeaway": "Intradural view for orientation at the anterior skull base.",
+            "image": "assets/source-figures/pterional/71893-figure-11.png",
+            "url": "https://www.cureus.com/articles/21245-immersive-surgical-anatomy-of-the-pterional-approach",
+            "license": "CC BY 4.0",
+            "related": true,
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "clinoidectomy": {
+        "citations": [
+          "extra",
+          "corridors"
+        ],
+        "detail": "The anterior clinoid is part of the lesser sphenoid wing and helps form the lateral boundary of the optic canal. Its bony connections include the optic strut, which separates the canal from the superior orbital fissure. In the extradural variant, these landmarks are exposed while the dura still covers the brain. Compare their relationship to the optic nerve and internal carotid artery.",
+        "figures": [
+          {
+            "paper": "extra",
+            "label": "Figure 2",
+            "takeaway": "Extradural clinoid relationships and exposure.",
+            "image": "assets/source-figures/pterional/ajns-12-189-g002.jpg",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5409364/",
+            "license": "CC BY-NC-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+          }
+        ]
+      },
+      "clinoidectomy:intra": {
+        "citations": [
+          "intra"
+        ],
+        "detail": "In the intradural variant, the surgeon can see the optic nerve and nearby internal carotid artery after the dura opens. The anterior clinoid forms a bony boundary lateral to the optic canal and may limit this line of sight. Removing it changes exposure near the optic nerve and carotid artery. The cited review discusses intradural and combined approaches.",
+        "figures": [
+          {
+            "paper": "anatomy",
+            "label": "Figure 11",
+            "takeaway": "Intradural view for orientation at the anterior skull base.",
+            "image": "assets/source-figures/pterional/71893-figure-11.png",
+            "url": "https://www.cureus.com/articles/21245-immersive-surgical-anatomy-of-the-pterional-approach",
+            "license": "CC BY 4.0",
+            "related": true,
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      }
+    }
+  },
+  "residentLessons": {
+    "orient": [
+      "The pterion is where frontal, parietal, squamous temporal, and greater sphenoid wing meet. It approximates the lateral end of the sphenoid ridge, which separates the anterior and middle cranial fossae. On an axial bone-window image, trace the ridge medially toward the anterior clinoid. The pterion is a starting landmark. The deeper target, such as the carotid bifurcation or proximal middle cerebral artery, determines which part of the opening is most useful.",
+      "Start with target anatomy on axial and coronal imaging. For an aneurysm, identify the parent artery, the dome projection, and the segment available for proximal control. For a skull-base mass, identify optic canal involvement, arterial encasement, and the likely plane against cortex. A lateral surface landmark can orient the opening but cannot establish that the target is accessible. Explain which finding would make you choose a different side or extend the exposure."
+    ],
+    "position": [
+      "The clamp holds the skull steady while the head is turned and extended. Rotation changes which side of the frontotemporal region faces the surgeon. Extension changes the relationship between the frontal lobe, gravity, and the anterior skull base. Compare the modeled head in neutral and operative positions. The surface landmarks have moved in the room, but their relationship to each other has stayed the same. This is why orientation must use patient anatomy as well as the room view.",
+      "Head position sets the access angle before any bone is removed. Ask whether the planned line of sight runs toward the Sylvian fissure or along the anterior skull base. Too much rotation can bring the temporal lobe into the path or obstruct venous return, depending on neck position. If the brain is unexpectedly full, review neck alignment and venous drainage with anesthesia while also considering ventilation, mass effect, and possible bleeding."
+    ],
+    "prepare": [
+      "The incision is planned in relation to the hairline, tragus, and zygomatic root. The superficial temporal artery crosses the zygomatic arch anterior to the ear and divides into branches within superficial tissues. Its position varies, so the projection on a model is an orientation aid. The frontal facial nerve branches travel in a deeper relationship and are vulnerable during flap elevation. Keeping these structures distinct explains why a reasonable skin line still needs a deliberate dissection plane.",
+      "Start by deciding whether the superficial temporal artery is simply a structure to preserve or a potential donor. If bypass is a possibility, the expected donor course and usable length may influence the skin opening. Prior scars or radiation can also change flap perfusion. Explain how you would revise an incision that gives adequate bone access but threatens an important pedicle, and how you would document that plan before the landmarks disappear under drapes."
+    ],
+    "sterile": [
+      "Preparation and draping create a working field while leaving the site and incision legible. The marked side, visible ear and zygomatic reference, and agreed head orientation help the team re-establish anatomy after covering much of the patient. A recognizable surface field is especially useful when the rotated head looks unfamiliar from the operator’s position. The team pause links this external view back to the imaging and planned procedure before an incision is made.",
+      "Treat the pause as a check of the operative plan in addition to patient and side. The team should agree on the target, relevant approach variants, any special vascular or reconstruction needs, and issues arising from prior surgery. If imaging and the visible marking disagree, stop and resolve the discrepancy against the primary records. A useful board answer explains how you would resolve the conflict and how you would confirm the corrected plan with the whole team."
+    ],
+    "incision": [
+      "Scalp layers from superficial to deep are skin, dense connective tissue, galea, loose areolar tissue, and pericranium. Vessels in the dense layer can bleed conspicuously because surrounding tissue holds them open. The superficial temporal artery is distinct from the nearby facial nerve branches. The incision determines access, while the depth and plane of later dissection determine which layer carries each structure. Follow the incision on the model and relate it to the underlying temporal region.",
+      "Assess bleeding and flap perfusion as separate problems. Brisk bleeding from a cut scalp edge does not establish that the reflected flap retains adequate blood supply. A prior incision, a narrow pedicle, or sacrifice of a superficial temporal branch changes the risk. If a vessel was reserved for possible bypass, injury also changes the vascular contingency plan. Explain which finding would prompt you to reassess the incision or flap before proceeding deeper."
+    ],
+    "scalp-flap": [
+      "The scalp flap moves forward to expose the temporalis and frontal bone. In a muscle-splitting approach, the skin and muscle can be reflected together as a myocutaneous flap. With subfascial dissection, the model separates the scalp and muscle in stages. Watch which tissue remains attached during reflection. The fascial plane matters because frontal facial nerve branches lie superficial to the deep temporal fascia near the arch and are particularly vulnerable in the anterior temporal region.",
+      "Loss of forehead elevation after a pterional exposure suggests dysfunction of the frontal facial nerve branch. A hollow temple can instead reflect loss or displacement of temporalis muscle or adjacent fat. Identify the tissue plane in your selected approach and explain how superficial injury or sustained traction could produce the first finding. Then describe how muscle perfusion, attachment, and preservation of the fat planes affect contour even when frontalis movement remains normal."
+    ],
+    "muscle": [
+      "The temporalis originates broadly from the temporal fossa and inserts on the coronoid process of the mandible. It contributes to jaw closure, so disruption can affect chewing as well as appearance. Fascia covers the muscle and helps define different planes of exposure. Compare which layers the model opens together and which remain separate. Reflecting the muscle reveals the temporal squama and sphenoid region needed for the bony opening.",
+      "The deep temporal nerves and vessels approach the muscle from its deep surface. Extensive stripping, cautery, or traction can compromise muscle function and bulk. Compare the exposure a myocutaneous flap provides with the layer control of a subfascial approach. At follow-up, ask separately about pain with chewing, restricted opening, and loss of contour. These findings can overlap, but their timing and examination help distinguish scarring, impaired muscle function, and loss of volume."
+    ],
+    "retract-flap": [
+      "After reflection, the flap must stay clear of the bone opening. Locate the zygomatic root and temporal squama that become visible and trace the flap back to its attachment. The reflected tissues are still connected to their blood supply and may contain superficial sensory or motor structures. The practical teaching point is to see what the reflection exposes and where load is transferred to the tissue that remains attached.",
+      "If exposure requires increasing tension, identify what is actually limiting the view. It might be a flap edge, residual muscle attachment, or the amount of bone exposed. Traction concentrated over a small area can compress tissue and distort the pedicle. A color change or excessive tension warrants checking how the flap sits. In a case discussion, describe a change that improves access while preserving the blood supply and avoiding unnecessary pressure on superficial structures."
+    ],
+    "periosteum": [
+      "Pericranium is the periosteum on the outside of the skull. It is a distinct layer from the dura lining the inside of the skull. Around the temporal region, distinguish it from the fascia covering temporalis. Exposure of the skull allows the bony landmarks and planned margins to be seen directly. Preserved pericranium may also be useful as tissue for reconstruction, particularly when a defect needs to be separated from the frontal sinus.",
+      "Use bone-window CT to check whether the planned opening approaches the frontal sinus. If sinus entry is plausible, preserving vascularized pericranium can expand reconstruction options. Prior operations and scarring can alter its availability. In a board vignette, distinguish the role of supporting dural closure from the role of separating a sinus from the cranial space. A reconstruction plan should account for the actual defect and communication rather than assuming tissue alone solves both issues."
+    ],
+    "burr-holes": [
+      "A burr hole gives access to the interface between skull and dura and helps define where the bone flap begins. Near the frontotemporal junction, the orbit is anteroinferior and the frontal sinus extent varies. Identify the inner and outer tables on CT, and compare them with the model. Seeing dura at a hole confirms the layer exposed at that point. It does not demonstrate that the dura has separated along the entire planned flap.",
+      "Review the frontal sinus boundary, orbital roof, and bone thickness on imaging before assuming a standard hole position works in a particular patient. Prior craniotomy and advanced age can make separation less predictable. A low hole can improve basal access, but an orbital breach may expose periorbita and sinus entry creates a reconstruction issue. Explain how you would recognize these events and what each changes about the next part of the exposure."
+    ],
+    "bone-edges": [
+      "Bone wax is the material mentioned here for bleeding from bony channels. A loose spicule is a small sharp fragment of bone. Look at the opening from the side and explain why a fragment at the inner rim matters when the dura is separated.",
+      "A clear outer rim does not establish that the epidural plane is dry. Relate the source of bleeding to the cut diploë, the dural surface or a meningeal vessel. Explain what remains uncertain if blood obscures the deep margin."
+    ],
+    "dural-separation": [
+      "Dura lines the inner table and can adhere to the bone, especially near sutures and prior operative sites. The epidural plane is outside the dura. On the model, compare the layer covering the brain with the underside of the flap. Maintaining that separation allows the bone to move without carrying the dural layer with it. A tear changes what lies exposed and introduces a potential source of CSF leakage after the dura is opened.",
+      "Resistance to separation can reflect an adhesion, bony spur, or proximity to a meningeal vessel. Traction may extend a tear or avulse a bleeding point. If the plane is unclear, describe what can be inspected through available openings and how a revised bone cut could change access. Explain how the location and size of an incidental tear affect repair planning and the interpretation of later clear wound drainage."
+    ],
+    "bone": [
+      "When the bone flap is lifted, the frontal and temporal components of the opening reveal dura. The sphenoid ridge may remain at the base even after the flap moves away. Use the lower edge to distinguish flap removal from the subsequent reduction of basal bone. The structure on the undersurface of the flap is bone, while the broad membrane still covering the intracranial contents is dura. The cortex remains beneath it at this stage. The bone cut links the openings around the frontotemporal flap. A low edge helps the view run toward the skull base, and remaining sphenoid bone can still obstruct that view before basal drilling. Trace the cut relative to the orbit and frontal sinus. The intact dura on the inside is a protective boundary around the brain. Bone thickness and dural adherence vary along the cut, especially near the skull base.",
+      "If the flap will not lift, consider an incomplete cut, a bony bridge, and adherent dura before increasing force. Each possibility carries different consequences. A cut that is incomplete at the base can transmit force toward the orbit, whereas adherent dura can tear or bleed. Describe how inspection localizes the tether and what would change if the bleeding is epidural versus arising from tissue exposed through a dural defect. Distinguish a bony edge limiting instrument angle from inadequate exposure caused by soft tissue overlying the target. A high edge can force a steep trajectory and increase retraction. Extending the cut blindly near the orbital roof, sinus, or adherent dura adds a different set of risks. Describe the limiting landmark on imaging and explain which change would improve access before committing to a larger opening."
+    ],
+    "epidural-hemostasis": [
+      "After the bone flap is removed, bleeding can come from exposed diploic channels, the dura, or meningeal vessels. The epidural space is between dura and bone and can collect blood as the dura separates from the skull. Distinguish this space from the subdural space on the model. Understanding the source and compartment makes it easier to relate a postoperative CT collection to the operative field and recognize why a clean-looking scalp does not rule out deeper bleeding.",
+      "Identify the likely source and compartment rather than treating all oozing as equivalent. A meningeal vessel, diffuse bony bleeding, and a torn dural edge require different assessment. Persistent epidural bleeding can accumulate after closure and cause mass effect. In a vignette with deterioration, explain the need for urgent neurologic reassessment and imaging while maintaining a differential that includes ischemia, seizure, and other intracranial hemorrhage."
+    ],
+    "sphenoid-ridge": [
+      "The sphenoid ridge separates the anterior and middle cranial fossae. Its lateral projection can block a shallow view even after the frontotemporal flap is lifted. Flattening the ridge opens the line of sight along the floor of the craniotomy. Follow the lateral ridge medially on bone-window CT until it approaches deeper structures. Notice that the lateral bony obstacle, the orbital roof, and the anterior clinoid are related but distinct landmarks.",
+      "The goal is a basal viewing angle adequate for the target, with less need for fixed frontal or temporal retraction. The benefit changes as drilling approaches the thin orbital roof and medial landmarks. At the medial end, recognize the superior orbital fissure, optic canal, and nearby cavernous region. When asked whether to continue drilling, identify the obstructing bone precisely and state what access would be gained and which structure now limits extension."
+    ],
+    "extension": [
+      "The orbital roof forms part of the anterior cranial floor, while the temporal base forms part of the middle cranial floor. Extending basal removal changes the working angle across these surfaces. A deeper target can sometimes be seen through the existing exposure simply by using the available corridor. The extension is conditional because different targets need different views. On the model, identify where an extension would improve the line of sight and what tissue would be beyond that bone.",
+      "Use imaging to name the structure obscuring the intended line of sight. Orbital roof reduction can improve access along the anterior skull base, while another target may require a different corridor entirely. Weigh the anticipated benefit against orbital entry, sinus communication, and injury near the optic and cavernous regions. Explain which imaging feature or intraoperative observation would make you stop after a limited extension or reconsider the approach."
+    ],
+    "clinoid:extra": [
+      "The anterior clinoid projects backward from the lesser sphenoid wing. The optic canal roof runs beside it, and the optic strut separates the optic canal from the superior orbital fissure. Extradural exposure approaches these bones before opening the main dura. Trace the canal to see where the optic nerve runs, then locate the carotid nearby. The order matters because the bony corridor is developed while the dura still separates much of the operative field from intradural contents.",
+      "Review thin-section bone CT for aeration of the clinoid or optic strut and assess cross-sectional vascular imaging for the carotid and lesion relationships. A communication with an aerated sinus can become a CSF fistula. New visual loss raises concern for optic nerve trauma, thermal injury, ischemia, or compression. Cavernous venous bleeding can impair visualization, while direct carotid injury is a different emergency. A postoperative third-nerve palsy localizes differently from loss of optic nerve function."
+    ],
+    "clinoid:intra": [
+      "In the intradural view, find the optic nerve as it enters the canal and the adjacent internal carotid artery. The clinoid is a bony projection beside these structures. Its removal can improve visibility of the space around the nerve and carotid. This approach exposes the nerve, vessel, and lesion relationships before the bone is removed. Use the model to see which anatomy lies in the foreground and which portion remains hidden behind the clinoid.",
+      "Direct visualization helps relate the optic nerve and carotid to the lesion and estimate how much bone is obstructing the view. In aneurysm cases, dome attachment or proximity to bone raises concern for rupture during manipulation. Visual deterioration after surgery calls for a differential including mechanical injury, thermal injury, vascular compromise, and compression. Aeration on bone CT remains relevant even when the work is intradural because a sinus communication can present later as clear rhinorrhea."
+    ],
+    "tack-up": [
+      "After a craniotomy, the dura can separate from the inner skull, leaving an epidural space. Tack-up sutures bring the dura closer to adjacent bone. Their purpose is to reduce the potential space and support apposition around the opening. Compare a thin gap outside the dura with the region inside the dural envelope. Neither the appearance of sutures nor their location identifies the source of bleeding, so the benefit is easiest to understand in combination with inspection of the epidural field.",
+      "Tack-ups address the potential space in which blood can accumulate. Persistent bleeding from bone or a meningeal vessel still needs to be identified. Review dural integrity and the nearby vascular anatomy before choosing an attachment point. In a postoperative vignette, correlate a new focal deficit or reduced level of consciousness with urgent head imaging. Explain how an epidural collection near the craniotomy differs anatomically from an intradural lesion or venous infarction."
+    ],
+    "dura": [
+      "Once dura opens, the arachnoid-covered cortex and superficial vessels become visible. The dural flap is reflected to make room along the sphenoid base. Compare the tailored opening in the selected plan with the limited opening that leads toward the basal cisterns. The opening defines what can be seen before any fissure dissection. The superficial veins are part of the anatomy revealed and help orient the frontal and temporal surfaces.",
+      "Review the expected cortical draining veins and the target angle before deciding the opening is adequate. A narrow opening can concentrate traction on cortex or leave the deeper vascular corridor poorly seen. A broader opening can expose more surface and change how veins cross the field. In a case discussion, explain how injury to a cortical vein could lead to delayed swelling or hemorrhagic infarction, distinct from an immediate focal cortical injury."
+    ],
+    "fissure": [
+      "The Sylvian fissure separates the frontal and temporal opercula. Its superficial veins do not mark every segment of the deeper arterial path. The middle cerebral artery lies deeper, with proximal M1 leading to branches that run over the insula and toward cortex. Identify these layers in sequence. Opening the arachnoid can connect the shallow field to deeper cisterns, which helps explain both the view gained and the importance of protecting the vessels along the way.",
+      "Plan the split around venous drainage and the required arterial exposure. Distinguish an M2 branch supplying lateral cortex from a lenticulostriate perforator supplying deep structures. New hemiparesis can arise from either territory, but accompanying cortical signs and imaging can help localize the injury. A venous complication can produce edema or hemorrhage outside a clean arterial territory. Explain how these patterns change your interpretation of a postoperative deficit."
+    ],
+    "cistern": [
+      "The limited subfrontal route follows the undersurface of the frontal lobe toward the basal cisterns. The optic nerve and internal carotid artery help define the corridor. Identify where they diverge and how the available opening shapes the background view. The approach can reach selected targets without widely opening the Sylvian fissure, but the branches and perforators visible through a limited window depend on the target and the angle of exposure.",
+      "Assess whether the limited route permits inspection of the far side of the lesion and the intended site of proximal control. A narrow view may hide important vessels or require more frontal retraction than a wider route. For a vascular target, describe what anatomy must be seen before deciding that the corridor is adequate. Compare adding exposure with the risks of continuing through a tight window when critical structures cannot be confirmed."
+    ],
+    "retain": [
+      "The anterior clinoid is part of the lesser sphenoid wing and sits beside the optic canal. Keeping it in place preserves a bony landmark between the lateral exposure and the optic region. Look for the nerve and carotid segments already visible from the chosen route. The step illustrates that some targets can be reached using the existing opening. The relevant question is what the bone obscures and whether that structure is necessary to the planned operation.",
+      "Describe whether retaining the clinoid leaves the operative target and proximal control visible. A lesion that extends into the optic canal or a need for additional carotid exposure can change the decision. If no critical structure is hidden, removal adds potential optic, vascular, and sinus complications without an identified benefit. A strong board answer specifies the missing view or maneuver that justifies additional bone removal."
+    ],
+    "intradural-work": [
+      "Distinguish the optic nerve from the internal carotid artery and follow the carotid toward its terminal branches. The middle cerebral artery enters the Sylvian corridor, while small perforators may disappear into deep brain tissue. Major vessels are easier to recognize in a model, but smaller vessels can supply important functional regions. Use the landmarks to explain where the operative target lies and which structures could be hidden on its far side.",
+      "Before a vascular maneuver, state how proximal control would be obtained and what branches or perforators need to stay patent. A new postoperative deficit requires localization using the exam, imaging, and operative events. Consider a cortical branch occlusion, deep perforator injury, venous complication, or hemorrhage. Explain which findings favor each mechanism and why a satisfactory view of a major artery does not establish that smaller vessels are intact."
+    ],
+    "dura-close": [
+      "Dura is the fibrous envelope around the brain and CSF spaces. Bringing its edges together restores the barrier at the operative opening. If edges cannot be reapproximated directly, a graft may bridge the gap. Recognize that a closed skin incision and a closed dural layer are different boundaries. CSF can collect outside the dural closure or escape along a communication with a paranasal sinus, depending on where the barrier is incomplete.",
+      "Distinguish incisional leakage and pseudomeningocele from rhinorrhea after skull-base drilling. The former can point toward a dural or wound defect, while the latter raises concern for a communication with a sinonasal space. Review the drilling field and whether sinus entry was recognized. Explain how fever or neurologic change affects urgency, and why addressing a dural edge alone may leave a separate skull-base communication unresolved."
+    ],
+    "bone-replace": [
+      "The replaced bone flap protects the brain and restores the shape of the skull. Orient it by matching its curved surface and margins to the opening. The temporal muscle and scalp then cover it. The region beneath the flap remains a potential epidural space, which helps explain why the epidural field is inspected before fixation. The contour at the inferior edge also affects the transition from forehead to temple after healing.",
+      "Review how flap position and fixation affect contour and stability. If there was frontal sinus entry, replacing the flap does not by itself separate the sinus from the cranial cavity. Reassess that issue and hemostasis before closure. In a patient with a postoperative contour change, distinguish displacement or resorption of bone from temporalis loss. Acute neurologic decline suggests a different priority with urgent assessment for an intracranial cause."
+    ],
+    "muscle-close": [
+      "The temporalis closes the jaw and contributes to the normal contour of the temple. Its broad attachment to the temporal fossa helps explain why inferior displacement after closure can leave a hollow superiorly. Locate the muscle and its attachment after the bone flap is replaced. A normal brow movement depends on the facial nerve and is not a direct measure of temporalis function. Ask about chewing and look at contour separately.",
+      "An inferiorly displaced muscle can create a contour defect even when its blood supply and innervation are intact. Atrophy can also follow deep muscle injury, devascularization, or denervation. Compare these findings with frontalis weakness after injury to the frontal facial nerve branch. In a follow-up question, explain how examination during jaw clenching and brow elevation can help distinguish the affected tissue and mechanism."
+    ],
+    "drain": [
+      "The subgaleal plane lies deep to the galea and superficial to the pericranium or replaced flap. Fluid can track in this layer and produce a soft scalp swelling. A drain in this plane addresses a superficial space. It does not directly sample the epidural or subdural compartments. Review the layers as the scalp returns over the bone. Knowing which compartment the drain occupies helps interpret output and identify when an examination or imaging is needed.",
+      "A drain is an adjunct selected for the operative situation. Its output can reflect residual blood, serous fluid, or communication with another compartment. A sudden increase, persistent clear fluid, or enlarging swelling calls for review of symptoms and the closure details. New neurologic change warrants evaluation for an intracranial complication even if the superficial drain is functioning. In a case discussion, relate the finding to the likely compartment and identify what information would narrow the differential."
+    ],
+    "galea-close": [
+      "The galea is the tough sheet beneath the skin and subcutaneous tissue. Reapproximating it restores deeper support so the skin edges need less tension. The loose plane below the galea can still accommodate fluid if there is residual dead space. Identify the deeper closure line separately from the superficial skin edges. This distinction helps explain how a well-aligned skin surface can coexist with a fluid collection or a deeper separation.",
+      "Consider how flap perfusion, tension, and dead space interact. Excessive tension can compromise wound edges, while poor deep support can transfer tension to the skin. A postoperative collection has several possible sources and may create further pressure on the closure. In a board vignette, distinguish a superficial seroma from hematoma or CSF by integrating timing, examination, operative findings, and imaging when indicated."
+    ],
+    "skin-close": [
+      "Skin closure restores the outer barrier. Inspect edge alignment, perfusion, and the surrounding scalp. Sutures or staples maintain apposition while deeper layers support the incision. Early bruising and swelling should be interpreted with the wound and neurologic examination. Increasing pain, spreading redness, clear drainage, or a growing collection can indicate different problems. A change in alertness, strength, or vision requires attention even if the incision looks satisfactory.",
+      "A tense expanding wound suggests bleeding, while increasing redness, tenderness, or purulent drainage raises infection concern. Clear drainage after cranial surgery should prompt consideration of CSF leakage, particularly if there was a dural or sinus defect. Use timing, systemic findings, and neurologic examination to assess urgency. Explain how a superficial wound problem differs from an intracranial emergency and what findings would lead you to evaluate both in parallel."
+    ]
+  },
+  "residentStudy": {
+    "orient": [
+      "Find the pterion and sphenoid ridge. Trace the route from the skull surface to the Sylvian fissure.",
+      "Use imaging to justify side and corridor. Compare the line of sight to the lesion with access to proximal vascular control and the amount of frontal or temporal retraction required."
+    ],
+    "position": [
+      "Explain how head rotation and extension change the angle of approach and how gravity can assist exposure.",
+      "Discuss how excessive rotation or flexion can impair jugular drainage. If the brain is unexpectedly tense, include position and venous outflow alongside anesthetic and intracranial causes."
+    ],
+    "prepare": [
+      "Identify the zygomatic root, hairline, and expected course of the superficial temporal artery before assessing the incision.",
+      "Explain when preservation or preoperative mapping of the superficial temporal artery matters, including when it may be needed for bypass."
+    ],
+    "sterile": [
+      "Identify the landmarks that should remain recognizable after preparation and draping.",
+      "Reconcile the planned incision, imaging laterality, and exposed landmarks at the team pause. Discuss how you would handle a discrepancy before incision."
+    ],
+    "incision": [
+      "Follow the skin incision and distinguish scalp vessels from the deeper facial nerve branches.",
+      "Compare scalp bleeding with a threatened flap blood supply. Explain how extension or revision of the incision could alter perfusion or injure a vessel reserved for bypass."
+    ],
+    "scalp-flap": [
+      "Identify which tissues move with the scalp flap in the selected approach.",
+      "Explain where the frontal branch of the facial nerve is vulnerable. Distinguish postoperative brow weakness from temporal hollowing and relate each to a different tissue layer."
+    ],
+    "muscle": [
+      "Identify temporalis fascia, muscle, and the tissue plane used in this approach.",
+      "Compare exposure with preservation of temporalis innervation and blood supply. Discuss mechanisms of postoperative mastication pain, muscle atrophy, and temporal hollowing."
+    ],
+    "retract-flap": [
+      "Locate the flap edge and identify which bony landmarks become visible after reflection.",
+      "Review the tradeoff between traction for exposure and pressure on the flap or its pedicle. Explain what a change in flap color or tension would prompt you to reassess."
+    ],
+    "periosteum": [
+      "Distinguish pericranium on bone from temporalis fascia and dura.",
+      "Identify when a vascularized pericranial flap could be useful for skull-base reconstruction, particularly if the frontal sinus may be encountered."
+    ],
+    "burr-holes": [
+      "Relate the planned burr holes to the orbit, sphenoid ridge, and underlying dura.",
+      "Use bone-window CT to review frontal sinus extent. Explain the consequences of an orbital or sinus breach and how unexpected dural adherence changes the plan."
+    ],
+    "bone-edges": [
+      "Locate the cut rim of the burr hole. Where does bone end and dura begin?",
+      "What would distinguish bleeding from the cut bone from bleeding deep to the inner table?"
+    ],
+    "dural-separation": [
+      "Identify the epidural plane between the inner table and dura.",
+      "Anticipate dural tears and bleeding from adherent dura or meningeal vessels. Explain why resistance to separation changes the assessment before lifting the flap."
+    ],
+    "bone": [
+      "Identify the frontal and temporal parts of the opening and the dura beneath them. Trace the bone flap perimeter and distinguish the intended cut from the later basal drilling.",
+      "Describe what you would inspect if the flap resists lifting. Consider residual bony attachment, dural tethering, and the risk of avulsion bleeding. Explain the competing risks of a high basal edge, which may limit the view, and drilling too close to the orbit or sinus. Identify where the dura or venous structures may be adherent."
+    ],
+    "epidural-hemostasis": [
+      "Distinguish bleeding from bone edges, epidural tissues, and the dural surface.",
+      "Explain how persistent epidural bleeding can lead to postoperative hematoma. New depressed consciousness or focal deficit warrants urgent evaluation for hemorrhage and other causes."
+    ],
+    "sphenoid-ridge": [
+      "Identify the lateral sphenoid ridge and explain why flattening it improves the basal line of sight.",
+      "Explain how a lower bony corridor can reduce retraction. Identify the thin orbital roof and the more medial optic and superior orbital fissure anatomy that constrain drilling."
+    ],
+    "extension": [
+      "Identify the orbital roof and temporal base and explain when more basal exposure might help.",
+      "Justify an extension by the specific angle or structure still inaccessible. Balance that gain against orbital entry, sinus violation, and risk to nearby neurovascular structures."
+    ],
+    "clinoid:extra": [
+      "Identify the anterior clinoid, optic canal roof, optic strut, and superior orbital fissure. Explain where the dura lies in the extradural variant.",
+      "Review bone-window CT for clinoid or optic-strut pneumatization and bony variants near the carotid. Discuss direct or thermal optic injury, cavernous bleeding, oculomotor palsy, carotid injury, and CSF rhinorrhea if a sinus communication persists."
+    ],
+    "clinoid:intra": [
+      "Locate the optic nerve and internal carotid artery after dural opening. Identify the clinoid beside the optic canal.",
+      "Explain how direct inspection of optic nerve, carotid, and lesion relationships informs the extent of bone removal. Consider optic injury from heat, mechanical trauma, or ischemia, aneurysm rupture when the dome abuts bone, and CSF rhinorrhea with a pneumatized clinoid or strut."
+    ],
+    "tack-up": [
+      "Explain how dural hitch sutures reduce the space between dura and bone.",
+      "Relate a persistent epidural space or residual bleeding to hematoma risk. Discuss where a dural attachment, vessel, or fragile edge limits placement."
+    ],
+    "dura": [
+      "Identify the dural edge and underlying cortex before comparing the selected opening patterns.",
+      "Explain how the dural opening balances exposure and protection of superficial veins. Compare the consequences of cortical injury, venous injury, and an opening that restricts access."
+    ],
+    "fissure": [
+      "Identify the Sylvian veins, frontal and temporal opercula, and the middle cerebral artery in the deeper corridor.",
+      "Localize potential deficits after M2 branch injury versus injury to a deep perforator. Discuss how venous anatomy changes the split and how venous congestion can present postoperatively."
+    ],
+    "cistern": [
+      "Identify the optic nerve and internal carotid artery as landmarks for the limited subfrontal route.",
+      "Explain when the limited route gives inadequate visualization of a lesion or its vessels. Discuss whether a wider exposure would reduce traction or improve proximal control."
+    ],
+    "retain": [
+      "Identify the intact anterior clinoid and the structures visible around it.",
+      "Explain when the added exposure of clinoidectomy justifies its optic, vascular, and sinus risks. Name the specific structure or angle that would change your decision."
+    ],
+    "intradural-work": [
+      "Locate the internal carotid and middle cerebral arteries and distinguish major branches from perforators.",
+      "Describe the plan for proximal control and the structures that must remain patent. Explain how the differential for a new deficit depends on the territory and operative events."
+    ],
+    "dura-close": [
+      "Identify the dural margins and explain how closure restores the CSF barrier.",
+      "Distinguish a wound pseudomeningocele from CSF rhinorrhea after skull-base drilling. Explain why a dural repair and a sinus communication require separate assessment."
+    ],
+    "bone-replace": [
+      "Identify the bone flap edges and explain why the reconstructed contour matters.",
+      "Explain how fixation, residual epidural bleeding, or unaddressed sinus entry can affect postoperative contour, hematoma risk, or delayed wound complications."
+    ],
+    "muscle-close": [
+      "Identify the temporalis attachment and explain the goal of reapproximation.",
+      "Differentiate temporal hollowing from frontalis weakness. Discuss how muscle devascularization, denervation, or inferior displacement can change the postoperative contour."
+    ],
+    "drain": [
+      "Identify the subgaleal plane and explain why a drain is considered selectively.",
+      "Compare a superficial fluid collection with concern for ongoing bleeding or CSF. Discuss how the suspected source changes the interpretation of postoperative drain output."
+    ],
+    "galea-close": [
+      "Distinguish galeal closure from skin closure and explain how the deeper layer supports the wound.",
+      "Explain how dead space, tension, and poor perfusion can contribute to fluid collection or wound breakdown."
+    ],
+    "skin-close": [
+      "Assess skin-edge apposition and identify which superficial tissues should be inspected after closure.",
+      "Distinguish early wound hematoma, infection, and CSF drainage. Explain what features of the wound and neurologic exam would prompt urgent reassessment."
+    ]
+  },
+  "indicationGroups": [
+    {
+      "title": "Clinoidectomy",
+      "key": "clinoid",
+      "items": [
+        {
+          "value": "none",
+          "title": "No clinoidectomy",
+          "body": "Appropriate when the selected target is accessible without removing the anterior clinoid or unroofing the optic canal. Examples include many MCA and anterior communicating artery exposures when the clinoid does not obstruct the required view.",
+          "sources": [
+            "anatomy",
+            "general"
+          ]
+        },
+        {
+          "value": "extra",
+          "title": "Extradural",
+          "body": "Considered when a paraclinoid vascular or anterior skull-base target requires optic-canal decompression, clinoid removal or a wider optic–carotid window. Bone is approached before durotomy, with the dura separating the extradural work from the intradural contents.",
+          "sources": [
+            "extra"
+          ]
+        },
+        {
+          "value": "intra",
+          "title": "Intradural",
+          "body": "Considered when direct observation of the lesion, optic nerve and carotid artery helps determine how much clinoid or optic-canal bone to remove. It is a tailored option for selected paraclinoid vascular and skull-base lesions; the conventional sequence represented here opens the dura and Sylvian corridor first.",
+          "sources": [
+            "intra"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Muscle elevation",
+      "key": "muscle",
+      "items": [
+        {
+          "value": "subfascial",
+          "title": "Subfascial",
+          "body": "Chosen to develop a separate fascial flap while protecting temporal facial nerve branches in the superficial tissues. Both fascial laminae and the intervening fat remain together; the choice concerns the exposure and soft-tissue reconstruction rather than a unique intracranial diagnosis.",
+          "sources": [
+            "anatomy",
+            "subfascial",
+            "muscles"
+          ]
+        },
+        {
+          "value": "split",
+          "title": "Muscle-splitting / myocutaneous",
+          "body": "An alternative soft-tissue exposure when scalp and temporalis are mobilized together. The selected comparative technique describes en-bloc reflection; it does not establish an exact intramuscular split or a separate pathology-specific indication.",
+          "sources": [
+            "muscles"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Sylvian fissure",
+      "key": "fissure",
+      "items": [
+        {
+          "value": "yes",
+          "title": "Split the fissure",
+          "body": "Used when the corridor needs to expose MCA branches, the insula or deeper basal cisternal relationships. The extent is tailored to the vascular or tumor target and the surrounding veins and arteries.",
+          "sources": [
+            "sylvian",
+            "anatomy"
+          ]
+        },
+        {
+          "value": "no",
+          "title": "No routine wide split",
+          "body": "An option for selected anterior skull-base targets reachable through a limited low subfrontal opening over the optico-carotid region. Adequate access must be available without broad Sylvian exposure; the choice does not imply that arachnoid or cisternal dissection is never needed.",
+          "sources": [
+            "no-split"
+          ]
+        }
+      ]
+    }
+  ],
+  "guidance": {
+    "none": [
+      "Identify what is already visible around the intact clinoid. Distinguish the lateral sphenoid ridge from the much more medial clinoid beside the optic canal. The model still shows ridge work with this choice.",
+      "Define the part of the target that would remain hidden. If the planned line of sight and vascular control are available, what specific gain would justify further bone work?"
+    ],
+    "extra": [
+      "Follow the bone work relative to the dural opening. Locate the optic canal roof and the nearby carotid artery in the illustration. The dura is still closed when this step appears.",
+      "Review the bony anatomy for air cells in the clinoid or optic strut. Explain how a sinus connection could affect reconstruction. A dural barrier does not eliminate the risk to the optic nerve."
+    ],
+    "intra": [
+      "First locate the optic nerve and internal carotid artery after the dura opens. Compare their relationship to the bony obstruction with the view available before dural opening.",
+      "Identify the part of the lesion that direct inspection clarifies and the limit of the intended exposure. The source discusses multiple techniques, including a hybrid approach. The two sequences here illustrate only part of that range."
+    ],
+    "subfascial": [
+      "Trace the two fascial layers and intervening fat as a unit. Compare the superficial flap with the muscle that remains beneath it. Which tissue carries the temporal facial nerve branches?",
+      "Separate the goal of protecting the superficial nerve branches from preservation of deep muscle supply. Forehead weakness and a hollow temple raise different questions about the dissection and reconstruction."
+    ],
+    "split": [
+      "Watch the scalp and muscle move together. The important distinction in this example is what remains attached to the flap. Compare the tissue covering the bone before and after reflection.",
+      "Ask whether the bulk of the reflected flap limits the basal angle. A description of en bloc reflection cannot establish the location of a muscle split. Consider how the original attachments will be restored."
+    ],
+    "yes": [
+      "Find the superficial veins first, then the frontal and temporal lips of the fissure. The deeper arterial branches are a separate landmark. The fissure is a route between the lobes, not a vessel.",
+      "What length of the artery needs to be visible for the target and proximal control? Compare a focused opening with wider exposure in light of venous drainage and the view of the far side of the lesion."
+    ],
+    "no": [
+      "Follow the underside of the frontal lobe toward the optic nerve and carotid artery. Compare the shape of the dural opening with the split option. Identify what can be seen without opening the full fissure.",
+      "Assess whether both sides of the target and the vessels requiring control are visible. The cited retrospective series concerns selected anterior skull-base lesions. It cannot establish that a limited opening is preferable across pathologies."
+    ]
+  },
+  "operativeVideos": {
+    "mini": {
+      "title": "Mini-pterional meningioma case",
+      "credit": "Walter C. Jean · Operative Neurosurgery",
+      "url": "https://journals.lww.com/onsonline/videos/62",
+      "file": "mini-pterional.mp4",
+      "duration": 371.36,
+      "clips": [
+        [
+          "orient",
+          100,
+          107,
+          "Navigation plan and target"
+        ],
+        [
+          "prepare",
+          121,
+          124,
+          "Marked scalp in the operative setup"
+        ],
+        [
+          "position",
+          124,
+          127,
+          "Head position and fixation"
+        ],
+        [
+          "sterile",
+          140,
+          142,
+          "Context: the draped field is already in place"
+        ],
+        [
+          "retract-flap",
+          142,
+          143,
+          "Context: hooks hold the reflected tissues clear of the opening"
+        ],
+        [
+          "burr-holes",
+          143,
+          148,
+          "Burr-hole drilling"
+        ],
+        [
+          "bone",
+          149,
+          151,
+          "Mini-pterional bone flap elevation"
+        ],
+        [
+          "epidural-hemostasis",
+          152,
+          154,
+          "Context: the exposed epidural field after flap elevation"
+        ],
+        [
+          "sphenoid-ridge",
+          167,
+          171,
+          "Basal drilling in the mini-pterional sphenoid-wing exposure"
+        ],
+        [
+          "clinoid:extra",
+          214,
+          229,
+          "Extradural clinoid drilling"
+        ],
+        [
+          "intradural-work",
+          260,
+          283,
+          "Tumor dissection in the clinoidal corridor"
+        ]
+      ]
+    },
+    "extra": {
+      "title": "Extradural aneurysm case",
+      "credit": "Tripathi, Deo, Damodaran, Suri et al. · Neurosurgery, Video 2",
+      "url": "https://journals.lww.com/onsonline/videos/53",
+      "file": "extradural.mp4",
+      "duration": 167.6,
+      "clips": [
+        [
+          "extension",
+          7,
+          12,
+          "Context: the already unroofed orbit is labeled"
+        ],
+        [
+          "clinoid:extra",
+          12,
+          102,
+          "Meningo-orbital band exposure and extradural clinoid drilling"
+        ],
+        [
+          "dura",
+          107,
+          113,
+          "Dural opening"
+        ],
+        [
+          "fissure",
+          114,
+          119,
+          "Sylvian fissure dissection"
+        ],
+        [
+          "intradural-work",
+          126,
+          165,
+          "Aneurysm dissection and clipping"
+        ]
+      ]
+    },
+    "intra": {
+      "title": "Intradural cadaver demonstration",
+      "credit": "Tripathi, Deo, Damodaran, Suri et al. · Neurosurgery, Video 1",
+      "url": "https://journals.lww.com/onsonline/videos/52",
+      "file": "intradural.mp4",
+      "duration": 97.16,
+      "clips": [
+        [
+          "fissure",
+          9,
+          11,
+          "View of the already dissected Sylvian fissure"
+        ],
+        [
+          "retain",
+          14,
+          18,
+          "Comparison: dura over the intact clinoid before drilling in the cadaver demonstration"
+        ],
+        [
+          "clinoid:intra",
+          33,
+          48,
+          "Intradural drilling of the anterior clinoid"
+        ],
+        [
+          "intradural-work",
+          88,
+          96,
+          "Cadaver comparison: exposed optic and oculomotor anatomy after clinoidectomy"
+        ]
+      ]
+    }
+  },
+  "juniorTools": {
+    "position": "The Mayfield or Sugita frame fixes the skull. Distinguish the head position in the frame from your camera angle when you rotate the model.",
+    "retract-flap": "Scalp hooks hold the reflected tissues away from the opening. Identify the tissue under tension and the bony landmark that becomes visible.",
+    "burr-holes": "The drill makes the initial openings through the skull. The craniotome connects them later. Look for a round opening in the footage before looking for the outline of the flap.",
+    "dural-separation": "The Penfield dissector separates dura from bone. The craniotome footplate later occupies this plane beneath the inner table. Which layer lies directly deep to the footplate?",
+    "bone": "The craniotome cuts between the openings. Its footplate travels beneath the bone. Distinguish this perimeter cut from the later drilling of the sphenoid ridge.",
+    "sphenoid-ridge": "The high-speed drill reshapes the remaining bony ridge. In the inset, use the adjacent dural surface as a reference while comparing the contour before and after drilling.",
+    "bone-replace": "Plates bridge the cut between the flap and surrounding skull. Screws secure the plates. Compare the outline of the replaced flap with the margin of the original opening."
+  },
+  "residentReview": {
+    "clinoid:extra": [
+      "What finding on bone-window CT changes your discussion of postoperative clear rhinorrhea?",
+      "Pneumatization of the anterior clinoid or optic strut can connect the operative site to a paranasal sinus. A persistent communication can provide a route for CSF rhinorrhea."
+    ],
+    "clinoid:intra": [
+      "Vision declines after anterior clinoidectomy. Which mechanisms should you consider?",
+      "Consider direct or thermal optic nerve injury, ischemia involving the ophthalmic circulation, and compression. Compare the postoperative examination with baseline and treat new visual loss as urgent."
+    ],
+    "fissure": [
+      "What complication can follow injury to a major Sylvian draining vein?",
+      "Venous congestion can lead to edema or hemorrhagic venous infarction. Relate the imaging distribution to the venous anatomy and operative events."
+    ]
+  },
+  "evidenceNotes": {
+    "muscle": [
+      "The subfascial technical note describes the tissue plane and its rationale. Which outcomes would you need to compare before claiming that one technique better preserves forehead movement or temporal contour?",
+      "subfascial"
+    ],
+    "cistern": [
+      "The low subfrontal report reviewed 23 selected patients retrospectively. It documents feasibility in that group. How might lesion location and the surgeon’s selection of cases affect comparisons with a wider opening?",
+      "no-split"
+    ],
+    "fissure": [
+      "An anatomical description can help predict which structures lie deep to the opercula. The actual pattern of superficial veins and the target determine what you can see in this case. What observation would make you reconsider the planned extent of opening?",
+      "sylvian"
+    ],
+    "clinoid:extra": [
+      "The review also describes a hybrid technique. Separate the advantage of a dural barrier from the question of whether it improves visual outcomes. Which lesion characteristics would confound a comparison across series?",
+      "intra"
+    ],
+    "clinoid:intra": [
+      "Direct visualization changes what you can assess during bone work. It does not establish a lower complication rate. Compare lesion type, degree of canal involvement and preoperative vision before interpreting outcome differences.",
+      "intra"
+    ],
+    "retain": [
+      "When interpreting measurements of additional exposure, specify which part of the target the added angle would reveal. A larger measured window alone does not establish clinical benefit for an individual lesion.",
+      "tripathi-clinoidectomy-videos"
+    ]
+  },
+  "phaseNotes": [
+    [
+      "Locate the pterion, then relate the head position and scalp mark to the target. Use the ear and zygomatic arch to keep track of the operative side.",
+      "Define the target, baseline examination and intended line of sight. Which part of the planned exposure is most sensitive to head rotation?"
+    ],
+    [
+      "Follow the scalp, fascia, temporalis and pericranium. Name what travels with the flap and what still covers the bone.",
+      "Account for the facial nerve branches, temporalis blood supply and availability of pericranium for reconstruction."
+    ],
+    [
+      "Compare a burr hole, the connected cut and the lifted flap. The first broad surface exposed under the bone is dura.",
+      "Separate constraints due to dural adherence, sinus anatomy and residual bone. Identify the source of bleeding by compartment."
+    ],
+    [
+      "Compare the line of sight before and after ridge work. Identify the margin of the opening and the underlying dura.",
+      "Name the residual bony obstruction and predict what additional visibility its removal would buy. Include the risks of any extension."
+    ],
+    [
+      "Find the dural edge and arachnoid, then follow the selected corridor. Identify the optic nerve and carotid artery before the guide returns to closure.",
+      "Assess branch visibility, venous drainage and access for proximal control. Distinguish the exposure shown here from the lesion treatment in the recordings."
+    ],
+    [
+      "Reconstruct the layers in order. Distinguish the dural seal, rigid bone repair, muscle reattachment and layered scalp closure.",
+      "Match each reconstructed layer to a possible postoperative problem. Consider the implications of sinus entry, a residual epidural space or loss of muscle support."
+    ]
+  ]
+}

@@ -1,9 +1,8 @@
 // Run from the library root with Node.js or JavaScriptCore.
 const log = typeof print === 'function' ? print : console.log;
-const html = typeof readFile === 'function' ? readFile('pterional-guide.html')
-    : require('node:fs').readFileSync('pterional-guide.html', 'utf8');
-const application = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), match => match[1])
-    .find(script => script.includes('function bindCameraGestures'));
+const read = file => typeof readFile === 'function' ? readFile(file)
+    : require('node:fs').readFileSync(require('node:path').join(__dirname, '../../..', file), 'utf8');
+const application = read('assets/guide/orientation.js') + '\n' + read('assets/pterional/app.js');
 if (!application) throw Error('Reference application script not found');
 new Function(application);
 

@@ -1,6 +1,6 @@
 # Pterional library reference
 
-Open [the current guide](../../../pterional-guide.html) through the library's HTTP preview. Work from its inline runtime and shared assets. The reference illustrates a pterional approach and its options. Adapt the evidence, anatomy and step sequence for the new procedure.
+Open [the current guide](../../../pterional-guide.html) through the library's HTTP preview. Work from its [shared runtime](shared-runtime.md), controller and guide-specific JSON files. The reference illustrates a pterional approach and its options. Adapt the evidence, anatomy and step sequence for the new procedure.
 
 ## Anatomy, camera and microscope
 
@@ -14,10 +14,10 @@ Open [the current guide](../../../pterional-guide.html) through the library's HT
 
 ## Reader and media
 
-- Rewrite the full Overview and step teaching for each level. The Junior/Senior selection changes text only. Keep short step cards and write over 100 words of substantive Details per level per step for this resident guide. Junior text teaches anatomy and recognition. Senior text adds rationale, pitfalls, complications and board-style judgment, including clinoidectomy complications in the clinoidectomy Details. Consult relevant literature and available neurosurgery milestones and CNS SANS materials when defining objectives. Claim alignment only for objectives that were verified.
+- Use the [resident guide specification](resident-guide.md) for both levels, all modes and all seven Overview topics. Keep the level disclosure separate from Details. Prefer clinically useful content over word quotas.
 - Use attributed original paper figures in **2D Figures**. When authorized video is available, a timestamped frame can supplement a matching step. Distinguish a depicted action from related context. Preserve a paper figure or source link when the recording cannot load.
 - Open **Operative Video** above the tabs by default, with native controls and playback paused. Multiple matched recordings use a compact source selector on the same row as the disclosure title. A single match needs no selector. Clip selection, Previous/Next and direct step clicks seek on verified timestamps, including while the panel is collapsed. Reverse synchronization follows a verified interval during user seeking or a crossed chapter during playback. A guide-initiated seek must not send the guide backward on failure. For unmapped steps leave the current video and time in place.
-- Use the [Neonatal MCA guide](../../../neonatal-mca/index.html) as an additional example for panel expansion and step/video synchronization. Confirm its bottom-bar arrows advance during a failed seek. Keep the header height stable as the source selector appears or disappears. The player omits clip captions, source credits and unmapped-step notices.
+- Use the [Neonatal MCA guide](../../../neonatal-mca/index.html) as an additional example for panel expansion and step/video synchronization. Confirm its bottom-bar arrows advance during a failed seek. Keep the header height stable as the source selector appears or disappears. Keep the source and action line or full-video notice visible. Match the Pterional reader for all study controls.
 - Use a seekable media response or the existing local-file/blob fallback. Keep loading and errors from blocking guide navigation. Put source and credit in Papers and the local MP4 picker in About. Use one Papers card per publication and separate links for video supplements from the same paper. Derive the reference count from the displayed cards. The Pterional sources are [Jean's mini-pterional video](https://journals.lww.com/onsonline/videos/62), [Tripathi et al.'s extradural supplement](https://journals.lww.com/onsonline/videos/53) and their [intradural supplement](https://journals.lww.com/onsonline/videos/52). The corresponding tracked filenames in `assets/pterional-video-local/` are `mini-pterional.mp4`, `extradural.mp4` and `intradural.mp4`.
 - Keep the Papers tab focused on reference cards. The reference omits its search field, introductory text, and source-list download. Keep citations, DOI, publisher links, and related anatomy where applicable.
 

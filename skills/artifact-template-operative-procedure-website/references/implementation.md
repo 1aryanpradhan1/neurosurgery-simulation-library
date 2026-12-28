@@ -2,13 +2,17 @@
 
 ## Start from the retained application
 
-The runnable reference is `pterional-guide.html` at the repository root. It contains inline styles, the manifest and application code, plus ordered anatomy chunks and external landmarks under `assets/`. Use `materialize_site.py` for a scratch site with the original navigation and assets. For another region, retain the implementation and replace the procedure-specific data and geometry.
+The reference shell is `pterional-guide.html`. Read [Shared runtime and authoring workflow](shared-runtime.md). The controller, teaching and manifest live in `assets/pterional/`. The common scripts and styles live in `assets/guide/`. The shared atlas lives in `assets/atlas/cranial/`. Materialize a separate preview before adapting a new guide.
 
 Choose a new project directory. The materializer stages the tracked site into `site/` and creates separate research and adaptation metadata. See the [SOP](../../../docs/site-sop.md) for registration, staging and preview.
 
+## Reader adaptation
+
+Follow [Resident guide specification](resident-guide.md) for every new page. Keep the working event wiring. Update the resident dictionaries, storage namespace, chapter keys, overview generation, phase ranges, option explanations and media source paths together. Remove source-specific initialization and copied assets that do not apply. Recheck unmapped steps and the no-video case.
+
 ## Runtime adaptation map
 
-Read these functions in the current `pterional-guide.html` before adapting rendering, controls or case-specific logic.
+Read these functions in `assets/pterional/app.js` and `assets/guide/` before adapting rendering, controls or case-specific logic.
 
 | Area | Reference implementation locations | Required adaptation |
 | --- | --- | --- |
@@ -21,9 +25,9 @@ Read these functions in the current `pterional-guide.html` before adapting rende
 | Markings/instruments | meshes with `marker` or `instrument`, `follow`, `markerStages`, `stage`, marker shader uniforms | New surface-conforming paths, endpoints, instruments, timings, branch filters, mirrored or independently fitted additions. |
 | Labels | `procedureLabelRegion`, `activeLabelMesh`, `candidatesForLabel`, `regionSurfaceAnchor`, `labelName`, `titleCase` | Relevant structure regions/anchors and abbreviation-preserving Title Case. Remove clinoid-specific targets. Adapt the abbreviation dictionary to the new region (e.g. PLL, ALL, ACDF, SCM, CN VII for a cervical case); preserve ordinary “All” control text and do not capitalize every atlas token indiscriminately. |
 | 2D and context | `studyGuide`, `studyEntry`, `stepFigures`, `showSourceFigures`, `studyNotes` | Map the active procedure, step and variant to verified paper figures. Render the bundled image, figure/panel label, credit and publisher link. Keep camera state independent of the figure panel. On mode change, hide and empty the 3D label and leader containers. Paint marking ink in the exterior skin’s rest coordinates so it deforms and hides with the skin. |
-| Metadata | Inline manifest, operative video records, study text and figure maps, credits | Update title, papers, atlas transforms, licenses, counts and limitations. |
+| Metadata | Guide manifest, operative video records, study text and figure maps, credits | Update title, papers, atlas transforms, licenses, counts and limitations. |
 
-Search for the old title, procedure names, fixed counts (12 / 27 / 614), pterion/sphenoid/clinoid/Sylvian, cranial offsets and hardcoded coordinates. Inspect each hit rather than deleting all cranial anatomy indiscriminately; some is legitimate context for another cranial operation. A default loader must derive expected mesh count from the current build, never assume 614. Update any QA hooks to match the new configuration schema.
+Search for the old title, procedure names, fixed counts (12 / 27 / 650), pterion/sphenoid/clinoid/Sylvian, cranial offsets and hardcoded coordinates. Inspect each hit rather than deleting all cranial anatomy indiscriminately; some is legitimate context for another cranial operation. A default loader must derive expected mesh count from the current build, never assume 614. Update any QA hooks to match the new configuration schema.
 
 ## Geometry and source provenance
 

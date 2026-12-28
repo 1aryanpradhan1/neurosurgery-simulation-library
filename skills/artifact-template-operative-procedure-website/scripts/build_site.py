@@ -87,7 +87,7 @@ def main():
  (site/'index.html').write_text(hosted);(assets/'app.js').write_text(runtime)
  for path,name in static_files:
   target=site/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(path,target)
- loader=Path(__file__).resolve().parent.parent/'assets/source/assets/loader.js'
+ loader=Path(__file__).resolve().parents[3]/'assets/guide/loader.js'
  shutil.copyfile(loader,assets/'loader.js')
  (site/'_headers').write_text('/assets/anatomy-*.bin\n  Content-Type: application/octet-stream\n  Cache-Control: public, max-age=0, must-revalidate\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n')
  (site/'netlify.toml').write_text('[build]\n  publish = "."\n')

@@ -12,13 +12,13 @@ For either type, read the complete relevant source material and map evidence to 
 ## Build and integrate
 
 1. Use the skill's materialization and adaptation workflow in a separate working directory. Preserve the established site design, camera and controls, mobile layout, accessibility, step-by-step 3D states, 2D Figures, Details with explicit citations, and Papers. Replace example-specific anatomy and content with evidence-supported material. Follow the skill's checks and document limitations.
-2. Place the completed guide and its required runtime assets in this repository using a stable relative URL. Keep source attribution, license information, and asset paths intact. Where a guide has both a standalone `*-guide.html` and a directory-based version, update and verify both if both are retained; do not leave them inconsistent. Keep large media and anatomy files out of Git unless appropriate for the destination and permitted for redistribution.
+2. Use the [shared runtime](skills/artifact-template-operative-procedure-website/references/shared-runtime.md) and [architecture guide](docs/architecture.md). Keep one canonical implementation per guide. Keep legacy URLs as small redirects that preserve the query, hash and origin. Preserve credits and licenses. Keep derived standalone exports outside the repository.
 3. Add a Back link using the shared `assets/case-back.css` and `assets/case-back.js`, with an appropriate Procedure Library or Operative Cases fallback. Preserve origin information in navigation; test home, library and direct-entry routes. Use relative links so the site works at a subpath.
 
 ### Add a procedure
 
-- `procedures.html` loads `assets/procedure-library.js`. Add the procedure to the appropriate `groups` list if absent and register its real guide in `simulations` using the existing entries as examples (`title`, relative `url`, `keywords`, and, only when applicable, `variants`). Make each option's query parameter and values match the guide's actual configuration handling; verify each choice changes the intended guide state. Existing planned entries without a simulation remain marked as coming soon.
-- `catalog.json` is a separate catalog of procedure names. If the category or list changes, inspect its consumers and update it where appropriate; do not assume it automatically registers a simulation.
+- Add a name to its group in `catalog.json` if absent. Register a completed simulation under that exact name in `assets/simulations.json` with title, relative URL, keywords and supported variants. Leave planned entries unregistered.
+- The Home and Procedures renderer reads both JSON files. Do not duplicate categories in JavaScript. Test every launch parameter against the real guide.
 
 ### Add an operative case
 
@@ -27,6 +27,6 @@ For either type, read the complete relevant source material and map evidence to 
 
 ## Verify and deliver
 
-Run focused syntax and link checks for changed code and assets, and the skill's source, anatomy, laterality, state, 2D/media and responsive checks appropriate to the new guide. Open the real site in a supported browser when available: exercise the library entry, options, guide, figures and Details, Back, and mobile layout. For video, test opening/collapsing, step changes, timestamp seeking, missing timestamps and media failures. Check a deployment subpath and document any unverified behavior. Do not claim clinical validation.
+Run `python3 tools/check_library.py` from the repository root. Exercise the staged site with `tools/browser_smoke.py` as described in the architecture guide. Run focused syntax and link checks for changed code and assets, and the skill's source, anatomy, laterality, state, 2D/media and responsive checks appropriate to the new guide. Open the real site in a supported browser when available: exercise the library entry, options, guide, figures and Details, Back, and mobile layout. For video, test opening/collapsing, step changes, timestamp seeking, missing timestamps and media failures. Check a deployment subpath and document any unverified behavior. Do not claim clinical validation.
 
 Inspect `git status` and the complete outgoing diff, including binaries and publication rights, before committing or pushing. Never commit credentials, source PDFs or patient data without authorization. Follow the user's instructions and the repository's normal review and publication workflow; do not merge or deploy without authorization.
