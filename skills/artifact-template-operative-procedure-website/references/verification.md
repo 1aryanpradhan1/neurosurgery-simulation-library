@@ -50,10 +50,8 @@ Provide the actual new case, PDFs and completed site, not the author's desired c
 
 Deliver a short report separating: source/anatomy limitations, known illustrative approximations, completed automated checks, actual browser observations, and unverified behavior. Avoid “perfect,” “validated combinations,” or clinical accuracy claims unsupported by evidence. An honest incomplete structure is preferable to a confidently invented one, but do not stop fixing concrete, authorized issues merely because a limitation note is easier.
 
-## Video verification
+## Resident and media verification
 
-When an article includes a video, verify it was reviewed from start to finish and reconcile the observed action/time map against the article, step order and each extracted 2D frame. Identify any unseen segment, missing action or uncertain mapping explicitly. For supplied playable files, test the collapsed and expanded video disclosure on desktop and mobile; check that the tabs move below it and remain usable. Check initial, next, previous, direct and rapid step selections with the player open and closed; verify the latest seek after delayed metadata, paused/playing state preservation, steps without timestamps, keyboard controls, and missing/failed media. Verify guide and camera state survives disclosure and seeking. Check that media and extracted frames are included only where distribution rights permit.
+Run the acceptance tests in [Resident guide specification](resident-guide.md). Reconcile the full recording and each verified clip with the article, actual operative action, label, timestamp and configuration. Check sources, permissions and inaccessible segments. Test a full video without a matching timestamp, delayed loading, errors and source switching. Never claim an inaccessible recording was reviewed.
 
-## Overview and reader checks
-
-Check the clinical overview against its cited sources and distinguish study findings from patient outcomes. Confirm the writing is sufficiently detailed and appropriate for a medical student, without first-person practice claims. Verify Overview, Guide, Indications and Papers tab selection and the approximately 40/60 expanded desktop split, full use of reader width, restoration, mobile layout, keyboard operation, and preservation of step and camera state.
+For the unchanged Pterional baseline, run `node scripts/check_resident_reference.cjs` from this skill directory. For another procedure pass its assets directory as a positional argument. The shared checks use its own phases, variants, figures and teaching, without the Pterional size assertions. Run [the library checks](../../../docs/architecture.md) as well. The checks supplement actual browser and source review.

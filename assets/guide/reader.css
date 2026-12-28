@@ -1,0 +1,186 @@
+/* Study workspace */
+body {--pine:#195b4c;--line:#d9e3dc;--ink:#193a34;--paper:#fafbf7;background:var(--paper);font-family:system-ui,sans-serif;color:var(--ink)}
+body header {height:62px; padding:0 18px;display:flex;gap:12px;background:#fff;border-bottom:1px solid var(--line)}
+body header h1 {font:650 19px/1.15 system-ui;letter-spacing:-.65px}
+header .case-back,body #creditsOpen {background:#f2f5f1;color:#315847;border:1px solid var(--line);font-size:12px}
+.headeractions,#studyModes,.dialogHead,#studyTools,#clipTools,#anatomyTools{display:flex;align-items:center;gap:6px}
+#studyModes{padding:3px;background:#eff3ef;border-radius:9px;gap:1px}
+#studyModes button,.headeractions button,#studyDialog button,#studyTools button,#clipTools button,#question button,#anatomyTools button {border-radius:6px;font:550 12px/1.35 system-ui;padding:7px 10px;border:1px solid var(--line);color:var(--pine);background:white}
+#studyModes button{background:transparent;border:0;color:#4a655d}
+#studyModes button[aria-pressed=true],#clipTools button[aria-pressed=true],#question button.correct,.headeractions #approach{background:var(--pine);color:white}
+body .headeractions .config-heading,body .resident-level {margin:0;padding:0;display:flex;min-width:0}
+.resident-level legend{position:absolute;clip-path:inset(100%);width:1px}
+body .headeractions .resident-level span {display:block;font-size:11px;padding:7px;line-height:16px}
+body #phaseBar{display:flex;align-items:stretch;background:#f5f7f3;overflow:auto;scrollbar-width:none;border-bottom:1px solid var(--line);padding:0 14px}
+#phaseBar button{background:none;border:0;border-bottom:3px solid transparent;font:550 12px system-ui;white-space:nowrap;padding:13px 12px 11px;color:#566a60;flex:1}
+#phaseBar b{font-size:10px;letter-spacing:1px;margin-right:8px;color:#7d8c80}
+#phaseBar button[aria-current=step],#phaseBar button:hover{background:#e0eee6;color:#155943;border-color:#287459}
+#phaseBar button[aria-current=step] b{color:inherit}
+#phaseBar #outline{border-left:1px solid var(--line);flex:0 0 auto}
+body .layout{grid-template-columns:minmax(0,1fr) clamp(405px,35vw,550px)}
+body .visual{background:#10191f}
+body .viewhead{display:flex;justify-content:space-between;align-items:center;padding:9px;gap:5px;overflow:auto;scrollbar-width:none;flex-shrink:0}
+body .viewhead>div{display:flex;flex:1;white-space:nowrap}
+body .viewhead button,#anatomyTools button{font:500 11px system-ui;white-space:nowrap;min-height:30px}
+#anatomyTools button{background:#203037;color:#e0ebe6;border-color:#405157}
+#anatomyTools button:hover{background:#36584b}
+#anatomyTools{padding:8px 14px;flex-wrap:wrap;background:#10191f;color:#d5edbe;font-size:12px}
+#pickResult{flex:1;min-width:130px}
+body .statusbar{padding:11px 15px;min-height:58px}
+body #stagecaption{font-size:13px;font-weight:550}
+body #visualnote{font-size:11px;color:#c2d0c9}
+body .pager button{width:35px;height:35px}
+body #next{background:#bfdfaa;color:#142b23}
+body .side{background:#fff}
+body #guideTabs{gap:16px;padding:0 16px;border-block:1px solid var(--line);background:#fff}
+body #guideTabs button{font:500 12px system-ui;padding:10px 0}
+body #guideTabs button[aria-selected=true]{color:#175942;font-weight:700}
+body:not(.allSteps) #steps .step:not(.active),.concealed.active>p,.concealed.active>.study-notes{display:none!important}
+body #steps .step.active{background:#fff;border:0;padding:0 20px 25px;color:var(--ink);cursor:default}
+body #steps .active .step-number{display:none}
+body #steps .active h2{font:650 20px/1.25 system-ui;letter-spacing:-.55px}
+body #steps .active p, #studyDialog p {font:400 14px/1.55 system-ui;color:#395049}
+body #steps .active>p{margin:10px 0 15px}
+#studyTools{padding:12px 20px 7px}
+#studyTools strong,.studyPrompt b{font:700 10px system-ui;letter-spacing:1.2px;text-transform:uppercase;color:#25634f;margin-right:auto}
+#studyTools button,#clipTools button{font-size:11px;padding:4px 7px;white-space:nowrap}
+.studyPrompt{background:#edf5ee;border-radius:8px;padding:12px 14px;font:450 13px/1.55 system-ui;margin:10px 0}
+.studyPrompt b{display:block;margin-bottom:5px}
+#question button{display:block;margin-top:8px;text-align:left;width:100%}
+#studyWork details,#steps .study-notes{padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+#studyWork summary,#studyDialog summary{cursor:pointer;font-weight:600}
+#response h4{margin:12px 0 4px}
+#studyWarn:not(:empty),.caution{background:#fff1d9;padding:12px;font-size:13px}
+body .operative-video{padding:0 16px 5px;background:#f7f9f5;flex-shrink:0}
+body .operative-video>summary{font:600 13px system-ui;padding:10px 0}
+body #operativeVideo{max-height:24dvh;border-radius:6px;background:#10191f}
+#clipTools{font:450 11px/1.4 system-ui;padding:6px 0}
+#clipTools span{margin-right:auto}
+#studyDialog{width:min(590px,94vw);max-height:84dvh;border:none;padding:0 22px 22px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 18px 80px #0003}
+#studyDialog::backdrop{background:#091e21aa}
+.dialogHead{position:sticky;top:0;z-index:5;justify-content:space-between;background:white;border-bottom:1px solid var(--line);padding:14px 0}
+.dialogHead h2{font-size:20px;margin:0}
+#studyDialog .config{display:block;padding:12px;background:#eef5f0}
+#studyDialog fieldset{margin-bottom:10px}
+#studyDialog .lineItem,#studyDialog input{display:block;width:100%;text-align:left;margin:5px 0;padding:10px;font-size:13px;color:var(--pine)}
+#studyDialog .lineItem:hover,#studyDialog [aria-current=true]{background:#e4f2e8}
+body button:disabled{opacity:.55}
+@media(max-width:1100px){
+ body header{height:auto;min-height:62px;flex-wrap:wrap;gap:6px;padding:8px 10px}
+ body .headeractions{width:100%;justify-content:space-between}
+ body .headeractions .resident-level span{display:block!important}
+}
+@media(max-width:760px){
+ body header h1{font-size:15px}
+ body .case-header-heading{gap:6px}
+ body #studyModes button,body .headeractions button,body #creditsOpen,body .headeractions .resident-level span,body header .case-back{font-size:10px;padding:6px 5px}
+ body .headeractions{gap:3px;flex-wrap:wrap}
+ body #phaseBar{padding:0}
+ #phaseBar button{font-size:11px;padding:10px}
+ body main.layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,47fr) minmax(0,53fr)!important}
+ body .viewhead{padding:3px}
+ body .viewhead button,#anatomyTools button{font-size:10px;padding:5px;min-height:27px}
+ #anatomyTools{padding:4px 6px;gap:5px}
+ #pickResult:empty{display:none}
+ body #operativeVideo{max-height:17dvh}
+ body .operative-video{padding:0 8px}
+ body .operative-video>summary{padding:8px 0}
+ body #studyTools{padding:8px 12px}
+ body #steps .step.active{padding:0 12px 20px}
+ body #steps .active h2{font-size:17px}
+ body .mobile-step-nav{top:0;right:6px}
+ body #guideTabs{padding:0 10px}
+}
+body .headeractions fieldset.resident-level{border:0}
+body .operative-video[open]{max-height:55%;overflow:auto}
+body .operative-video-content{max-height:none;overflow:visible;padding:0}
+body .layout.reading-expanded #operativeVideo{max-height:34dvh}
+body #steps .step.active{box-shadow:none}
+body #steps .step.active .step-heading{margin:0}
+body #steps .step:not(.active).concealed>p{display:block!important}
+#steps .active .term{font:inherit;color:#17624f;background:none;border:none;padding:0;border-bottom:1px dotted #287761;line-height:1.2}
+#steps .active .term:hover{background:#d6ecdf}
+body #anatomyTools{position:relative}
+#studyTools{background:white;position:sticky;top:0;z-index:3}
+body .allSteps #studyTools{position:sticky}
+body .studyFoot{display:flex;justify-content:space-between;gap:10px;padding-top:10px}
+.studyFoot button{font:550 12px system-ui;color:#235f4d;background:#f3f6f1;border:1px solid #dce5db;border-radius:6px;padding:9px}
+.studyFoot button:last-child{background:#195b4c;color:white}
+body #steps .step.active .studyFoot{display:flex}
+body #studyDialog #choicesHost[hidden]{display:none}
+@media(max-width:1100px) and (min-width:761px){
+body .layout{grid-template-columns: minmax(0,1fr) 365px}
+body .viewhead>div{flex-shrink:0}
+body .viewhead>div button{font-size:10px;padding:4px}
+}
+@media(max-width:760px){
+ body .reading-toggle{left:4px;bottom:3px;min-width:32px;min-height:28px;height:28px}
+ body #anatomyTools{padding-left:42px}
+ body .mobile-model-dock{right:6px;bottom:5px;gap:4px}
+ body .mobile-model-dock>button,body .mobile-model-dock>details>summary{min-height:28px;padding:4px 7px;line-height:17px;font-size:10px}
+body .layout.reading-expanded #operativeVideo,body #operativeVideo{max-height:16dvh}
+ body main.layout:has(#operativeVideoPanel[open] #operativeVideoPlayer:not([hidden])){grid-template-rows:minmax(0,42fr) minmax(0,58fr)!important}
+ body main.layout.reading-expanded{grid-template-rows:minmax(110px,26fr) minmax(0,74fr)!important}
+ body .operative-video[open]{max-height:62%}
+ body #clipTools{padding:3px 0;font-size:10px;line-height:1.15}
+ body #operativeVideoPanel[open] #operativeVideoSelect{position:static;width:100%;margin-bottom:4px}
+ body #phaseBar #outline{position:sticky;right:0;background:#f5f7f3}
+ body #phaseBar{scroll-padding-right:86px}
+ body #studyTools{gap:4px}
+ body #studyTools strong{letter-spacing:.5px}
+ body header .case-header-heading{min-width:0}
+ body header .case-header-heading h1{font-size:14px}
+ body .headeractions .resident-level span{font-size:0!important;line-height:14px;padding:5px 6px}
+ body .headeractions .resident-level span:before{content:'Junior';font-size:11px}
+ body .headeractions .resident-level input[value=senior]+span:before{content:'Senior'}
+ body .viewhead>div{flex-shrink:0}
+ body .viewhead{min-height:36px}
+ body .viewhead>div button{font-size:10px;padding:4px}
+ body .viewhead>div{min-width:max-content}
+ body .headeractions #creditsOpen{padding:6px 4px}
+ body #approach{font-size:10px}
+}
+@media(max-width:385px){
+body header .case-header-heading h1{font-size:12px}
+body #studyModes button{font-size:10px;padding:5px 3px}
+body #studyModes{padding:1px}
+body .headeractions{justify-content:start}
+}
+#clipTools a{color:#24584c;text-underline-offset:2px;font-weight:600}
+body #steps .step {scroll-margin-top:54px}
+body #steps-panel {scroll-padding-top:48px}
+@media(max-width:760px){
+ body .viewhead>div button{padding:3px 4px;font-size:10px}
+ body .viewhead>div{border:none;padding:0;gap:2px}
+ body .viewhead{gap:2px;padding:2px}
+ body .headeractions .resident-level span{line-height:15px}
+ body #clipTools span{max-height:40px;overflow:auto}
+}
+body.allSteps #steps .step.active{background:#e4f3eb;box-shadow:inset 5px 0 #17634d;padding:16px 18px 18px 22px;border-block:1px solid #b1d4c4}
+body.allSteps #steps .active .step-number{display:inline-grid;place-items:center;background:#195b4c;color:white;border-radius:6px;font-size:13px;min-width:30px;height:30px}
+body.allSteps #steps .active .studyPrompt{background:#fff;border:1px solid #caddd3}
+body.allSteps #steps .step.active:before{content:'Current step';display:block;color:#16503e;font:700 10px system-ui;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+#studyDialog .lineItem[aria-current=true]{font-weight:700;border-left:5px solid #195b4c;background:#deefe5}
+body .overviewTopic{border-top:1px solid #dbe6df;padding:0;margin:0}
+body .overviewTopic summary{padding:13px 0;cursor:pointer;font:610 14px/1.45 system-ui;color:#174e41}
+body .overviewTopic[open] summary{color:#156b50}
+body .overviewTopic li{margin-bottom:9px}
+body .overviewTopic h4{margin:14px 0 3px}
+body .lessonLink{display:block;text-align:left;width:100%;background:#edf5ee;border:1px solid #dae8df;border-radius:6px;color:#19523f;font:550 13px/1.5 system-ui;padding:9px 10px;margin:8px 0;white-space:normal}
+body .lessonLink:hover{background:#daeddf}
+#indications .why{padding:18px 20px 0}
+#indications .why h2{font:650 19px/1.3 system-ui;letter-spacing:-.45px;margin:0 0 10px}
+#indications .why h3,#indications .indication-card h3{font:620 15px/1.4 system-ui;margin:14px 0 6px}
+#indications .why p,#indications .indication-card p,#indications .indication-intro{font:400 14px/1.55 system-ui;color:#354f45;margin:6px 0 12px}
+#indications .indication-card{padding:2px 18px 4px}
+#indications .indication-card.active{background:#e5f3eb;border-left:4px solid #195b4c}
+#indications .optionRefs{font:12px/1.5 system-ui;padding:8px 20px 12px;overflow-wrap:anywhere;border-bottom:1px solid #dbe6df}
+#indications .optionRefs a,#studyWork a{color:#215949;text-decoration:underline}
+#branchWarning:not(:empty){padding:12px;background:#fff1d9;font-size:13px}
+body #clipTools{padding:5px 0 3px}
+body #studyWork a{font-size:12px}
+@media(max-width:760px){
+ body .operative-video:has(#operativeVideoSelect:not([hidden]))>summary{padding-right:0}
+ body #operativeVideoPanel[open] #operativeVideoSelect{height:22px;font-size:11px}
+ body .operative-video[open]:has(#operativeVideoSelect:not([hidden])) #operativeVideo{max-height:14dvh}
+}

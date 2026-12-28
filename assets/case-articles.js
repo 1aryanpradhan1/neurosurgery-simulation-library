@@ -111,7 +111,7 @@ const articles = [
         "specialty": "Cranial approaches",
         "video": false,
         "pmid": "42165614",
-        "simulation": "transfalcine-guide.html",
+        "simulation": "transfalcine/index.html",
         "formatLabel": "Anatomic technique study",
         "publicationDate": "May 21, 2026"
     }

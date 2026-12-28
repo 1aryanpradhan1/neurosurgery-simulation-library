@@ -8,6 +8,8 @@ Every new guide uses a **two-stage, multi-model workflow**:
 
 Reference implementations: [Pterional Craniotomy](../pterional-guide.html), [Right Trigeminal MVD](../right-trigeminal-mvd.html), and the [operative website skill](../skills/artifact-template-operative-procedure-website/SKILL.md).
 
+Read the [architecture and verification guide](architecture.md) and [shared runtime instructions](../skills/artifact-template-operative-procedure-website/references/shared-runtime.md) before editing. Use one canonical implementation per guide. Before handoff run `python3 tools/check_library.py` and the applicable browser and source checks. Keep generated standalone downloads outside this checkout.
+
 ## One-time anatomy setup
 
 Clone the repository, create a contributor branch, and prepare the reusable Z-Anatomy cache once (Python 3.11+ required). Keep the cache in a permanent local folder outside the repo checkout.
@@ -18,6 +20,8 @@ python3 skills/artifact-template-operative-procedure-website/scripts/setup_atlas
 ```
 
 This downloads the [pinned Z-Anatomy ZIP](https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/bb293be456f6d2245191f37752d14ec76894740d/Z-Anatomy.zip), verifies its checksum, and extracts `Startup.blend` with an `atlas-source.json` provenance record. If the download fails, download the ZIP from that link and rerun with `--archive /path/to/Z-Anatomy.zip`. Reuse this same cache folder for every new guide.
+
+Read the [resident guide specification](../skills/artifact-template-operative-procedure-website/references/resident-guide.md) before adapting the [Pterional example](../pterional-guide.html). Check both levels, all three study modes, the seven Overview topics, cited Details, expanded Indications, highlighted full reading and full-video fallback. Run `node skills/artifact-template-operative-procedure-website/scripts/check_resident_reference.cjs` to verify the reference.
 
 ## Step 1 — Generate the initial page (Sol / Astra)
 
@@ -81,7 +85,7 @@ After inspecting the initial preview, open a **fresh session with a different mo
    - Open **Operative Video**, step through every card, and scrub the timeline. For each recorded step, check the timestamp range against the action and the 3D transition. Flag steps the recording omits.
 
 6. **2D Figures and missing paper PDFs**
-   - Open **2D Figures** at every step for each variant and side. Use only figures published in papers. Exclude video frames, simulation screenshots, and model-generated illustrations.
+   - Open **2D Figures** at every step for each variant and side. Use original published figures and clearly credited, permitted matching video stills. Exclude simulation screenshots and model-generated illustrations.
    - **Ask the reviewing model before sign-off**
 
      > Do you need any paper PDFs to fill gaps or verify the 2D figures? Check the available sources first. If you need an upload, ask me for the exact citation and include a DOI or article link, the affected steps, the figure or panel numbers if known, and what you need to verify. After I upload the PDF, inspect the captions, extract the relevant panels with their labels intact, and repeat the checks for those steps. Report any remaining gaps.

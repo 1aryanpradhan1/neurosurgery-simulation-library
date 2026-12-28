@@ -1,20 +1,16 @@
 # Website fidelity and content contract
 
-The retained source is the visual and behavioral baseline. Preserve its CSS tokens, spacing, compact card shape, controls, toolbar and overall arrangement. Default output is an educational anatomy guide for a general audience; no developer terminology in ordinary controls or guide cards.
+Use the working example and the [resident guide specification](resident-guide.md) for layout, content and behavior. Preserve all relevant viewer controls, focus states and keyboard access.
 
 ## Layout
 
-- Compact header with the procedure's Title Case name, without a final period. Remove old case-specific titles and subtitles.
-- Desktop: about 70% interactive model, 30% Guide / Indications / Papers panel. Fill viewport height and keep the outer page from scrolling; allow internal scrolling in the guide and layer panel. Smaller screens stack model/content within a dynamic-height viewport with usable internal scrolling. Give the model all remaining height after a compact reader showing the active step title and first two sentences; measure the active card at the current width, with a reasonable cap for short screens. Recompute on resize and rotation. Keep the outer page fixed.
-- No bottom educational/source/offline status strip, no green configuration box over the model, no list or gallery of “12 models,” no redundant configuration subtitle.
-- For a procedure family, show compact variant selectors with accessible group labels. The reference omits a redundant approach heading. For a single procedure, reclaim the selector row.
-- Box the Papers count as a number badge. Retain obvious active states and keyboard access.
+Keep the resident header, phase strip and visual-first split. The reader defaults to about 35% of desktop width and expands to about 60%. Keep the four tabs and the Papers count badge. Put supported options in Approach and their reasoning in Indications. Retain the step counter and pager.
 
 ## Mobile controls and reading
 
 On mobile and desktop, identify anatomy after an explicit click or tap. Keep the procedure title and omit the redundant viewport title and identification prompt.
 
-At the bottom of the model, show only Reset View and the Layers & View opener next to one another. Hide bottom orientation-preset buttons and the stage/status strip. Retain the model's upper mode/action controls. Move Previous / Next beside the Guide / Indications / Papers tabs; keep this navigation semantically separate from the tablist. Selecting Next from another tab returns to Guide. Each active step, including the final step, must start at the top of the internal guide panel immediately below the tabs; leave sufficient scroll space after the last card to allow that alignment. Avoid scrolling the outer page.
+Keep Reset View and Layers & View together in the phone dock. Keep Explore anatomy, the reading toggle and navigation reachable. Retain the reference mobile pager and hide desktop-only orientation and status controls.
 
 The Layers & View menu opens above the dock and scrolls internally. Move the same control nodes at breakpoint changes.
 
@@ -22,7 +18,7 @@ The Layers & View menu opens above the dock and scrolls internally. Move the sam
 
 Use the reference's action granularity. Its 27 steps distinguish: identify target/landmark; position and fix head; prepare and mark; drape; incise; preserve layers; mobilize the selected tissue plane; reflect and secure flap; raise periosteum; place burr holes; treat bone edges; detach dura; raise bone flap; flatten an obstructing ridge; place tack-up sutures; open the selected dural window; selected intradural exposure/clinoid work/cisternal work; and individual reconstruction stages through skin closure. This is a **granularity benchmark**, not a sequence to impose on other procedures.
 
-Separate an action when it changes an important plane, exposure, instrument, risk relationship or reconstruction state. A step should do one comparable thing and explain why. Combine minor sub-actions only when they belong to the same operative transition. Use a short action title and 2–4 concise sentences. Keep cards compact enough to scan without long stretches of empty space. Do not put an entire approach, “perform surgery,” or unmodeled lesion treatment in one vague card. Do not add unsupported patient-specific angles, drug doses or exact measurements.
+Separate an action when it changes an important plane, exposure, instrument, risk relationship or reconstruction state. A step should do one comparable thing and explain why. Combine minor sub-actions only when they belong to the same operative transition. Use a short action title and 2–3 concise sentences. Keep cards compact enough to scan without long stretches of empty space. Do not put an entire approach, “perform surgery,” or unmodeled lesion treatment in one vague card. Do not add unsupported patient-specific angles, drug doses or exact measurements.
 
 Every step needs a useful model state plus a visible change or relevant marking where possible. Do not claim that a symbol is a physical reconstruction. If a positioning/draping step lacks the actual frame/drapes geometry, a clear schematic orientation or boundary is acceptable, with its limit in credits/visualization details. No step should silently show a stale unrelated illustration. Default guide notes should be empty; omit the removed “Reference anatomy; only the highlighted opening or tissue displacement is illustrated” sentence.
 
@@ -61,14 +57,6 @@ Label one explicitly selected structure at a time. Preserve title-case abbreviat
 
 In **2D Figures**, show a bundled original source figure for every active step and variant, with the figure number, a concise caption, attribution and a publisher link. For a paper-specific case, use that paper’s figures. Label a related image when the paper does not illustrate the exact action. The tab opens directly to the images without a file picker. Keep the selected step and the camera when switching modes. The short step text stays visible. A single small **Details** dropdown contains one teaching paragraph and compact source links. Explain the approach and anatomy in the first step. Keep 3D anatomy labels and leader lines hidden in 2D Figures.
 
-## Operative video disclosure
+## Reader and media
 
-Follow the [pterional video contract](pterional-library-reference.md) for the open disclosure, inline source selector, and layout.
-
-Use verified step-to-clip mapping. For steps without a clip, retain the playhead and leave the guide navigable. Keep source credits in Papers.
-
-## Clinical overview and reading expansion
-
-Provide an Overview tab with a substantial, cited teaching page tailored to the operation or single-article case. Address anatomy, indications, preoperative reasoning, outcomes and complications with the specificity supported by the sources. Use clear, moderately advanced third-person clinical prose for a second-year medical student; avoid both oversimplified coaching and unsupported first-person expert preference. Separate an anatomical study's observations from clinical outcomes.
-
-Keep the normal layout visual-first. An accessible boundary control expands the reading panel to approximately 60% of the desktop layout and restores the original split; the article uses the panel's available width. On mobile the expanded reader takes most of the vertical space without covering controls. Retain the active tab, step and camera when toggling.
+Use [Resident guide specification](resident-guide.md) for the active card, seven Overview sections, level-specific material, evidence, Indications, Quick review, storage and video behavior. Preserve credited figures, synchronized playback, a full recording on unmapped steps, and the expanding reading panel. Test both resident levels in the actual layout.
